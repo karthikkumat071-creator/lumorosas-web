@@ -162,6 +162,17 @@
       align-items: center;
     }
 
+    .human-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(9, 6, 18, 0.82);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .status-box {
       margin-top: 12px;
       padding: 11px 13px;
@@ -299,7 +310,6 @@
       transition: width 0.16s linear;
     }
 
-    /* WhatsApp-style Media Permission Sheet */
     .perm-sheet {
       display: none;
       margin-top: 12px;
@@ -442,6 +452,48 @@
       </div>
     </header>
 
+    <!-- Email ID or Mobile Number Login + Human / Robot Confirmation -->
+    <section class="card">
+      <span class="badge" id="loginBadge">ACCOUNT LOGIN + HUMAN / ROBOT CHECK</span>
+      <h2 id="loginTitle">Login with Email ID or Mobile Number</h2>
+      <p class="muted" id="loginDesc">
+        Enter your Email ID or Mobile Number and confirm you are a human (not a robot) to sign in.
+      </p>
+
+      <div id="loginFormArea">
+        <div class="row">
+          <input type="text" id="loginContactInput" placeholder="Enter Email ID or Mobile Number..." />
+          <button class="primary" id="btnSendLoginCode" onclick="sendVerificationCode()">Send Code</button>
+        </div>
+
+        <!-- Human / Robot Confirmation Box -->
+        <div class="human-box" id="humanCheckBox">
+          <div style="font-size:0.88rem; font-weight:600; color:#ffffff;" id="humanPromptLabel">
+            Human / Robot Check: Solve <span id="captchaQuestion">4 + 3 = ?</span>
+          </div>
+          <div class="row" style="margin-top:0;">
+            <input type="text" id="captchaAnswerInput" placeholder="Type answer to confirm Human..." style="max-width:220px;" />
+            <button id="btnVerifyHuman" onclick="verifyHumanCheck()">Confirm Human</button>
+            <button id="btnRefreshHuman" onclick="generateHumanChallenge()">New Check</button>
+          </div>
+        </div>
+
+        <div class="row" id="otpStepRow" style="display:none;">
+          <input type="text" id="loginOtpInput" placeholder="Enter 6-digit verification code..." style="max-width:240px;" />
+          <button class="primary" id="btnCompleteLogin" onclick="completeLogin()">Verify & Login</button>
+        </div>
+      </div>
+
+      <div id="loggedInBar" style="display:none;" class="row">
+        <span class="q-pill" id="loggedInUserBadge">Signed In</span>
+        <button onclick="logoutUser()">Logout</button>
+      </div>
+
+      <div class="status-box locked" id="loginStatus">
+        Not Logged In: Enter Email/Mobile & complete Human / Robot check.
+      </div>
+    </section>
+
     <!-- Mandatory Live Location Gate -->
     <section class="card">
       <span class="badge" id="locBadge">MANDATORY LIVE LOCATION GATE</span>
@@ -548,11 +600,10 @@
         <button id="btnSimReceive" onclick="simulateIncomingMedia()" disabled>Receive Video</button>
       </div>
 
-      <!-- Permission Prompt (Like WhatsApp Allow / Deny for Photo & Video Send) -->
       <div class="perm-sheet" id="mediaPermSheet">
         <h3 id="permHeading">Allow LUMORASES to access Photos & Videos?</h3>
         <p class="muted" id="permBody">
-          Permission is needed so you can select a photo or video from your device and send it in chat.
+          Permission is required before choosing a photo or video to send.
         </p>
         <div class="row">
           <button class="primary" id="btnAllowMedia" onclick="allowMediaSendPermission()">Allow</button>
@@ -596,12 +647,12 @@
 
       <div class="admin-grid">
         <div class="stat-tile">
-          <div class="k">Location Gate</div>
-          <div class="v" id="admGateVal">Locked</div>
+          <div class="k">Login Session</div>
+          <div class="v" id="admLoginVal">Guest</div>
         </div>
         <div class="stat-tile">
-          <div class="k">Media Permission</div>
-          <div class="v" id="admPermVal">Not Granted</div>
+          <div class="k">Location Gate</div>
+          <div class="v" id="admGateVal">Locked</div>
         </div>
         <div class="stat-tile">
           <div class="k">Media Items</div>
@@ -632,6 +683,10 @@
     const SECRET_ACCESS_KEY = "LR-ADMIN-2026";
 
     let uiLang = "en";
+    let loggedInAccount = "";
+    let humanVerified = false;
+    let captchaExpected = 7;
+    let generatedOtpCode = "";
     let locationVerified = false;
     let mediaSendAllowed = false;
     let lastCoordsText = "";
@@ -649,6 +704,17 @@
 
     const uiText = {
       en: {
+        loginBadge: "ACCOUNT LOGIN + HUMAN / ROBOT CHECK",
+        loginTitle: "Login with Email ID or Mobile Number",
+        loginDesc: "Enter your Email ID or Mobile Number and confirm you are a human (not a robot) to sign in.",
+        loginPlaceholder: "Enter Email ID or Mobile Number...",
+        btnSendLoginCode: "Send Code",
+        captchaPlaceholder: "Type answer...",
+        btnVerifyHuman: "Confirm Human",
+        btnRefreshHuman: "New Check",
+        otpPlaceholder: "Enter 6-digit code...",
+        btnCompleteLogin: "Verify & Login",
+        loginLocked: "Not Logged In: Enter Email/Mobile & complete Human / Robot check.",
         locBadge: "MANDATORY LIVE LOCATION GATE",
         locTitle: "Live Location Verification Required",
         locDesc: "Verify your live GPS location to unlock instant random video calls and media sharing on LUMORASES.",
@@ -687,6 +753,17 @@
         mediaPermDenied: "Media Permission Denied: Tap Send Photo / Video and select Allow to send photos or videos."
       },
       ta: {
+        loginBadge: "கணக்கு உள்நுழைவு + HUMAN / ROBOT சரிபார்ப்பு",
+        loginTitle: "Email ID அல்லது Mobile Number மூலம் உள்நுழைக",
+        loginDesc: "Email ID அல்லது Mobile Number உள்ளிட்டு, நீங்கள் Human (ரோபோ இல்லை) என்பதை உறுதி செய்து உள்நுழையவும்.",
+        loginPlaceholder: "Email ID அல்லது Mobile Number உள்ளிடவும்...",
+        btnSendLoginCode: "கோட் அனுப்பு",
+        captchaPlaceholder: "விடை உள்ளிடவும்...",
+        btnVerifyHuman: "Human உறுதி செய்",
+        btnRefreshHuman: "புதிய சரிபார்ப்பு",
+        otpPlaceholder: "6-இலக்க கோட் உள்ளிடவும்...",
+        btnCompleteLogin: "சரிபார்த்து உள்நுழைக",
+        loginLocked: "உள்நுழையவில்லை: Email/Mobile மற்றும் Human / Robot சரிபார்ப்பை முடிக்கவும்.",
         locBadge: "கட்டாய நேரலை இருப்பிடக் கேட்",
         locTitle: "நேரலை இருப்பிடச் சரிபார்ப்பு அவசியம்",
         locDesc: "LUMORASES-ல் ரேண்டம் வீடியோ அழைப்பு மற்றும் மீடியா பகிர்வைத் திறக்க நேரலை GPS சரிபார்க்கவும்.",
@@ -812,10 +889,108 @@
       ja: "日本語 CC"
     };
 
+    function generateHumanChallenge() {
+      const a = Math.floor(Math.random() * 8) + 2;
+      const b = Math.floor(Math.random() * 8) + 1;
+      captchaExpected = a + b;
+      humanVerified = false;
+      document.getElementById("captchaQuestion").textContent = `${a} + ${b} = ?`;
+      document.getElementById("captchaAnswerInput").value = "";
+    }
+
+    function isValidEmailOrMobile(val) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const mobileRegex = /^\+?[0-9]{10,14}$/;
+      return emailRegex.test(val) || mobileRegex.test(val.replace(/\s+/g, ""));
+    }
+
+    function verifyHumanCheck() {
+      const ans = parseInt(document.getElementById("captchaAnswerInput").value.trim(), 10);
+      const loginBox = document.getElementById("loginStatus");
+      if (ans === captchaExpected) {
+        humanVerified = true;
+        loginBox.className = "status-box verified";
+        loginBox.textContent = "Human confirmed (Not a robot). Now enter Email/Mobile and tap Send Code.";
+      } else {
+        humanVerified = false;
+        loginBox.className = "status-box locked";
+        loginBox.textContent = "Human check failed. Please enter the correct sum.";
+      }
+    }
+
+    function sendVerificationCode() {
+      const contact = document.getElementById("loginContactInput").value.trim();
+      const loginBox = document.getElementById("loginStatus");
+
+      if (!isValidEmailOrMobile(contact)) {
+        loginBox.className = "status-box locked";
+        loginBox.textContent = "Enter a valid Email ID (e.g. user@mail.com) or Mobile Number (10+ digits).";
+        return;
+      }
+
+      if (!humanVerified) {
+        const ans = parseInt(document.getElementById("captchaAnswerInput").value.trim(), 10);
+        if (ans === captchaExpected) {
+          humanVerified = true;
+        } else {
+          loginBox.className = "status-box locked";
+          loginBox.textContent = "Robot protection: Please complete the Human / Robot check first.";
+          return;
+        }
+      }
+
+      generatedOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById("otpStepRow").style.display = "flex";
+      loginBox.className = "status-box verified";
+      loginBox.textContent = `Human confirmed. Demo verification code sent to ${contact}: ${generatedOtpCode}`;
+    }
+
+    function completeLogin() {
+      const contact = document.getElementById("loginContactInput").value.trim();
+      const enteredOtp = document.getElementById("loginOtpInput").value.trim();
+      const loginBox = document.getElementById("loginStatus");
+
+      if (!humanVerified) {
+        loginBox.className = "status-box locked";
+        loginBox.textContent = "Human / Robot confirmation required.";
+        return;
+      }
+
+      if (!enteredOtp || enteredOtp !== generatedOtpCode) {
+        loginBox.className = "status-box locked";
+        loginBox.textContent = `Invalid code. Enter the code shown above (${generatedOtpCode}).`;
+        return;
+      }
+
+      loggedInAccount = contact;
+      document.getElementById("loginFormArea").style.display = "none";
+      document.getElementById("loggedInBar").style.display = "flex";
+      document.getElementById("loggedInUserBadge").textContent = `Verified User: ${loggedInAccount}`;
+      loginBox.className = "status-box verified";
+      loginBox.textContent = `Logged in as ${loggedInAccount} (Human verified).`;
+      refreshAdminStats(`User logged in: ${loggedInAccount}`);
+    }
+
+    function logoutUser() {
+      loggedInAccount = "";
+      humanVerified = false;
+      generatedOtpCode = "";
+      document.getElementById("loginContactInput").value = "";
+      document.getElementById("loginOtpInput").value = "";
+      document.getElementById("otpStepRow").style.display = "none";
+      document.getElementById("loginFormArea").style.display = "block";
+      document.getElementById("loggedInBar").style.display = "none";
+      generateHumanChallenge();
+      const loginBox = document.getElementById("loginStatus");
+      loginBox.className = "status-box locked";
+      loginBox.textContent = uiText[uiLang].loginLocked;
+      refreshAdminStats("User logged out.");
+    }
+
     function refreshAdminStats(logMsg) {
       if (!adminUnlocked) return;
+      document.getElementById("admLoginVal").textContent = loggedInAccount ? "Verified" : "Guest";
       document.getElementById("admGateVal").textContent = locationVerified ? "Verified" : "Locked";
-      document.getElementById("admPermVal").textContent = mediaSendAllowed ? "Allowed" : "Not Granted";
       document.getElementById("admMediaCountVal").textContent = `${mediaCount} Shared`;
       document.getElementById("admSaveVal").textContent = document.getElementById("saveTargetSelect").value;
       if (logMsg) {
@@ -890,6 +1065,17 @@
       document.getElementById("btnEn").classList.toggle("active", lang === "en");
 
       const t = uiText[lang];
+      document.getElementById("loginBadge").textContent = t.loginBadge;
+      document.getElementById("loginTitle").textContent = t.loginTitle;
+      document.getElementById("loginDesc").textContent = t.loginDesc;
+      document.getElementById("loginContactInput").placeholder = t.loginPlaceholder;
+      document.getElementById("btnSendLoginCode").textContent = t.btnSendLoginCode;
+      document.getElementById("captchaAnswerInput").placeholder = t.captchaPlaceholder;
+      document.getElementById("btnVerifyHuman").textContent = t.btnVerifyHuman;
+      document.getElementById("btnRefreshHuman").textContent = t.btnRefreshHuman;
+      document.getElementById("loginOtpInput").placeholder = t.otpPlaceholder;
+      document.getElementById("btnCompleteLogin").textContent = t.btnCompleteLogin;
+
       document.getElementById("locBadge").textContent = t.locBadge;
       document.getElementById("locTitle").textContent = t.locTitle;
       document.getElementById("locDesc").textContent = t.locDesc;
@@ -912,6 +1098,10 @@
       document.getElementById("permBody").textContent = t.permBody;
       document.getElementById("btnAllowMedia").textContent = t.btnAllowMedia;
       document.getElementById("btnDenyMedia").textContent = t.btnDenyMedia;
+
+      if (!loggedInAccount) {
+        document.getElementById("loginStatus").textContent = t.loginLocked;
+      }
 
       syncGateUI();
     }
@@ -1062,7 +1252,6 @@
       }
     }
 
-    /* WhatsApp-style Photo & Video Send Permission Flow */
     function requestSendMediaPermission() {
       if (!locationVerified) {
         syncGateUI();
@@ -1314,7 +1503,6 @@
       });
     }
 
-    /* Hidden Anonymous Admin Command Center Controls */
     function openSecretKeyPrompt() {
       if (adminUnlocked) {
         document.getElementById("adminCommandCard").style.display = "block";
@@ -1397,6 +1585,7 @@
       refreshAdminStats("Media feed cleared.");
     }
 
+    generateHumanChallenge();
     syncGateUI();
   </script>
 </body>
