@@ -136,6 +136,16 @@
       color: var(--text-main);
     }
 
+    .status-box.locked {
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+    }
+
+    .status-box.verified {
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+    }
+
     .badge {
       display: inline-block;
       padding: 3px 9px;
@@ -250,23 +260,23 @@
       </div>
     </header>
 
-    <!-- Step 1: Live Location Check -->
+    <!-- Mandatory Live Location Gate -->
     <section class="card">
-      <span class="badge" id="locBadge">LIVE LOCATION</span>
-      <h2 id="locTitle">Live Location Check</h2>
+      <span class="badge" id="locBadge">MANDATORY LIVE LOCATION GATE</span>
+      <h2 id="locTitle">Live Location Verification Required</h2>
       <p class="muted" id="locDesc">
-        Enable live GPS permission to verify your active region for LUMORASES.
+        Verify your live GPS location to unlock instant random video calls on LUMORASES.
       </p>
       <div class="row">
         <button class="primary" id="btnCheckLoc" onclick="checkLiveLocation()">Live Location Check</button>
         <button id="btnFallbackLoc" onclick="useFallbackLocation()">Preview Fallback GPS</button>
       </div>
-      <div class="status-box" id="locStatus">
-        Waiting for location check...
+      <div class="status-box locked" id="locStatus">
+        Gate Locked: Complete Live Location Check to unlock calls.
       </div>
     </section>
 
-    <!-- Step 2: No-Registration Random Video Call + Live Captions (CC) -->
+    <!-- No-Registration Random Video Call + Live Captions (CC) -->
     <section class="card">
       <span class="badge" id="callBadge">NO-REGISTRATION RANDOM CALL + CC</span>
       <h2 id="callTitle">Instant Random Video Call</h2>
@@ -276,7 +286,7 @@
 
       <div class="controls-bar">
         <div class="controls-left">
-          <button class="primary" id="btnStartCall" onclick="startRandomCall()">Start Call</button>
+          <button class="primary" id="btnStartCall" onclick="startRandomCall()" disabled>Start Call</button>
           <button id="btnNextCall" onclick="nextRandomPeer()" disabled>Next</button>
           <button id="btnStopCall" onclick="stopRandomCall()" disabled>Stop</button>
         </div>
@@ -295,17 +305,17 @@
         </div>
       </div>
 
-      <div class="status-box" id="callStatus">
-        Status: Ready (No sign-up required)
+      <div class="status-box locked" id="callStatus">
+        Status: Locked — Live location verification required first
       </div>
 
       <div class="video-stage">
         <video id="localVideo" class="remote-preview" autoplay muted playsinline></video>
         <div id="simFeed" class="sim-feed">
           <div class="peer-avatar" id="peerAvatar">LR</div>
-          <div id="peerLabel" style="font-weight: 600; font-size: 1rem;">No active call</div>
+          <div id="peerLabel" style="font-weight: 600; font-size: 1rem;">Location gate active</div>
           <p class="muted" id="peerSub" style="margin-top: 4px; max-width: 420px;">
-            Tap "Start Call" to match with a random guest and preview live captions.
+            Verify live location above to unlock Start Call and connect with random guests.
           </p>
         </div>
 
@@ -319,6 +329,8 @@
 
   <script>
     let uiLang = "en";
+    let locationVerified = false;
+    let lastCoordsText = "";
     let callActive = false;
     let ccEnabled = true;
     let captionLang = "en";
@@ -328,40 +340,52 @@
 
     const uiText = {
       en: {
-        locBadge: "LIVE LOCATION",
-        locTitle: "Live Location Check",
-        locDesc: "Enable live GPS permission to verify your active region for LUMORASES.",
+        locBadge: "MANDATORY LIVE LOCATION GATE",
+        locTitle: "Live Location Verification Required",
+        locDesc: "Verify your live GPS location to unlock instant random video calls on LUMORASES.",
         btnCheckLoc: "Live Location Check",
         btnFallbackLoc: "Preview Fallback GPS",
-        locWaiting: "Waiting for location check...",
+        locLocked: "Gate Locked: Complete Live Location Check to unlock calls.",
+        locChecking: "Checking live GPS coordinates...",
         callBadge: "NO-REGISTRATION RANDOM CALL + CC",
         callTitle: "Instant Random Video Call",
         callDesc: "Start talking immediately without creating an account. Switch live caption languages anytime.",
         btnStartCall: "Start Call",
         btnNextCall: "Next",
         btnStopCall: "Stop",
-        callReady: "Status: Ready (No sign-up required)",
+        callLocked: "Status: Locked — Live location verification required first",
+        callReady: "Status: Unlocked & Ready (No sign-up required)",
         callConnecting: "Status: Matching with a random guest...",
         callConnected: "Status: Connected as Guest (No registration)",
-        callStopped: "Status: Call ended"
+        callStopped: "Status: Call ended",
+        gatePeerLabel: "Location gate active",
+        gatePeerSub: "Verify live location above to unlock Start Call and connect with random guests.",
+        unlockedPeerLabel: "No active call",
+        unlockedPeerSub: "Tap Start Call to match with a random guest and preview live captions."
       },
       ta: {
-        locBadge: "நேரலை இருப்பிடம்",
-        locTitle: "நேரலை இருப்பிடச் சரிபார்ப்பு",
-        locDesc: "LUMORASES சேவைக்கு உங்கள் நேரலை GPS அனுமதியை இயக்கவும்.",
+        locBadge: "கட்டாய நேரலை இருப்பிடக் கேட்",
+        locTitle: "நேரலை இருப்பிடச் சரிபார்ப்பு அவசியம்",
+        locDesc: "LUMORASES-ல் ரேண்டம் வீடியோ அழைப்பைத் திறக்க உங்கள் நேரலை GPS இருப்பிடத்தைச் சரிபார்க்கவும்.",
         btnCheckLoc: "நேரலை இருப்பிடச் சரிபார்ப்பு",
         btnFallbackLoc: "மாற்று GPS முன்னோட்டம்",
-        locWaiting: "இருப்பிடச் சரிபார்ப்புக்காகக் காத்திருக்கிறது...",
+        locLocked: "கேட் பூட்டப்பட்டுள்ளது: அழைப்பைத் திறக்க நேரலை இருப்பிடச் சரிபார்ப்பை முடிக்கவும்.",
+        locChecking: "GPS இருப்பிடம் சரிபார்க்கப்படுகிறது...",
         callBadge: "பதிவில்லாத ரேண்டம் அழைப்பு + CC",
         callTitle: "உடனடி ரேண்டம் வீடியோ அழைப்பு",
         callDesc: "கணக்கு தொடங்காமலேயே உடனே பேசுங்கள். நேரலை கேப்ஷன் மொழியை எப்போது வேண்டுமானாலும் மாற்றலாம்.",
         btnStartCall: "அழைப்பைத் தொடங்கு",
         btnNextCall: "அடுத்து",
         btnStopCall: "நிறுத்து",
-        callReady: "நிலை: தயார் (பதிவு தேவையில்லை)",
+        callLocked: "நிலை: பூட்டப்பட்டுள்ளது — முதலில் நேரலை இருப்பிடச் சரிபார்ப்பு தேவை",
+        callReady: "நிலை: திறக்கப்பட்டது & தயார் (பதிவு தேவையில்லை)",
         callConnecting: "நிலை: ரேண்டம் விருந்தினருடன் இணைக்கிறது...",
         callConnected: "நிலை: விருந்தினராக இணைக்கப்பட்டது (பதிவு தேவையில்லை)",
-        callStopped: "நிலை: அழைப்பு முடிந்தது"
+        callStopped: "நிலை: அழைப்பு முடிந்தது",
+        gatePeerLabel: "இருப்பிடக் கேட் செயல்படுகிறது",
+        gatePeerSub: "Start Call-ஐத் திறக்க மேலே உள்ள நேரலை இருப்பிடத்தைச் சரிபார்க்கவும்.",
+        unlockedPeerLabel: "செயலில் அழைப்பு இல்லை",
+        unlockedPeerSub: "ரேண்டம் விருந்தினருடன் இணைய அழைப்பைத் தொடங்கு பட்டனைத் தட்டவும்."
       }
     };
 
@@ -427,6 +451,37 @@
       ja: "日本語 CC"
     };
 
+    function syncGateUI() {
+      const t = uiText[uiLang];
+      const locBox = document.getElementById("locStatus");
+      const callBox = document.getElementById("callStatus");
+      const startBtn = document.getElementById("btnStartCall");
+
+      if (!locationVerified) {
+        locBox.className = "status-box locked";
+        locBox.textContent = t.locLocked;
+        callBox.className = "status-box locked";
+        callBox.textContent = t.callLocked;
+        startBtn.disabled = true;
+        if (!callActive) {
+          document.getElementById("peerLabel").textContent = t.gatePeerLabel;
+          document.getElementById("peerSub").textContent = t.gatePeerSub;
+        }
+      } else {
+        locBox.className = "status-box verified";
+        locBox.textContent = lastCoordsText;
+        callBox.className = "status-box verified";
+        if (callActive) {
+          callBox.textContent = t.callConnected;
+        } else {
+          callBox.textContent = t.callReady;
+          startBtn.disabled = false;
+          document.getElementById("peerLabel").textContent = t.unlockedPeerLabel;
+          document.getElementById("peerSub").textContent = t.unlockedPeerSub;
+        }
+      }
+    }
+
     function setUiLang(lang) {
       uiLang = lang;
       document.documentElement.lang = lang;
@@ -446,11 +501,13 @@
       document.getElementById("btnNextCall").textContent = t.btnNextCall;
       document.getElementById("btnStopCall").textContent = t.btnStopCall;
 
-      if (!callActive) {
-        document.getElementById("callStatus").textContent = t.callReady;
-      } else {
-        document.getElementById("callStatus").textContent = t.callConnected;
-      }
+      syncGateUI();
+    }
+
+    function unlockWithLocation(coordsText) {
+      locationVerified = true;
+      lastCoordsText = coordsText;
+      syncGateUI();
     }
 
     function checkLiveLocation() {
@@ -459,15 +516,14 @@
         useFallbackLocation();
         return;
       }
-      statusEl.textContent = uiLang === "ta"
-        ? "GPS இருப்பிடம் சரிபார்க்கப்படுகிறது..."
-        : "Checking live GPS coordinates...";
+      statusEl.className = "status-box";
+      statusEl.textContent = uiText[uiLang].locChecking;
 
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const lat = pos.coords.latitude.toFixed(4);
           const lng = pos.coords.longitude.toFixed(4);
-          statusEl.textContent = `Live GPS Active: Lat ${lat}, Lng ${lng}`;
+          unlockWithLocation(`Live GPS Active: Lat ${lat}, Lng ${lng} • Call Gate Unlocked`);
         },
         () => {
           useFallbackLocation();
@@ -477,8 +533,7 @@
     }
 
     function useFallbackLocation() {
-      document.getElementById("locStatus").textContent =
-        "Live GPS Active: Lat 12.9440, Lng 80.1320 (Fallback Preview)";
+      unlockWithLocation("Live GPS Active: Lat 12.9440, Lng 80.1320 (Fallback Preview) • Call Gate Unlocked");
     }
 
     async function enableCameraPreviewIfAvailable() {
@@ -526,6 +581,10 @@
     }
 
     async function startRandomCall() {
+      if (!locationVerified) {
+        syncGateUI();
+        return;
+      }
       callActive = true;
       document.getElementById("callStatus").textContent = uiText[uiLang].callConnecting;
       document.getElementById("btnStartCall").disabled = true;
@@ -560,14 +619,13 @@
       clearInterval(captionTimer);
       stopCameraPreview();
 
-      document.getElementById("btnStartCall").disabled = false;
+      document.getElementById("btnStartCall").disabled = !locationVerified;
       document.getElementById("btnNextCall").disabled = true;
       document.getElementById("btnStopCall").disabled = true;
       document.getElementById("callStatus").textContent = uiText[uiLang].callStopped;
       document.getElementById("peerAvatar").textContent = "LR";
-      document.getElementById("peerLabel").textContent = "No active call";
-      document.getElementById("peerSub").textContent =
-        "Tap Start Call to match with a random guest and preview live captions.";
+      document.getElementById("peerLabel").textContent = uiText[uiLang].unlockedPeerLabel;
+      document.getElementById("peerSub").textContent = uiText[uiLang].unlockedPeerSub;
       document.getElementById("captionText").textContent =
         "Live captions will appear here during your call.";
     }
@@ -590,6 +648,8 @@
         renderPeerAndCaption();
       }
     }
+
+    syncGateUI();
   </script>
 </body>
 </html>
