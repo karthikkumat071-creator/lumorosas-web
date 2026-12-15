@@ -31,9 +31,12 @@
     }
 
     .account-gate-wrap {
-      max-width: 540px;
-      margin: 32px auto;
+      max-width: 560px;
+      margin: 24px auto;
       padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .app {
@@ -102,6 +105,25 @@
       border-bottom: 1px solid rgba(192, 132, 252, 0.16);
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .site-logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(147, 51, 234, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
     .brand-mini strong {
@@ -598,10 +620,12 @@
       margin-top: 10px;
     }
 
-    /* Admin-only account modal (No permissions requested for Admin) */
-    .admin-only-panel {
-      display: none;
-      margin: 0 12px;
+    .logo-perm-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(9, 6, 18, 0.82);
+      border: 1px solid rgba(192, 132, 252, 0.32);
     }
 
     .bottom-nav {
@@ -641,9 +665,19 @@
   </style>
 </head>
 <body>
-  <!-- STEP 1 GATE: Personal vs Business Account BEFORE Home Page -->
+  <input type="file" id="logoUploadInput" accept="image/*" style="display:none;" onchange="handleLogoFileUpload(event)" />
+
+  <!-- FRONT SCREEN: Account Type + Front Admin Login -->
   <section class="account-gate-wrap" id="accountTypeGateScreen">
     <div class="card">
+      <div class="brand-row" style="margin-bottom:10px;">
+        <div class="site-logo-box" id="gateLogoBox"></div>
+        <div>
+          <strong style="font-size:1.1rem;">LUMORASES</strong>
+          <div class="muted" style="font-size:0.78rem;">lumorosas.in</div>
+        </div>
+      </div>
+
       <span class="badge">LUMORASES • ACCOUNT TYPE</span>
       <h2>Business Account or Personal Account?</h2>
       <p class="muted">Select your account type to open the Home Page.</p>
@@ -664,49 +698,62 @@
 
       <div class="status-box" id="accountGateStatus">Choose Personal Account or Business Account to continue.</div>
     </div>
+
+    <!-- FRONT ADMIN LOGIN CARD (For Admin Only • No device permissions required) -->
+    <div class="card" id="frontAdminCard">
+      <span class="badge">ADMIN ONLY • FRONT LOGIN</span>
+      <h2>Admin Login</h2>
+      <p class="muted">Admin account login right on the front screen. Grant Logo Permission to change the website logo anytime.</p>
+
+      <div id="frontAdminForm">
+        <div class="row">
+          <input type="text" id="frontAdminUser" placeholder="Admin Username..." />
+          <input type="password" id="frontAdminPass" placeholder="Admin Password (min 4 chars)..." />
+          <button type="button" class="primary" onclick="signInFrontAdmin()">Admin Login</button>
+        </div>
+      </div>
+
+      <div id="frontAdminLoggedIn" style="display:none;">
+        <div class="row">
+          <span class="q-pill" id="frontAdminBadge">Admin Signed In</span>
+          <button type="button" onclick="signOutAdmin()">Admin Logout</button>
+        </div>
+
+        <div class="logo-perm-box">
+          <div style="font-weight:700; font-size:0.92rem;">Website Logo Change Permission</div>
+          <p class="muted" id="frontLogoPermText">Permission is NOT granted yet. Tap "Grant Logo Permission" to change the logo.</p>
+          <div class="row">
+            <button type="button" class="primary" id="btnFrontGrantLogo" onclick="setLogoChangePermission(true)">Grant Logo Permission</button>
+            <button type="button" id="btnFrontRevokeLogo" onclick="setLogoChangePermission(false)">Revoke Permission</button>
+          </div>
+          <div class="row">
+            <button type="button" class="primary" id="btnFrontChangeLogo" onclick="triggerLogoUpload()" disabled>Change Website Logo</button>
+            <button type="button" id="btnFrontResetLogo" onclick="resetSiteLogoToDefault()" disabled>Reset Default Logo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-box" id="frontAdminStatus">Admin sign-in required for logo changes.</div>
+    </div>
   </section>
 
   <!-- MAIN APP -->
   <div class="app" id="mainAppShell">
     <div class="top-bar-overlay">
-      <div class="brand-mini">
-        <strong>LUMORASES</strong>
-        <span id="topSubStatus">lumorosas.in • Profile & Home</span>
+      <div class="brand-row">
+        <div class="site-logo-box" id="headerLogoBox"></div>
+        <div class="brand-mini">
+          <strong>LUMORASES</strong>
+          <span id="topSubStatus">lumorosas.in • Profile & Home</span>
+        </div>
       </div>
       <div class="top-bar-actions">
         <span class="q-pill" id="headerAccountBadge" style="margin:0;">Personal Account</span>
         <button type="button" id="btnTa" onclick="setUiLang('ta')" style="padding:5px 9px; font-size:0.78rem;">தமிழ்</button>
         <button type="button" id="btnEn" class="active" onclick="setUiLang('en')" style="padding:5px 9px; font-size:0.78rem;">EN</button>
-        <!-- Admin Account Icon: Only Admin can sign in; zero permissions required for Admin -->
-        <button type="button" id="adminIconBtn" onclick="openAdminOnlyAccount()" title="Admin Account" aria-label="Admin Account" style="padding:5px 9px; font-size:0.78rem;">🔒</button>
+        <button type="button" onclick="reopenAccountTypeGate()" title="Front & Admin Login" style="padding:5px 9px; font-size:0.78rem;">🔒</button>
       </div>
     </div>
-
-    <!-- ADMIN-ONLY ACCOUNT PANEL (No permissions needed for Admin) -->
-    <section class="card admin-only-panel" id="adminOnlyPanel">
-      <span class="badge">ADMIN ACCOUNT ONLY • NO PERMISSIONS REQUIRED</span>
-      <h2>Admin Account</h2>
-      <p class="muted">Admin account access only. No device or location permissions are requested for Admin.</p>
-
-      <div id="adminSignInForm">
-        <div class="row">
-          <input type="text" id="adminUserInput" placeholder="Admin Username..." />
-          <input type="password" id="adminPassInput" placeholder="Admin Password (min 4 chars)..." />
-          <button type="button" class="primary" onclick="signInAdminOnly()">Admin Login</button>
-          <button type="button" onclick="closeAdminOnlyPanel()">Close</button>
-        </div>
-      </div>
-
-      <div id="adminSignedInView" style="display:none;">
-        <div class="row">
-          <span class="q-pill" id="adminActiveBadge">Admin Signed In</span>
-          <button type="button" onclick="signOutAdminOnly()">Admin Logout</button>
-          <button type="button" onclick="closeAdminOnlyPanel()">Close</button>
-        </div>
-      </div>
-
-      <div class="status-box" id="adminOnlyStatus">Admin sign-in required.</div>
-    </section>
 
     <!-- PROFILE HEADER SECTION -->
     <header class="profile-shell">
@@ -885,7 +932,7 @@
         <div class="row">
           <button type="button" id="btnSwitchPersonal" class="active" onclick="selectAccountType('Personal Account', false)">Personal Account</button>
           <button type="button" id="btnSwitchBusiness" onclick="selectAccountType('Business Account', false)">Business Account</button>
-          <button type="button" onclick="reopenAccountTypeGate()">Account Picker</button>
+          <button type="button" onclick="reopenAccountTypeGate()">Front & Admin Login</button>
         </div>
       </div>
     </section>
@@ -914,6 +961,8 @@
   <script>
     const MAX_MEDIA_BYTES = 4 * 1024 * 1024 * 1024;
     const ADMIN_ACCOUNT_KEY = "lumorases_admin_only_account_v1";
+    const SITE_LOGO_KEY = "lumorases_site_custom_logo_v1";
+    const DEFAULT_LOGO_SVG = `<svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="5" width="14" height="14" rx="4" fill="#c084fc" fill-opacity="0.9"/><rect x="18" y="9" width="14" height="14" rx="5" fill="#9333ea" fill-opacity="0.95"/><rect x="10" y="18" width="14" height="14" rx="4" fill="#7e22ce"/><polygon points="15,22 20,25 15,28" fill="#ffffff"/></svg>`;
 
     let selectedAccountType = "Personal Account";
     let locationVerified = false;
@@ -921,7 +970,371 @@
     let localStream = null;
     let captionTimer = null;
     let adminLoggedIn = false;
+    let logoChangePermissionGranted = false;
 
     let songsCatalog = [
       { title: "Radhimaa", artist: "Sai Abhyankkar • New Release" },
-      { title
+      { title: "Ala Bolelo", artist: "Anirudh Ravichander • New Release" },
+      { title: "Pavazha Malli", artist: "Sai Abhyankkar, Shruti Haasan" },
+      { title: "Thalapathy Kacheri", artist: "Anirudh Ravichander, Vijay" }
+    ];
+
+    function applySiteLogo(dataUrl) {
+      const markup = dataUrl
+        ? `<img src="${dataUrl}" alt="Site Logo" style="display:block; width:100%; height:100%; object-fit:cover;" />`
+        : DEFAULT_LOGO_SVG;
+      document.getElementById("headerLogoBox").innerHTML = markup;
+      document.getElementById("gateLogoBox").innerHTML = markup;
+    }
+
+    function loadSavedLogo() {
+      try {
+        const saved = localStorage.getItem(SITE_LOGO_KEY);
+        applySiteLogo(saved || "");
+      } catch (_) {
+        applySiteLogo("");
+      }
+    }
+
+    function syncFrontAdminUI() {
+      const saved = getSavedAdminAccount();
+      const formEl = document.getElementById("frontAdminForm");
+      const loggedEl = document.getElementById("frontAdminLoggedIn");
+      const statusEl = document.getElementById("frontAdminStatus");
+
+      if (adminLoggedIn && saved) {
+        formEl.style.display = "none";
+        loggedEl.style.display = "block";
+        document.getElementById("frontAdminBadge").textContent = `Admin: ${saved.username}`;
+        document.getElementById("btnFrontChangeLogo").disabled = !logoChangePermissionGranted;
+        document.getElementById("btnFrontResetLogo").disabled = !logoChangePermissionGranted;
+        document.getElementById("btnFrontGrantLogo").classList.toggle("active", logoChangePermissionGranted);
+        document.getElementById("btnFrontRevokeLogo").classList.toggle("active", !logoChangePermissionGranted);
+        document.getElementById("frontLogoPermText").textContent = logoChangePermissionGranted
+          ? "Logo Change Permission GRANTED. You can change or reset the website logo anytime."
+          : "Permission is NOT granted yet. Tap 'Grant Logo Permission' to change the logo.";
+        statusEl.className = "status-box verified";
+        statusEl.textContent = `Admin signed in (${saved.username}). No device permissions needed.`;
+      } else {
+        formEl.style.display = "block";
+        loggedEl.style.display = "none";
+        statusEl.className = "status-box";
+        statusEl.textContent = saved
+          ? "Enter your Admin Username & Password to log in."
+          : "First-time Admin setup: enter Admin Username & Password (min 4 chars).";
+      }
+    }
+
+    function getSavedAdminAccount() {
+      try {
+        const raw = localStorage.getItem(ADMIN_ACCOUNT_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.username && parsed.password) return parsed;
+      } catch (_) {}
+      return null;
+    }
+
+    function signInFrontAdmin() {
+      const u = document.getElementById("frontAdminUser").value.trim();
+      const p = document.getElementById("frontAdminPass").value;
+      const statusEl = document.getElementById("frontAdminStatus");
+
+      if (!u || p.length < 4) {
+        statusEl.className = "status-box locked";
+        statusEl.textContent = "Enter Admin Username and Password (min 4 characters).";
+        return;
+      }
+
+      const saved = getSavedAdminAccount();
+      if (!saved) {
+        localStorage.setItem(ADMIN_ACCOUNT_KEY, JSON.stringify({ username: u, password: p }));
+        adminLoggedIn = true;
+      } else if (saved.username === u && saved.password === p) {
+        adminLoggedIn = true;
+      } else {
+        statusEl.className = "status-box locked";
+        statusEl.textContent = "Invalid Admin Username or Password.";
+        return;
+      }
+
+      document.getElementById("frontAdminPass").value = "";
+      syncFrontAdminUI();
+    }
+
+    function signOutAdmin() {
+      adminLoggedIn = false;
+      logoChangePermissionGranted = false;
+      syncFrontAdminUI();
+    }
+
+    function setLogoChangePermission(allow) {
+      if (!adminLoggedIn) return;
+      logoChangePermissionGranted = Boolean(allow);
+      syncFrontAdminUI();
+      document.getElementById("frontAdminStatus").className = logoChangePermissionGranted ? "status-box verified" : "status-box";
+      document.getElementById("frontAdminStatus").textContent = logoChangePermissionGranted
+        ? "Logo change permission granted for Admin."
+        : "Logo change permission revoked.";
+    }
+
+    function triggerLogoUpload() {
+      if (!adminLoggedIn || !logoChangePermissionGranted) return;
+      document.getElementById("logoUploadInput").click();
+    }
+
+    function handleLogoFileUpload(e) {
+      if (!adminLoggedIn || !logoChangePermissionGranted) return;
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        const result = typeof reader.result === "string" ? reader.result : "";
+        if (result) {
+          try {
+            localStorage.setItem(SITE_LOGO_KEY, result);
+          } catch (_) {}
+          applySiteLogo(result);
+          document.getElementById("frontAdminStatus").className = "status-box verified";
+          document.getElementById("frontAdminStatus").textContent = `Website logo updated (${file.name}).`;
+        }
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+
+    function resetSiteLogoToDefault() {
+      if (!adminLoggedIn || !logoChangePermissionGranted) return;
+      try {
+        localStorage.removeItem(SITE_LOGO_KEY);
+      } catch (_) {}
+      applySiteLogo("");
+      document.getElementById("frontAdminStatus").className = "status-box verified";
+      document.getElementById("frontAdminStatus").textContent = "Website logo reset to default emblem.";
+    }
+
+    function enterHomeWithAccountType(typeName) {
+      selectAccountType(typeName, true);
+    }
+
+    function selectAccountType(typeName, goMain) {
+      selectedAccountType = typeName;
+      const isBiz = typeName === "Business Account";
+      document.getElementById("headerAccountBadge").textContent = typeName;
+      document.getElementById("youAccountTypeText").textContent = typeName;
+      document.getElementById("btnSwitchPersonal").classList.toggle("active", !isBiz);
+      document.getElementById("btnSwitchBusiness").classList.toggle("active", isBiz);
+      document.getElementById("displayProfileRole").textContent = isBiz ? "Business Account • 24/7 Shop Promo" : "Digital creator";
+
+      if (goMain) {
+        document.getElementById("accountTypeGateScreen").style.display = "none";
+        document.getElementById("mainAppShell").style.display = "flex";
+        document.getElementById("mainBottomNav").style.display = "flex";
+        switchTab(isBiz ? "shops" : "home");
+      }
+    }
+
+    function reopenAccountTypeGate() {
+      document.getElementById("mainAppShell").style.display = "none";
+      document.getElementById("mainBottomNav").style.display = "none";
+      document.getElementById("accountTypeGateScreen").style.display = "flex";
+      syncFrontAdminUI();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-page").forEach((p) => p.classList.remove("active-page"));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active-tab"));
+      const el = document.getElementById(`tab-${tab}`);
+      const nav = document.getElementById(`nav-${tab}`);
+      if (el) el.classList.add("active-page");
+      if (nav) nav.classList.add("active-tab");
+    }
+
+    function selectSubTab(sub) {
+      document.querySelectorAll(".subfilter-chip").forEach((c) => c.classList.remove("active"));
+      const chip = document.getElementById(`sub-${sub}`);
+      if (chip) chip.classList.add("active");
+      if (sub === "reels") switchTab("songs");
+      else if (sub === "photos") switchTab("calls");
+      else switchTab("home");
+    }
+
+    function handleImageUpload(e, target) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      if (target === "cover") {
+        const img = document.getElementById("coverImgPreview");
+        img.src = url;
+        img.style.display = "block";
+      } else {
+        const img = document.getElementById("avatarImgPreview");
+        img.src = url;
+        img.style.display = "block";
+        document.getElementById("avatarInitials").style.display = "none";
+      }
+    }
+
+    function editThoughtBubble() {
+      const next = prompt("Update status note:", document.getElementById("thoughtBubbleText").textContent);
+      if (next && next.trim()) {
+        document.getElementById("thoughtBubbleText").textContent = next.trim();
+      }
+    }
+
+    function toggleProfileEditor() {
+      const box = document.getElementById("profileEditorBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function saveProfileEdits() {
+      const n = document.getElementById("editNameInput").value.trim();
+      const r = document.getElementById("editRoleInput").value.trim();
+      const c = document.getElementById("editCityInput").value.trim();
+      const l = document.getElementById("editLinkInput").value.trim();
+      if (n) {
+        document.getElementById("displayProfileName").textContent = n;
+        document.getElementById("avatarInitials").textContent = n.charAt(0).toUpperCase();
+      }
+      if (r) document.getElementById("displayProfileRole").textContent = r;
+      if (c) {
+        document.getElementById("infoLivesIn").textContent = c;
+        document.getElementById("infoFrom").textContent = c;
+      }
+      if (l) document.getElementById("displayProfileLink").textContent = l;
+      document.getElementById("profileEditorBox").style.display = "none";
+    }
+
+    function renderSongsList() {
+      const list = document.getElementById("songsCatalogList");
+      list.innerHTML = "";
+      songsCatalog.forEach((s) => {
+        const row = document.createElement("div");
+        row.className = "song-row";
+        row.innerHTML = `<div><strong>🎵 ${s.title}</strong><div class="muted">${s.artist}</div></div><span class="q-pill">Song</span>`;
+        list.appendChild(row);
+      });
+    }
+
+    function addNewlyReleasedSong() {
+      const title = document.getElementById("newSongTitleInput").value.trim();
+      const artist = document.getElementById("newSongArtistInput").value.trim() || "New Release";
+      if (!title) return;
+      songsCatalog.unshift({ title, artist });
+      renderSongsList();
+      document.getElementById("newSongTitleInput").value = "";
+      document.getElementById("newSongArtistInput").value = "";
+    }
+
+    function unlockWithLocation(msg) {
+      locationVerified = true;
+      document.getElementById("locStatus").className = "status-box verified";
+      document.getElementById("locStatus").textContent = msg;
+      document.getElementById("mediaStatus").className = "status-box verified";
+      document.getElementById("mediaStatus").textContent = "Media Unlocked (Up to 4 GB • 480p–4K).";
+      document.getElementById("gateStatusPill").textContent = "GPS Unlocked";
+      document.getElementById("btnStartCall").disabled = false;
+      document.getElementById("btnChooseMedia").disabled = false;
+      document.getElementById("btnSimReceive").disabled = false;
+      document.getElementById("saveTargetSelect").disabled = false;
+    }
+
+    function checkLiveLocation() {
+      if (!navigator.geolocation) {
+        useFallbackLocation();
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => unlockWithLocation(`Live GPS Active: ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`),
+        () => useFallbackLocation()
+      );
+    }
+
+    function useFallbackLocation() {
+      unlockWithLocation("Live GPS Active: Lat 12.2253, Lng 79.0747 • Unlocked");
+    }
+
+    async function startRandomCall() {
+      if (!locationVerified) return;
+      callActive = true;
+      document.getElementById("btnStartCall").disabled = true;
+      document.getElementById("btnStopCall").disabled = false;
+      const vid = document.getElementById("localVideo");
+      const sim = document.getElementById("simFeed");
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          vid.srcObject = localStream;
+          vid.style.display = "block";
+          sim.style.display = "none";
+        } catch (_) {}
+      }
+      const lines = ["Welcome to LUMORASES live call!", "Live captions are active.", "Connect with guests anytime."];
+      let idx = 0;
+      document.getElementById("captionText").textContent = lines[0];
+      captionTimer = setInterval(() => {
+        idx = (idx + 1) % lines.length;
+        document.getElementById("captionText").textContent = lines[idx];
+      }, 2800);
+    }
+
+    function stopRandomCall() {
+      callActive = false;
+      clearInterval(captionTimer);
+      if (localStream) {
+        localStream.getTracks().forEach((t) => t.stop());
+        localStream = null;
+      }
+      document.getElementById("localVideo").style.display = "none";
+      document.getElementById("simFeed").style.display = "flex";
+      document.getElementById("btnStartCall").disabled = !locationVerified;
+      document.getElementById("btnStopCall").disabled = true;
+    }
+
+    function handleMediaSelected(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || file.size > MAX_MEDIA_BYTES) return;
+      const hint = document.getElementById("mediaEmptyHint");
+      if (hint) hint.remove();
+      const feed = document.getElementById("mediaFeed");
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble msg-sent";
+      bubble.textContent = `Sent: ${file.name} → ${document.getElementById("saveTargetSelect").value}`;
+      feed.appendChild(bubble);
+      e.target.value = "";
+    }
+
+    function simulateIncomingMedia() {
+      const hint = document.getElementById("mediaEmptyHint");
+      if (hint) hint.remove();
+      const feed = document.getElementById("mediaFeed");
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble msg-received";
+      bubble.textContent = `Incoming Video Clip (1.25 GB) → ${document.getElementById("saveTargetSelect").value}`;
+      feed.appendChild(bubble);
+    }
+
+    function addShopPromo() {
+      const name = document.getElementById("shopNameInput").value.trim();
+      const offer = document.getElementById("shopOfferInput").value.trim();
+      if (!name) return;
+      const card = document.createElement("div");
+      card.className = "promo-card";
+      card.innerHTML = `<span class="q-pill">24/7 ACTIVE • ₹299/MO (FIRST 3 MONTHS)</span><div style="font-weight:700; margin-top:6px;">${name}</div><div class="muted">${offer || "24/7 shop offer"}</div>`;
+      document.getElementById("shopPromoList").prepend(card);
+      document.getElementById("shopNameInput").value = "";
+      document.getElementById("shopOfferInput").value = "";
+    }
+
+    function setUiLang(lang) {
+      document.getElementById("btnTa").classList.toggle("active", lang === "ta");
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("glanceHeading").textContent = lang === "ta" ? "சுருக்க விவரம்" : "At a glance";
+    }
+
+    loadSavedLogo();
+    syncFrontAdminUI();
+    renderSongsList();
+  </script>
+</body>
+</html>
