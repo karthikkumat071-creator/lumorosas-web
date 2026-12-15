@@ -299,6 +299,22 @@
       transition: width 0.16s linear;
     }
 
+    /* WhatsApp-style Media Permission Sheet */
+    .perm-sheet {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(18, 12, 34, 0.98);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+    }
+
+    .perm-sheet h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
     .media-feed {
       margin-top: 14px;
       display: flex;
@@ -379,7 +395,6 @@
       text-align: center;
     }
 
-    /* Hidden Anonymous Admin Command Center */
     .hidden-panel {
       display: none;
     }
@@ -415,7 +430,7 @@
 </head>
 <body>
   <div class="app">
-    <!-- Header (5 taps on LUMORASES or Ctrl+Shift+L opens hidden access) -->
+    <!-- Header -->
     <header class="card topbar">
       <div class="brand" id="brandTrigger" onclick="handleBrandTap()">
         <h1>LUMORASES</h1>
@@ -493,12 +508,12 @@
       </div>
     </section>
 
-    <!-- Photo & Video Send and Receive (Up to 4 GB • 480p to 4K • User Choice Download) -->
+    <!-- Photo & Video Send and Receive (With WhatsApp-style Media Send Permission) -->
     <section class="card">
-      <span class="badge" id="mediaBadge">UP TO 4GB MEDIA • 480P–4K • CUSTOM SAVE</span>
+      <span class="badge" id="mediaBadge">MEDIA PERMISSION • UP TO 4GB • 480P–4K</span>
       <h2 id="mediaTitle">Photo & Video Send / Receive</h2>
       <p class="muted" id="mediaDesc">
-        Send/receive up to 4 GB in 480p–4K and let each user choose where to download: Mobile Storage, Memory Card, or iCloud.
+        Grant media permission to send photos or videos up to 4 GB in 480p–4K and save to Mobile Storage, Memory Card, or iCloud.
       </p>
 
       <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none;" onchange="handleMediaSelected(event)" />
@@ -529,8 +544,20 @@
 
       <div class="row">
         <input type="text" id="mediaCaptionInput" placeholder="Add a caption (optional)..." disabled />
-        <button class="primary" id="btnChooseMedia" onclick="triggerMediaPicker()" disabled>Send Photo / Video</button>
+        <button class="primary" id="btnChooseMedia" onclick="requestSendMediaPermission()" disabled>Send Photo / Video</button>
         <button id="btnSimReceive" onclick="simulateIncomingMedia()" disabled>Receive Video</button>
+      </div>
+
+      <!-- Permission Prompt (Like WhatsApp Allow / Deny for Photo & Video Send) -->
+      <div class="perm-sheet" id="mediaPermSheet">
+        <h3 id="permHeading">Allow LUMORASES to access Photos & Videos?</h3>
+        <p class="muted" id="permBody">
+          Permission is needed so you can select a photo or video from your device and send it in chat.
+        </p>
+        <div class="row">
+          <button class="primary" id="btnAllowMedia" onclick="allowMediaSendPermission()">Allow</button>
+          <button class="danger-btn" id="btnDenyMedia" onclick="denyMediaSendPermission()">Deny</button>
+        </div>
       </div>
 
       <div class="progress-wrap" id="transferProgressWrap">
@@ -538,17 +565,17 @@
       </div>
 
       <div class="status-box locked" id="mediaStatus">
-        Media Locked: Verify live location above (Max video size: 4 GB • Save to Mobile Storage / Memory Card / iCloud).
+        Media Locked: Verify live location above (Max video size: 4 GB • Photos & Videos permission required to send).
       </div>
 
       <div class="media-feed" id="mediaFeed">
         <p class="muted" id="mediaEmptyHint" style="text-align:center; padding: 14px 6px;">
-          No videos or photos shared yet. User can choose Mobile Storage, Memory Card, or iCloud on each media item.
+          No videos or photos shared yet. Tap "Send Photo / Video" to grant permission and share.
         </p>
       </div>
     </section>
 
-    <!-- Hidden Access Key Prompt (Visible only after secret trigger) -->
+    <!-- Hidden Access Key Prompt -->
     <section class="card hidden-panel" id="adminAuthCard">
       <span class="badge">PRIVATE ACCESS</span>
       <h2>Restricted Console</h2>
@@ -573,8 +600,8 @@
           <div class="v" id="admGateVal">Locked</div>
         </div>
         <div class="stat-tile">
-          <div class="k">Call & CC State</div>
-          <div class="v" id="admCallVal">Idle • CC ON</div>
+          <div class="k">Media Permission</div>
+          <div class="v" id="admPermVal">Not Granted</div>
         </div>
         <div class="stat-tile">
           <div class="k">Media Items</div>
@@ -606,6 +633,7 @@
 
     let uiLang = "en";
     let locationVerified = false;
+    let mediaSendAllowed = false;
     let lastCoordsText = "";
     let callActive = false;
     let ccEnabled = true;
@@ -643,14 +671,20 @@
         gatePeerSub: "Verify live location above to unlock Start Call and connect with random guests.",
         unlockedPeerLabel: "No active call",
         unlockedPeerSub: "Tap Start Call to match with a random guest and preview live captions.",
-        mediaBadge: "UP TO 4GB MEDIA • 480P–4K • CUSTOM SAVE",
+        mediaBadge: "MEDIA PERMISSION • UP TO 4GB • 480P–4K",
         mediaTitle: "Photo & Video Send / Receive",
-        mediaDesc: "Send/receive up to 4 GB in 480p–4K and let each user choose where to download: Mobile Storage, Memory Card, or iCloud.",
+        mediaDesc: "Grant media permission to send photos or videos up to 4 GB in 480p–4K and save to Mobile Storage, Memory Card, or iCloud.",
         mediaPlaceholder: "Add a caption (optional)...",
         btnChooseMedia: "Send Photo / Video",
         btnSimReceive: "Receive Video",
-        mediaLocked: "Media Locked: Verify live location above (Max video size: 4 GB • Mobile Storage / Memory Card / iCloud).",
-        mediaReady: "Media Ready: Choose Mobile Storage, Memory Card, or iCloud per download (Up to 4 GB • 480p–4K)."
+        permHeading: "Allow LUMORASES to access Photos & Videos?",
+        permBody: "Permission is required before choosing a photo or video to send.",
+        btnAllowMedia: "Allow",
+        btnDenyMedia: "Deny",
+        mediaLocked: "Media Locked: Verify live location above (Max video size: 4 GB • Permission required to send).",
+        mediaReady: "Media Ready: Tap Send Photo / Video to grant permission (Up to 4 GB • 480p–4K).",
+        mediaPermAllowed: "Media Permission Allowed: Select a photo or video up to 4 GB to send.",
+        mediaPermDenied: "Media Permission Denied: Tap Send Photo / Video and select Allow to send photos or videos."
       },
       ta: {
         locBadge: "கட்டாய நேரலை இருப்பிடக் கேட்",
@@ -675,14 +709,20 @@
         gatePeerSub: "Start Call-ஐத் திறக்க மேலே உள்ள நேரலை இருப்பிடத்தைச் சரிபார்க்கவும்.",
         unlockedPeerLabel: "செயலில் அழைப்பு இல்லை",
         unlockedPeerSub: "ரேண்டம் விருந்தினருடன் இணைய அழைப்பைத் தொடங்கு பட்டனைத் தட்டவும்.",
-        mediaBadge: "4GB வரை மீடியா • 480P–4K • சேமிப்புத் தேர்வு",
+        mediaBadge: "மீடியா அனுமதி • 4GB வரை • 480P–4K",
         mediaTitle: "போட்டோ & வீடியோ அனுப்பு / பெறு",
-        mediaDesc: "4 GB வரை 480p–4K மீடியாவை அனுப்பலாம்/பெறலாம்; Mobile Storage, Memory Card அல்லது iCloud-ல் பயனர் விருப்பப்படி டவுன்லோட் செய்யலாம்.",
+        mediaDesc: "போட்டோ/வீடியோ அனுப்ப அனுமதி கொடுத்து 4 GB வரை 480p–4K தரத்தில் அனுப்பலாம்; Mobile Storage, Memory Card அல்லது iCloud-ல் சேமிக்கலாம்.",
         mediaPlaceholder: "விளக்கம் சேர்க்கவும் (விருப்பம்)...",
         btnChooseMedia: "போட்டோ / வீடியோ அனுப்பு",
         btnSimReceive: "வீடியோ பெறுக",
-        mediaLocked: "பூட்டப்பட்டுள்ளது: முதலில் நேரலை இருப்பிடத்தைச் சரிபார்க்கவும் (4 GB வரை • Mobile Storage / Memory Card / iCloud).",
-        mediaReady: "தயார்: ஒவ்வொரு மீடியாவையும் Mobile Storage, Memory Card அல்லது iCloud-ல் டவுன்லோட் செய்யலாம்."
+        permHeading: "போட்டோக்கள் & வீடியோக்களை அணுக LUMORASES-க்கு அனுமதி (Allow) வழங்கவா?",
+        permBody: "போட்டோ அல்லது வீடியோ தேர்வு செய்து அனுப்ப இந்த அனுமதி அவசியம்.",
+        btnAllowMedia: "Allow (அனுமதி)",
+        btnDenyMedia: "Deny (மறு)",
+        mediaLocked: "பூட்டப்பட்டுள்ளது: முதலில் நேரலை இருப்பிடத்தைச் சரிபார்க்கவும் (4 GB வரை • அனுப்ப அனுமதி தேவை).",
+        mediaReady: "தயார்: போட்டோ/வீடியோ அனுப்ப அனுமதி வழங்க 'போட்டோ / வீடியோ அனுப்பு' தட்டவும்.",
+        mediaPermAllowed: "அனுமதி வழங்கப்பட்டது: 4 GB வரையிலான போட்டோ அல்லது வீடியோவைத் தேர்வு செய்யவும்.",
+        mediaPermDenied: "அனுமதி மறுக்கப்பட்டது: அனுப்ப மீண்டும் தட்டி Allow கொடுக்கவும்."
       }
     };
 
@@ -775,7 +815,7 @@
     function refreshAdminStats(logMsg) {
       if (!adminUnlocked) return;
       document.getElementById("admGateVal").textContent = locationVerified ? "Verified" : "Locked";
-      document.getElementById("admCallVal").textContent = `${callActive ? "In Call" : "Idle"} • ${ccEnabled ? "CC ON" : "CC OFF"}`;
+      document.getElementById("admPermVal").textContent = mediaSendAllowed ? "Allowed" : "Not Granted";
       document.getElementById("admMediaCountVal").textContent = `${mediaCount} Shared`;
       document.getElementById("admSaveVal").textContent = document.getElementById("saveTargetSelect").value;
       if (logMsg) {
@@ -811,6 +851,7 @@
         sendQ.disabled = true;
         recvQ.disabled = true;
         saveTarget.disabled = true;
+        document.getElementById("mediaPermSheet").style.display = "none";
 
         if (!callActive) {
           document.getElementById("peerLabel").textContent = t.gatePeerLabel;
@@ -822,7 +863,7 @@
         callBox.className = "status-box verified";
 
         mediaBox.className = "status-box verified";
-        mediaBox.textContent = t.mediaReady;
+        mediaBox.textContent = mediaSendAllowed ? t.mediaPermAllowed : t.mediaReady;
         captionInput.disabled = false;
         chooseMediaBtn.disabled = false;
         simReceiveBtn.disabled = false;
@@ -867,6 +908,10 @@
       document.getElementById("mediaCaptionInput").placeholder = t.mediaPlaceholder;
       document.getElementById("btnChooseMedia").textContent = t.btnChooseMedia;
       document.getElementById("btnSimReceive").textContent = t.btnSimReceive;
+      document.getElementById("permHeading").textContent = t.permHeading;
+      document.getElementById("permBody").textContent = t.permBody;
+      document.getElementById("btnAllowMedia").textContent = t.btnAllowMedia;
+      document.getElementById("btnDenyMedia").textContent = t.btnDenyMedia;
 
       syncGateUI();
     }
@@ -1017,6 +1062,41 @@
       }
     }
 
+    /* WhatsApp-style Photo & Video Send Permission Flow */
+    function requestSendMediaPermission() {
+      if (!locationVerified) {
+        syncGateUI();
+        return;
+      }
+      if (mediaSendAllowed) {
+        document.getElementById("mediaFileInput").click();
+        return;
+      }
+      document.getElementById("mediaPermSheet").style.display = "block";
+      const mediaBox = document.getElementById("mediaStatus");
+      mediaBox.className = "status-box";
+      mediaBox.textContent = uiText[uiLang].permHeading;
+    }
+
+    function allowMediaSendPermission() {
+      mediaSendAllowed = true;
+      document.getElementById("mediaPermSheet").style.display = "none";
+      const mediaBox = document.getElementById("mediaStatus");
+      mediaBox.className = "status-box verified";
+      mediaBox.textContent = uiText[uiLang].mediaPermAllowed;
+      refreshAdminStats("Media permission allowed.");
+      document.getElementById("mediaFileInput").click();
+    }
+
+    function denyMediaSendPermission() {
+      mediaSendAllowed = false;
+      document.getElementById("mediaPermSheet").style.display = "none";
+      const mediaBox = document.getElementById("mediaStatus");
+      mediaBox.className = "status-box locked";
+      mediaBox.textContent = uiText[uiLang].mediaPermDenied;
+      refreshAdminStats("Media permission denied.");
+    }
+
     function formatFileSize(bytes) {
       if (bytes >= 1024 * 1024 * 1024) {
         return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
@@ -1031,11 +1111,6 @@
     function removeEmptyMediaHint() {
       const hint = document.getElementById("mediaEmptyHint");
       if (hint) hint.remove();
-    }
-
-    function triggerMediaPicker() {
-      if (!locationVerified) return;
-      document.getElementById("mediaFileInput").click();
     }
 
     function runTransferProgress(onComplete) {
@@ -1113,6 +1188,12 @@
     }
 
     function handleMediaSelected(event) {
+      if (!mediaSendAllowed) {
+        event.target.value = "";
+        requestSendMediaPermission();
+        return;
+      }
+
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
@@ -1294,6 +1375,7 @@
     function adminResetGateLock() {
       if (callActive) stopRandomCall();
       locationVerified = false;
+      mediaSendAllowed = false;
       lastCoordsText = "";
       syncGateUI();
       refreshAdminStats("Gate locked.");
@@ -1310,7 +1392,7 @@
 
     function adminClearMediaFeed() {
       const feed = document.getElementById("mediaFeed");
-      feed.innerHTML = `<p class="muted" id="mediaEmptyHint" style="text-align:center; padding: 14px 6px;">No videos or photos shared yet. User can choose Mobile Storage, Memory Card, or iCloud on each media item.</p>`;
+      feed.innerHTML = `<p class="muted" id="mediaEmptyHint" style="text-align:center; padding: 14px 6px;">No videos or photos shared yet. Tap "Send Photo / Video" to grant permission and share.</p>`;
       mediaCount = 0;
       refreshAdminStats("Media feed cleared.");
     }
