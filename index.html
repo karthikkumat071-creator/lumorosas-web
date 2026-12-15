@@ -46,51 +46,6 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
-    /* Account Type Gate Screen (Shown before Home Page) */
-    .account-gate-wrap {
-      max-width: 540px;
-      margin: 28px auto;
-    }
-
-    .choice-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .choice-card {
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(9, 6, 18, 0.82);
-      border: 1px solid rgba(192, 132, 252, 0.32);
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .choice-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--purple-light);
-      background: rgba(147, 51, 234, 0.18);
-    }
-
-    .choice-card h3 {
-      font-size: 1.05rem;
-      color: #ffffff;
-      margin-top: 6px;
-    }
-
-    .choice-card p {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-
-    .main-shell {
-      display: none;
-    }
-
     .topbar {
       display: flex;
       align-items: center;
@@ -756,40 +711,14 @@
   </style>
 </head>
 <body>
-  <!-- STEP 1 GATE: Choose Personal or Business Account BEFORE entering Home Page -->
-  <section class="account-gate-wrap" id="accountTypeGateScreen">
-    <div class="card">
-      <span class="badge">LUMORASES • ACCOUNT TYPE</span>
-      <h2>Business Account or Personal Account?</h2>
-      <p class="muted">Select your account type to continue to the Home Page.</p>
-
-      <div class="choice-grid">
-        <div class="choice-card" onclick="enterHomeWithAccountType('Personal Account')">
-          <span class="q-pill">PERSONAL</span>
-          <h3>Personal Account</h3>
-          <p>Chats, Status, Reels, Songs, Calls & 4GB Media sharing.</p>
-        </div>
-
-        <div class="choice-card" onclick="enterHomeWithAccountType('Business Account')">
-          <span class="q-pill">BUSINESS • ₹299/MO</span>
-          <h3>Business Account</h3>
-          <p>24/7 Shop Promotion Ads (₹299/month for first 3 months) + full platform.</p>
-        </div>
-      </div>
-
-      <div class="status-box" id="accountGateStatus">Choose Personal Account or Business Account to open Home Page.</div>
-    </div>
-  </section>
-
-  <!-- MAIN APP (Shown ONLY after selecting Personal or Business Account) -->
-  <div class="app main-shell" id="mainAppShell">
+  <div class="app">
+    <!-- Top Header -->
     <header class="card topbar">
       <div class="brand" id="brandTrigger" onclick="handleBrandTap()">
         <h1>LUMORASES</h1>
         <p id="homeSubTitle">lumorosas.in • Chats & Status</p>
       </div>
       <div class="top-actions">
-        <span class="q-pill" id="headerAccountBadge" style="margin:0;">Personal Account</span>
         <div class="lang-group">
           <button type="button" id="btnTa" onclick="setUiLang('ta')">தமிழ்</button>
           <button type="button" id="btnEn" class="active" onclick="setUiLang('en')">EN</button>
@@ -865,7 +794,7 @@
       <div class="status-box verified" id="adminLogBox">Private admin place unlocked.</div>
     </section>
 
-    <!-- TAB 1: HOME PAGE (CHATS + STATUS) -->
+    <!-- TAB 1: CHATS + STATUS -->
     <main class="tab-page active-page" id="tab-chats">
       <section class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -1030,7 +959,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: SONGS -->
+    <!-- TAB 3: SONGS (Auto New Song Release List) -->
     <section class="tab-page" id="tab-songs">
       <div class="card">
         <span class="badge">SONGS CATALOG • NEW RELEASES AUTO-ADD</span>
@@ -1179,17 +1108,6 @@
     <!-- TAB 7: YOU -->
     <section class="tab-page" id="tab-you">
       <div class="card">
-        <span class="badge">ACCOUNT TYPE</span>
-        <h2>Personal or Business Account</h2>
-        <p class="muted">Current mode: <strong id="youAccountTypeText">Personal Account</strong>. Switch anytime.</p>
-        <div class="row">
-          <button type="button" id="btnSwitchPersonal" class="active" onclick="selectAccountType('Personal Account', false)">Personal Account</button>
-          <button type="button" id="btnSwitchBusiness" onclick="selectAccountType('Business Account', false)">Business Account</button>
-          <button type="button" onclick="reopenAccountTypeGate()">Show Account Picker</button>
-        </div>
-      </div>
-
-      <div class="card">
         <span class="badge" id="locBadge">MANDATORY LIVE LOCATION GATE</span>
         <h2 id="locTitle">Live Location Verification Required</h2>
         <p class="muted" id="locDesc">Verify your live GPS location to unlock instant random video calls and media sharing.</p>
@@ -1239,7 +1157,7 @@
   </div>
 
   <!-- Bottom Navigation -->
-  <nav class="bottom-nav" id="mainBottomNav" style="display:none;" aria-label="Main Navigation">
+  <nav class="bottom-nav" aria-label="Main Navigation">
     <button type="button" class="nav-btn active-tab" id="nav-chats" onclick="switchTab('chats')">
       <span class="ico">💬</span>
       <span>Chats</span>
@@ -1286,7 +1204,6 @@
       { title: "Oorum Blood", artist: "Sai Abhyankkar, Paal Dabba", isNew: false }
     ];
 
-    let selectedAccountType = "";
     let songsCatalog = [];
     let uiLang = "en";
     let loggedInAccount = "";
@@ -1419,32 +1336,6 @@
 
     const langNames = { en: "ENGLISH CC", ta: "தமிழ் CC", hi: "हिन्दी CC", es: "ESPAÑOL CC", fr: "FRANÇAIS CC", ar: "العربية CC", ja: "日本語 CC" };
 
-    function selectAccountType(typeName, goHome) {
-      selectedAccountType = typeName;
-      document.getElementById("headerAccountBadge").textContent = typeName;
-      document.getElementById("youAccountTypeText").textContent = typeName;
-      document.getElementById("btnSwitchPersonal").classList.toggle("active", typeName === "Personal Account");
-      document.getElementById("btnSwitchBusiness").classList.toggle("active", typeName === "Business Account");
-
-      if (goHome) {
-        document.getElementById("accountTypeGateScreen").style.display = "none";
-        document.getElementById("mainAppShell").style.display = "flex";
-        document.getElementById("mainBottomNav").style.display = "flex";
-        switchTab(typeName === "Business Account" ? "shops" : "chats");
-      }
-    }
-
-    function enterHomeWithAccountType(typeName) {
-      selectAccountType(typeName, true);
-    }
-
-    function reopenAccountTypeGate() {
-      document.getElementById("mainAppShell").style.display = "none";
-      document.getElementById("mainBottomNav").style.display = "none";
-      document.getElementById("accountTypeGateScreen").style.display = "block";
-      document.getElementById("accountGateStatus").textContent = "Select Personal Account or Business Account to continue to Home Page.";
-    }
-
     function loadSongsCatalog() {
       try {
         const raw = localStorage.getItem(SONGS_STORAGE_KEY);
@@ -1571,4 +1462,684 @@
     }
 
     function playCurrentReelSong() {
-      const label = document.getElementById("reelSongSelect").value || (reelsData[currentReelIdx % reelsData.length] && reelsData[currentReelIdx % reelsData.length].song) ||
+      const label = document.getElementById("reelSongSelect").value || (reelsData[currentReelIdx % reelsData.length] && reelsData[currentReelIdx % reelsData.length].song) || "Song";
+      playToneForSong(label);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-page").forEach((el) => el.classList.remove("active-page"));
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active-tab"));
+      const page = document.getElementById(`tab-${tabName}`);
+      const nav = document.getElementById(`nav-${tabName}`);
+      if (page) page.classList.add("active-page");
+      if (nav) nav.classList.add("active-tab");
+      const labels = { chats: "Chats & Status", reels: "Reels", songs: "Songs", calls: "Calls", media: "Media", shops: "Shops", you: "You" };
+      document.getElementById("homeSubTitle").textContent = `lumorosas.in • ${labels[tabName] || "Chats"}`;
+    }
+
+    function toggleStatusComposer() {
+      const box = document.getElementById("statusComposerBox");
+      document.getElementById("statusViewerBox").style.display = "none";
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    function viewStatusItem(idx) {
+      const item = statusesData[idx];
+      if (!item) return;
+      document.getElementById("statusComposerBox").style.display = "none";
+      document.getElementById("statusViewerTitle").textContent = item.author;
+      document.getElementById("statusViewerBody").textContent = item.text;
+      document.getElementById("statusViewerSong").textContent = `🎵 ${item.song}`;
+      document.getElementById("statusViewerBox").style.display = "block";
+    }
+
+    function closeStatusViewer() {
+      document.getElementById("statusViewerBox").style.display = "none";
+    }
+
+    function publishUserStatus() {
+      const txt = document.getElementById("newStatusTextInput").value.trim();
+      const song = document.getElementById("statusSongSelect").value;
+      if (!txt) return;
+      statusesData.unshift({ author: "My Status", text: txt, song });
+      const strip = document.getElementById("statusStrip");
+      const item = document.createElement("div");
+      item.className = "status-item";
+      item.onclick = () => viewStatusItem(0);
+      item.innerHTML = `<div class="status-ring"><div class="status-ring-inner">ME</div></div><span class="status-label">${txt}</span>`;
+      strip.insertBefore(item, strip.children[1] || null);
+      document.getElementById("newStatusTextInput").value = "";
+      document.getElementById("statusComposerBox").style.display = "none";
+      viewStatusItem(0);
+    }
+
+    function renderReel() {
+      const r = reelsData[currentReelIdx % reelsData.length];
+      document.getElementById("reelBadgeTag").textContent = `REEL #${(currentReelIdx % reelsData.length) + 1}`;
+      document.getElementById("reelCreatorName").textContent = r.creator;
+      document.getElementById("reelCaptionText").textContent = r.caption;
+      document.getElementById("reelSongBadge").textContent = `🎵 ${r.song}`;
+      const count = r.likes + (reelLiked ? 1 : 0);
+      const likeBtn = document.getElementById("btnReelLike");
+      likeBtn.textContent = `${reelLiked ? "♥" : "♡"} Like (${count})`;
+      likeBtn.classList.toggle("active", reelLiked);
+    }
+
+    function nextReel() {
+      currentReelIdx += 1;
+      reelLiked = false;
+      renderReel();
+    }
+
+    function toggleReelLike() {
+      reelLiked = !reelLiked;
+      renderReel();
+    }
+
+    function postNewReel() {
+      const cap = document.getElementById("reelCaptionInput").value.trim();
+      const song = document.getElementById("reelSongSelect").value;
+      if (!cap) return;
+      reelsData.unshift({ creator: "@you_lumoroses", caption: cap, song, likes: 1 });
+      currentReelIdx = 0;
+      reelLiked = true;
+      document.getElementById("reelCaptionInput").value = "";
+      renderReel();
+      document.getElementById("reelAudioStatus").textContent = `Posted reel with song: ${song}`;
+    }
+
+    function filterChatList() {
+      const q = document.getElementById("chatSearchInput").value.trim().toLowerCase();
+      document.querySelectorAll("#chatListContainer .chat-row").forEach((row) => {
+        const hay = `${row.textContent} ${row.getAttribute("data-search") || ""}`.toLowerCase();
+        row.style.display = !q || hay.includes(q) ? "flex" : "none";
+      });
+    }
+
+    function addShopPromoPreview() {
+      const name = document.getElementById("shopNameInput").value.trim();
+      const offer = document.getElementById("shopOfferInput").value.trim();
+      if (!name) return;
+      const box = document.createElement("div");
+      box.className = "promo-card";
+      box.innerHTML = `
+        <span class="q-pill">24/7 ACTIVE • ₹299/MO (FIRST 3 MONTHS)</span>
+        <div style="font-weight:700; margin-top:6px;">${name}</div>
+        <div class="muted">${offer || "24/7 shop promotion offer active."}</div>
+      `;
+      document.getElementById("shopPromoList").prepend(box);
+      document.getElementById("shopNameInput").value = "";
+      document.getElementById("shopOfferInput").value = "";
+    }
+
+    function getSavedAdminCreds() {
+      try {
+        const raw = localStorage.getItem(ADMIN_CREDS_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.username && parsed.password) return parsed;
+      } catch (_) {}
+      return null;
+    }
+
+    function setSavedAdminCreds(username, password) {
+      localStorage.setItem(ADMIN_CREDS_STORAGE_KEY, JSON.stringify({ username, password }));
+    }
+
+    function generateHumanChallenge() {
+      const a = Math.floor(Math.random() * 8) + 2;
+      const b = Math.floor(Math.random() * 8) + 1;
+      captchaExpected = a + b;
+      humanVerified = false;
+      document.getElementById("captchaQuestion").textContent = `${a} + ${b} = ?`;
+      document.getElementById("captchaAnswerInput").value = "";
+    }
+
+    function isValidEmailOrMobile(val) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const mobileRegex = /^\+?[0-9]{10,14}$/;
+      return emailRegex.test(val) || mobileRegex.test(val.replace(/\s+/g, ""));
+    }
+
+    function verifyHumanCheck() {
+      const ans = parseInt(document.getElementById("captchaAnswerInput").value.trim(), 10);
+      const loginBox = document.getElementById("loginStatus");
+      if (ans === captchaExpected) {
+        humanVerified = true;
+        loginBox.className = "status-box verified";
+        loginBox.textContent = "Human confirmed (Not a robot). Now tap Send Code.";
+      } else {
+        humanVerified = false;
+        loginBox.className = "status-box locked";
+        loginBox.textContent = "Human check failed. Enter the correct sum.";
+      }
+    }
+
+    function sendVerificationCode() {
+      const contact = document.getElementById("loginContactInput").value.trim();
+      const loginBox = document.getElementById("loginStatus");
+      if (!isValidEmailOrMobile(contact)) {
+        loginBox.className = "status-box locked";
+        loginBox.textContent = "Enter a valid Email ID or Mobile Number.";
+        return;
+      }
+      if (!humanVerified) {
+        const ans = parseInt(document.getElementById("captchaAnswerInput").value.trim(), 10);
+        if (ans === captchaExpected) {
+          humanVerified = true;
+        } else {
+          loginBox.className = "status-box locked";
+          loginBox.textContent = "Robot protection: Confirm Human first.";
+          return;
+        }
+      }
+      generatedOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById("otpStepRow").style.display = "flex";
+      loginBox.className = "status-box verified";
+      loginBox.textContent = `Human confirmed. Verification code for ${contact}: ${generatedOtpCode}`;
+    }
+
+    function completeLogin() {
+      const contact = document.getElementById("loginContactInput").value.trim();
+      const enteredOtp = document.getElementById("loginOtpInput").value.trim();
+      const loginBox = document.getElementById("loginStatus");
+      if (!humanVerified || enteredOtp !== generatedOtpCode) {
+        loginBox.className = "status-box locked";
+        loginBox.textContent = "Complete Human check and enter the exact 6-digit code.";
+        return;
+      }
+      loggedInAccount = contact;
+      document.getElementById("loginFormArea").style.display = "none";
+      document.getElementById("loggedInBar").style.display = "flex";
+      document.getElementById("loggedInUserBadge").textContent = `Verified: ${loggedInAccount}`;
+      loginBox.className = "status-box verified";
+      loginBox.textContent = `Logged in as ${loggedInAccount}.`;
+    }
+
+    function logoutUser() {
+      loggedInAccount = "";
+      humanVerified = false;
+      generatedOtpCode = "";
+      document.getElementById("loginContactInput").value = "";
+      document.getElementById("loginOtpInput").value = "";
+      document.getElementById("otpStepRow").style.display = "none";
+      document.getElementById("loginFormArea").style.display = "block";
+      document.getElementById("loggedInBar").style.display = "none";
+      generateHumanChallenge();
+      document.getElementById("loginStatus").className = "status-box locked";
+      document.getElementById("loginStatus").textContent = "Not Logged In: Enter Email/Mobile & complete Human / Robot check.";
+    }
+
+    function refreshAdminStats(logMsg) {
+      if (!adminUnlocked) return;
+      const saved = getSavedAdminCreds();
+      document.getElementById("admAccountVal").textContent = saved ? saved.username : "Active";
+      document.getElementById("admGateVal").textContent = locationVerified ? "Verified" : "Locked";
+      document.getElementById("admSongsCountVal").textContent = `${songsCatalog.length} Songs`;
+      document.getElementById("admSaveVal").textContent = document.getElementById("saveTargetSelect").value;
+      if (logMsg) document.getElementById("adminLogBox").textContent = logMsg;
+    }
+
+    function syncGateUI() {
+      const t = uiText[uiLang];
+      const locBox = document.getElementById("locStatus");
+      const callBox = document.getElementById("callStatus");
+      const startBtn = document.getElementById("btnStartCall");
+      const mediaBox = document.getElementById("mediaStatus");
+
+      if (!locationVerified) {
+        locBox.className = "status-box locked";
+        locBox.textContent = t.locLocked;
+        callBox.className = "status-box locked";
+        callBox.textContent = t.callLocked;
+        startBtn.disabled = true;
+        mediaBox.className = "status-box locked";
+        mediaBox.textContent = t.mediaLocked;
+        ["mediaCaptionInput", "btnChooseMedia", "btnSimReceive", "sendQualitySelect", "receiveQualitySelect", "saveTargetSelect"].forEach((id) => {
+          document.getElementById(id).disabled = true;
+        });
+        document.getElementById("mediaPermSheet").style.display = "none";
+        document.getElementById("homeGatePill").textContent = "Location Locked";
+        document.getElementById("homeGateTime").textContent = "Locked";
+        document.getElementById("homeGateSub").textContent = "Verify live GPS to unlock calls & media sharing";
+      } else {
+        locBox.className = "status-box verified";
+        locBox.textContent = lastCoordsText;
+        callBox.className = "status-box verified";
+        callBox.textContent = callActive ? t.callConnected : t.callReady;
+        startBtn.disabled = callActive;
+        mediaBox.className = "status-box verified";
+        mediaBox.textContent = mediaSendAllowed ? t.mediaPermAllowed : t.mediaReady;
+        ["mediaCaptionInput", "btnChooseMedia", "btnSimReceive", "sendQualitySelect", "receiveQualitySelect", "saveTargetSelect"].forEach((id) => {
+          document.getElementById(id).disabled = false;
+        });
+        document.getElementById("homeGatePill").textContent = "GPS Unlocked";
+        document.getElementById("homeGateTime").textContent = "Active";
+        document.getElementById("homeGateSub").textContent = "Live location verified • Calls & Media unlocked";
+      }
+      refreshAdminStats();
+    }
+
+    function setUiLang(lang) {
+      uiLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btnTa").classList.toggle("active", lang === "ta");
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      const t = uiText[lang];
+      document.getElementById("chatsHeading").textContent = t.chatsHeading;
+      document.getElementById("locBadge").textContent = t.locBadge;
+      document.getElementById("locTitle").textContent = t.locTitle;
+      document.getElementById("locDesc").textContent = t.locDesc;
+      document.getElementById("btnCheckLoc").textContent = t.btnCheckLoc;
+      document.getElementById("btnFallbackLoc").textContent = t.btnFallbackLoc;
+      document.getElementById("callBadge").textContent = t.callBadge;
+      document.getElementById("callTitle").textContent = t.callTitle;
+      document.getElementById("callDesc").textContent = t.callDesc;
+      document.getElementById("btnStartCall").textContent = t.btnStartCall;
+      document.getElementById("btnNextCall").textContent = t.btnNextCall;
+      document.getElementById("btnStopCall").textContent = t.btnStopCall;
+      document.getElementById("mediaBadge").textContent = t.mediaBadge;
+      document.getElementById("mediaTitle").textContent = t.mediaTitle;
+      document.getElementById("mediaDesc").textContent = t.mediaDesc;
+      document.getElementById("btnChooseMedia").textContent = t.btnChooseMedia;
+      document.getElementById("btnSimReceive").textContent = t.btnSimReceive;
+      document.getElementById("permHeading").textContent = t.permHeading;
+      document.getElementById("permBody").textContent = t.permBody;
+      document.getElementById("btnAllowMedia").textContent = t.btnAllowMedia;
+      document.getElementById("btnDenyMedia").textContent = t.btnDenyMedia;
+      syncGateUI();
+    }
+
+    function unlockWithLocation(coordsText) {
+      locationVerified = true;
+      lastCoordsText = coordsText;
+      syncGateUI();
+    }
+
+    function checkLiveLocation() {
+      const statusEl = document.getElementById("locStatus");
+      if (!navigator.geolocation) {
+        useFallbackLocation();
+        return;
+      }
+      statusEl.className = "status-box";
+      statusEl.textContent = uiText[uiLang].locChecking;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => unlockWithLocation(`Live GPS Active: Lat ${pos.coords.latitude.toFixed(4)}, Lng ${pos.coords.longitude.toFixed(4)} • Unlocked`),
+        () => useFallbackLocation(),
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function useFallbackLocation() {
+      unlockWithLocation("Live GPS Active: Lat 12.9440, Lng 80.1320 (Fallback Preview) • Unlocked");
+    }
+
+    async function enableCameraPreviewIfAvailable() {
+      const videoEl = document.getElementById("localVideo");
+      const simEl = document.getElementById("simFeed");
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          videoEl.srcObject = localStream;
+          videoEl.style.display = "block";
+          simEl.style.display = "none";
+          return;
+        } catch (_) {}
+      }
+      videoEl.style.display = "none";
+      simEl.style.display = "flex";
+    }
+
+    function stopCameraPreview() {
+      const videoEl = document.getElementById("localVideo");
+      const simEl = document.getElementById("simFeed");
+      if (localStream) {
+        localStream.getTracks().forEach((track) => track.stop());
+        localStream = null;
+      }
+      videoEl.srcObject = null;
+      videoEl.style.display = "none";
+      simEl.style.display = "flex";
+    }
+
+    function renderPeerAndCaption(customLine) {
+      const peer = peers[peerIndex % peers.length];
+      document.getElementById("peerAvatar").textContent = peer.code;
+      document.getElementById("peerLabel").textContent = peer.name;
+      document.getElementById("peerSub").textContent = `Topic: ${peer.topic} • Live CC Active`;
+      const lines = captionLines[captionLang] || captionLines.en;
+      const captionBar = document.getElementById("captionBar");
+      captionBar.dir = captionLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("captionLangLabel").textContent = langNames[captionLang] || "CC";
+      document.getElementById("captionText").textContent = customLine || lines[Math.floor(Math.random() * lines.length)];
+    }
+
+    async function startRandomCall() {
+      if (!locationVerified) return;
+      callActive = true;
+      document.getElementById("callStatus").textContent = uiText[uiLang].callConnecting;
+      document.getElementById("btnStartCall").disabled = true;
+      document.getElementById("btnNextCall").disabled = false;
+      document.getElementById("btnStopCall").disabled = false;
+      await enableCameraPreviewIfAvailable();
+      renderPeerAndCaption();
+      document.getElementById("callStatus").textContent = uiText[uiLang].callConnected;
+      clearInterval(captionTimer);
+      captionTimer = setInterval(() => {
+        if (callActive && ccEnabled) renderPeerAndCaption();
+      }, 3200);
+      refreshAdminStats();
+    }
+
+    function nextRandomPeer() {
+      if (!callActive) return;
+      peerIndex += 1;
+      renderPeerAndCaption();
+    }
+
+    function stopRandomCall() {
+      callActive = false;
+      clearInterval(captionTimer);
+      stopCameraPreview();
+      document.getElementById("btnStartCall").disabled = !locationVerified;
+      document.getElementById("btnNextCall").disabled = true;
+      document.getElementById("btnStopCall").disabled = true;
+      document.getElementById("callStatus").textContent = uiText[uiLang].callStopped;
+      refreshAdminStats();
+    }
+
+    function toggleCaptions() {
+      ccEnabled = !ccEnabled;
+      const btn = document.getElementById("btnCcToggle");
+      btn.textContent = ccEnabled ? "CC: ON" : "CC: OFF";
+      btn.classList.toggle("active", ccEnabled);
+      document.getElementById("captionBar").style.display = ccEnabled ? "block" : "none";
+      refreshAdminStats();
+    }
+
+    function changeCaptionLang() {
+      captionLang = document.getElementById("captionLangSelect").value;
+      if (callActive && ccEnabled) renderPeerAndCaption();
+    }
+
+    function requestSendMediaPermission() {
+      if (!locationVerified) return;
+      if (mediaSendAllowed) {
+        document.getElementById("mediaFileInput").click();
+        return;
+      }
+      document.getElementById("mediaPermSheet").style.display = "block";
+    }
+
+    function allowMediaSendPermission() {
+      mediaSendAllowed = true;
+      document.getElementById("mediaPermSheet").style.display = "none";
+      document.getElementById("mediaStatus").className = "status-box verified";
+      document.getElementById("mediaStatus").textContent = uiText[uiLang].mediaPermAllowed;
+      document.getElementById("mediaFileInput").click();
+    }
+
+    function denyMediaSendPermission() {
+      mediaSendAllowed = false;
+      document.getElementById("mediaPermSheet").style.display = "none";
+      document.getElementById("mediaStatus").className = "status-box locked";
+      document.getElementById("mediaStatus").textContent = uiText[uiLang].mediaPermDenied;
+    }
+
+    function formatFileSize(bytes) {
+      return bytes >= 1024 * 1024 * 1024
+        ? `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`
+        : `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function runTransferProgress(onComplete) {
+      const wrap = document.getElementById("transferProgressWrap");
+      const fill = document.getElementById("transferProgressFill");
+      wrap.style.display = "block";
+      fill.style.width = "0%";
+      let pct = 0;
+      const timer = setInterval(() => {
+        pct += 25;
+        fill.style.width = `${Math.min(pct, 100)}%`;
+        if (pct >= 100) {
+          clearInterval(timer);
+          setTimeout(() => {
+            wrap.style.display = "none";
+            fill.style.width = "0%";
+            onComplete();
+          }, 200);
+        }
+      }, 130);
+    }
+
+    function buildDownloadControls(fileName, getBlobUrlFn) {
+      const wrap = document.createElement("div");
+      wrap.className = "row";
+      wrap.style.marginTop = "4px";
+      const select = document.createElement("select");
+      const defaultTarget = document.getElementById("saveTargetSelect").value;
+      ["Mobile Storage", "Memory Card", "iCloud"].forEach((optVal) => {
+        const opt = document.createElement("option");
+        opt.value = optVal;
+        opt.textContent = optVal;
+        if (optVal === defaultTarget) opt.selected = true;
+        select.appendChild(opt);
+      });
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dl-btn";
+      btn.textContent = "Download";
+      btn.onclick = () => {
+        const chosen = select.value;
+        const a = document.createElement("a");
+        a.href = getBlobUrlFn();
+        a.download = `${chosen.toLowerCase().replace(/\s+/g, "-")}-${fileName}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        document.getElementById("mediaStatus").className = "status-box verified";
+        document.getElementById("mediaStatus").textContent = `Download started (${fileName}) → ${chosen}`;
+      };
+      wrap.appendChild(select);
+      wrap.appendChild(btn);
+      return wrap;
+    }
+
+    function handleMediaSelected(event) {
+      if (!mediaSendAllowed) {
+        event.target.value = "";
+        requestSendMediaPermission();
+        return;
+      }
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (file.size > MAX_MEDIA_BYTES) {
+        document.getElementById("mediaStatus").className = "status-box locked";
+        document.getElementById("mediaStatus").textContent = "Exceeds 4 GB limit.";
+        event.target.value = "";
+        return;
+      }
+      const sendQ = document.getElementById("sendQualitySelect").value;
+      const cap = document.getElementById("mediaCaptionInput").value.trim();
+      const sizeText = formatFileSize(file.size);
+      const isVideo = file.type.startsWith("video/");
+      const url = URL.createObjectURL(file);
+
+      runTransferProgress(() => {
+        const hint = document.getElementById("mediaEmptyHint");
+        if (hint) hint.remove();
+        const feed = document.getElementById("mediaFeed");
+        const bubble = document.createElement("div");
+        bubble.className = "msg-bubble msg-sent";
+        bubble.innerHTML = `<div class="msg-meta"><span>You • ${sendQ} • ${sizeText}</span><span>Now</span></div>`;
+        if (isVideo) {
+          bubble.innerHTML += `<video class="msg-media" src="${url}" controls playsinline></video>`;
+        } else {
+          bubble.innerHTML += `<img class="msg-media" src="${url}" alt="${file.name}" />`;
+        }
+        const txt = document.createElement("div");
+        txt.textContent = cap || file.name;
+        bubble.appendChild(txt);
+        bubble.appendChild(buildDownloadControls(file.name, () => url));
+        feed.appendChild(bubble);
+        feed.scrollTop = feed.scrollHeight;
+        mediaCount += 1;
+        document.getElementById("mediaCaptionInput").value = "";
+        event.target.value = "";
+        refreshAdminStats();
+      });
+    }
+
+    function simulateIncomingMedia() {
+      if (!locationVerified) return;
+      const recvQ = document.getElementById("receiveQualitySelect").value;
+      const sample = incomingSamples[sampleIndex % incomingSamples.length];
+      sampleIndex += 1;
+      runTransferProgress(() => {
+        const hint = document.getElementById("mediaEmptyHint");
+        if (hint) hint.remove();
+        const feed = document.getElementById("mediaFeed");
+        const bubble = document.createElement("div");
+        bubble.className = "msg-bubble msg-received";
+        bubble.innerHTML = `
+          <div class="msg-meta"><span>${sample.sender} • ${sample.sizeLabel}</span><span>Now</span></div>
+          <span class="q-pill">RECEIVED AT ${recvQ}</span>
+          <div class="received-card-box"><strong>${sample.fileName}</strong></div>
+          <div>${sample.caption}</div>
+        `;
+        bubble.appendChild(buildDownloadControls(sample.fileName, () => {
+          const blob = new Blob([`${sample.fileName} (${sample.sizeLabel})`], { type: "application/octet-stream" });
+          return URL.createObjectURL(blob);
+        }));
+        feed.appendChild(bubble);
+        feed.scrollTop = feed.scrollHeight;
+        mediaCount += 1;
+        refreshAdminStats();
+      });
+    }
+
+    function openPrivateAdminEntry() {
+      document.getElementById("adminSetupCard").style.display = "none";
+      document.getElementById("adminAuthCard").style.display = "none";
+      document.getElementById("adminCommandCard").style.display = "none";
+      if (adminUnlocked) {
+        document.getElementById("adminCommandCard").style.display = "block";
+        refreshAdminStats();
+        return;
+      }
+      const saved = getSavedAdminCreds();
+      if (!saved) {
+        document.getElementById("adminSetupCard").style.display = "block";
+        document.getElementById("setupAdminUserInput").focus();
+      } else {
+        document.getElementById("adminAuthCard").style.display = "block";
+        document.getElementById("adminUserInput").focus();
+      }
+    }
+
+    function saveCustomAdminCredentials() {
+      const u = document.getElementById("setupAdminUserInput").value.trim();
+      const p = document.getElementById("setupAdminPassInput").value;
+      const setupBox = document.getElementById("adminSetupStatus");
+      if (u.length < 3 || p.length < 4) {
+        setupBox.className = "status-box locked";
+        setupBox.textContent = "Username must be 3+ chars and password 4+ chars.";
+        return;
+      }
+      setSavedAdminCreds(u, p);
+      adminUnlocked = true;
+      document.getElementById("adminSetupCard").style.display = "none";
+      document.getElementById("adminCommandCard").style.display = "block";
+      refreshAdminStats(`Saved admin (${u}). Private place open.`);
+    }
+
+    function openCredentialEditor() {
+      const saved = getSavedAdminCreds();
+      adminUnlocked = false;
+      document.getElementById("adminAuthCard").style.display = "none";
+      document.getElementById("adminCommandCard").style.display = "none";
+      document.getElementById("adminSetupCard").style.display = "block";
+      document.getElementById("setupAdminUserInput").value = saved ? saved.username : "";
+      document.getElementById("setupAdminPassInput").value = "";
+    }
+
+    function handleBrandTap() {
+      brandTapCount += 1;
+      clearTimeout(brandTapTimer);
+      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1800);
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        openPrivateAdminEntry();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
+        e.preventDefault();
+        openPrivateAdminEntry();
+      }
+    });
+
+    function unlockAdminConsole() {
+      const saved = getSavedAdminCreds();
+      const authStatus = document.getElementById("adminAuthStatus");
+      if (!saved) { openPrivateAdminEntry(); return; }
+      const u = document.getElementById("adminUserInput").value.trim();
+      const p = document.getElementById("adminPassInput").value;
+      if (u === saved.username && p === saved.password) {
+        adminUnlocked = true;
+        document.getElementById("adminAuthCard").style.display = "none";
+        document.getElementById("adminCommandCard").style.display = "block";
+        refreshAdminStats(`Signed in as ${saved.username}.`);
+      } else {
+        authStatus.className = "status-box locked";
+        authStatus.textContent = "Incorrect username or password.";
+      }
+    }
+
+    function hideAllAdminPanels() {
+      adminUnlocked = false;
+      ["adminSetupCard", "adminAuthCard", "adminCommandCard"].forEach((id) => {
+        document.getElementById(id).style.display = "none";
+      });
+    }
+
+    function adminForceUnlockGate() {
+      unlockWithLocation("Live GPS Active: Verified by Operator • Unlocked");
+      refreshAdminStats("Gate verified.");
+    }
+
+    function adminResetGateLock() {
+      if (callActive) stopRandomCall();
+      locationVerified = false;
+      mediaSendAllowed = false;
+      lastCoordsText = "";
+      syncGateUI();
+      refreshAdminStats("Gate locked.");
+    }
+
+    function adminInjectTestCaption() {
+      ccEnabled = true;
+      document.getElementById("btnCcToggle").textContent = "CC: ON";
+      document.getElementById("btnCcToggle").classList.add("active");
+      document.getElementById("captionBar").style.display = "block";
+      renderPeerAndCaption("System notice: Live captions active.");
+      refreshAdminStats("Test caption pushed.");
+    }
+
+    function adminClearMediaFeed() {
+      document.getElementById("mediaFeed").innerHTML = `<p class="muted" id="mediaEmptyHint" style="text-align:center; padding:12px 6px;">No photos or videos shared yet.</p>`;
+      mediaCount = 0;
+      refreshAdminStats("Media feed cleared.");
+    }
+
+    loadSongsCatalog();
+    syncSongDropdowns();
+    renderSongsList();
+    generateHumanChallenge();
+    renderReel();
+    syncGateUI();
+  </script>
+</body>
+</html>
