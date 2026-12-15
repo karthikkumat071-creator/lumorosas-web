@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMORASES — lumorosas.in</title>
+  <style>
+    :root {
+      --bg: #090612;
+      --surface: #120c22;
+      --card: #191130;
+      --purple: #9333ea;
+      --purple-light: #c084fc;
+      --text: #f5f3ff;
+      --muted: #b7aed4;
+      --border: rgba(192, 132, 252, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1f1042 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 16px 20px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; margin-bottom: 24px;
+    }
+    .brand { font-size: 1.25rem; font-weight: 800; color: var(--purple-light); letter-spacing: 0.5px; }
+    .domain-tag { font-size: 0.85rem; color: var(--muted); }
+    .lang-group button {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .lang-group button.active { background: var(--purple); border-color: var(--purple-light); }
+    .hero {
+      background: linear-gradient(145deg, rgba(147,51,234,0.2), rgba(18,12,34,0.95));
+      border: 1px solid var(--border); border-radius: 20px; padding: 28px; margin-bottom: 24px;
+    }
+    h1 { font-size: 1.9rem; margin-bottom: 10px; }
+    p { color: var(--muted); line-height: 1.6; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      background: var(--purple); color: #fff; border: none; padding: 11px 18px;
+      border-radius: 10px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn.secondary { background: var(--card); border: 1px solid var(--border); color: var(--purple-light); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 10px; color: var(--purple-light); }
+    .status-box {
+      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      background: var(--card); border: 1px dashed var(--border); font-size: 0.9rem; color: var(--text);
+    }
+    ol { padding-left: 20px; color: var(--muted); line-height: 1.75; }
+    code { background: var(--card); padding: 2px 6px; border-radius: 6px; color: var(--purple-light); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">LUMORASES</div>
+        <div class="domain-tag">lumorosas.in</div>
+      </div>
+      <div class="lang-group">
+        <button id="btn-ta" class="active" onclick="setLang('ta')">தமிழ்</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="hero-title">LUMORASES — Free Web Page Ready</h1>
+      <p id="hero-desc">lumorosas.in web page-a ippo free-ah publish pannalam. Keezha irukkura steps follow panni live link edukkalām.</p>
+      <div class="actions">
+        <button class="btn" id="loc-btn" onclick="checkLocation()">Live Location Check</button>
+        <button class="btn secondary" id="sim-btn" onclick="simLocation()">Preview Fallback GPS</button>
+      </div>
+      <div class="status-box" id="loc-status">Location status: Waiting for check...</div>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h2 id="step-heading">Free Publish Steps (lumorosas.in)</h2>
+        <ol id="publish-steps">
+          <li><code>index.html</code> file-a oru folder-kulla save pannunga.</li>
+          <li><strong>Netlify Drop</strong> (<code>app.netlify.com/drop</code>) illana <strong>Cloudflare Pages</strong>-la free-ah drag &amp; drop panni upload pannunga.</li>
+          <li>Free HTTPS link kidaichadhum mobile &amp; desktop-la open panni test pannunga.</li>
+          <li><code>lumorosas.in</code> domain ready-ah irundha, registrar DNS-la hosting record add panni link pannunga.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 id="next-heading">Next Step Plan</h2>
+        <p id="next-desc">First page live aanadhukku apram, aduthu namma onnu onna add pannalaam: Random Video Call + Live Captions, Live Location tracking, 24/7 Shop Ads, matrum Admin controls.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const copy = {
+      ta: {
+        title: "LUMORASES — Free Web Page Ready",
+        desc: "lumorosas.in web page-a ippo free-ah publish pannalam. Keezha irukkura steps follow panni live HTTPS link edukkalām.",
+        locBtn: "Live Location Check",
+        simBtn: "Preview Fallback GPS",
+        stepH: "Free Publish Steps (lumorosas.in)",
+        nextH: "Next Step Plan",
+        nextD: "First page live aanadhukku apram, aduthu namma onnu onna add pannalaam: Random Video Call + Live Captions, Live Location tracking, 24/7 Shop Ads, matrum Admin controls.",
+        waiting: "Location status: Check panna ready..."
+      },
+      en: {
+        title: "LUMORASES — Free Web Page Ready",
+        desc: "Your lumorosas.in starter page is ready to publish for free. Follow the steps below to get a live HTTPS link.",
+        locBtn: "Check Live Location",
+        simBtn: "Preview Fallback GPS",
+        stepH: "Free Publish Steps (lumorosas.in)",
+        nextH: "Next Step Plan",
+        nextD: "Once the first page is live, we can add features one by one: Random Video Call + Live Captions, Live Location tracking, 24/7 Shop Ads, and Admin controls.",
+        waiting: "Location status: Ready to check..."
+      }
+    };
+
+    function setLang(lang) {
+      document.getElementById("btn-ta").classList.toggle("active", lang === "ta");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      const t = copy[lang];
+      document.getElementById("hero-title").textContent = t.title;
+      document.getElementById("hero-desc").textContent = t.desc;
+      document.getElementById("loc-btn").textContent = t.locBtn;
+      document.getElementById("sim-btn").textContent = t.simBtn;
+      document.getElementById("step-heading").textContent = t.stepH;
+      document.getElementById("next-heading").textContent = t.nextH;
+      document.getElementById("next-desc").textContent = t.nextD;
+      document.getElementById("loc-status").textContent = t.waiting;
+    }
+
+    function checkLocation() {
+      const box = document.getElementById("loc-status");
+      if (!navigator.geolocation) {
+        box.textContent = "Browser geolocation support illai. Preview Fallback GPS click pannunga.";
+        return;
+      }
+      box.textContent = "Live location permission ketkuradhu...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          box.textContent = `Live GPS Active: Lat ${pos.coords.latitude.toFixed(4)}, Lng ${pos.coords.longitude.toFixed(4)}`;
+        },
+        () => {
+          box.textContent = "Location block aagirukku / deny aagirukku. 'Preview Fallback GPS' click panni test pannalam.";
+        },
+        { enableHighAccuracy: true }
+      );
+    }
+
+    function simLocation() {
+      document.getElementById("loc-status").textContent =
+        "Simulated Live GPS (Preview Fallback): Tamil Nadu, India (11.1085, 77.3411)";
+    }
+  </script>
+</body>
+</html>
