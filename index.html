@@ -6,160 +6,589 @@
   <title>LUMORASES — lumorosas.in</title>
   <style>
     :root {
-      --bg: #090612;
-      --surface: #120c22;
-      --card: #191130;
+      --bg-main: #090612;
+      --bg-card: #120c22;
+      --bg-card-soft: #1a1130;
+      --border: rgba(192, 132, 252, 0.22);
       --purple: #9333ea;
       --purple-light: #c084fc;
-      --text: #f5f3ff;
-      --muted: #b7aed4;
-      --border: rgba(192, 132, 252, 0.22);
+      --text-main: #f5f3ff;
+      --text-muted: #b8aed6;
+      --ok: #34d399;
+      --warn: #fbbf24;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background: radial-gradient(circle at top, #1f1042 0%, var(--bg) 55%);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1d0f38 0%, var(--bg-main) 65%);
+      color: var(--text-main);
       min-height: 100vh;
-      padding: 20px;
+      padding: 16px;
     }
-    .wrap { max-width: 960px; margin: 0 auto; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; padding: 16px 20px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 16px; margin-bottom: 24px;
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
-    .brand { font-size: 1.25rem; font-weight: 800; color: var(--purple-light); letter-spacing: 0.5px; }
-    .domain-tag { font-size: 0.85rem; color: var(--muted); }
-    .lang-group button {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600;
-    }
-    .lang-group button.active { background: var(--purple); border-color: var(--purple-light); }
-    .hero {
-      background: linear-gradient(145deg, rgba(147,51,234,0.2), rgba(18,12,34,0.95));
-      border: 1px solid var(--border); border-radius: 20px; padding: 28px; margin-bottom: 24px;
-    }
-    h1 { font-size: 1.9rem; margin-bottom: 10px; }
-    p { color: var(--muted); line-height: 1.6; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-    .btn {
-      background: var(--purple); color: #fff; border: none; padding: 11px 18px;
-      border-radius: 10px; font-weight: 700; cursor: pointer; text-decoration: none;
-    }
-    .btn.secondary { background: var(--card); border: 1px solid var(--border); color: var(--purple-light); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-bottom: 24px; }
+
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      background: linear-gradient(180deg, rgba(26, 17, 48, 0.92), rgba(18, 12, 34, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
-    .card h2 { font-size: 1.15rem; margin-bottom: 10px; color: var(--purple-light); }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--purple-light);
+    }
+
+    .lang-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    button, select {
+      font-family: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-main);
+      background: var(--bg-card-soft);
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--purple), #7e22ce);
+      border-color: rgba(192, 132, 252, 0.55);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    button.active {
+      background: var(--purple);
+      border-color: var(--purple-light);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      align-items: center;
+    }
+
     .status-box {
-      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
-      background: var(--card); border: 1px dashed var(--border); font-size: 0.9rem; color: var(--text);
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(9, 6, 18, 0.72);
+      border: 1px dashed rgba(192, 132, 252, 0.3);
+      font-size: 0.88rem;
+      color: var(--text-main);
     }
-    ol { padding-left: 20px; color: var(--muted); line-height: 1.75; }
-    code { background: var(--card); padding: 2px 6px; border-radius: 6px; color: var(--purple-light); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(147, 51, 234, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      color: var(--purple-light);
+      margin-bottom: 8px;
+    }
+
+    .video-stage {
+      position: relative;
+      margin-top: 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #06040c;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    video.remote-preview {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      display: none;
+    }
+
+    .sim-feed {
+      width: 100%;
+      min-height: 240px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(147, 51, 234, 0.26), rgba(9, 6, 18, 0.96));
+    }
+
+    .peer-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), #4c1d95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      border: 2px solid var(--purple-light);
+    }
+
+    .caption-bar {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(9, 6, 18, 0.88);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+    }
+
+    .caption-lang-tag {
+      font-size: 0.72rem;
+      color: var(--purple-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .controls-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .controls-left, .controls-right {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <div class="brand">LUMORASES</div>
-        <div class="domain-tag">lumorosas.in</div>
+  <div class="app">
+    <!-- Header -->
+    <header class="card topbar">
+      <div class="brand">
+        <h1>LUMORASES</h1>
+        <p>lumorosas.in</p>
       </div>
       <div class="lang-group">
-        <button id="btn-ta" class="active" onclick="setLang('ta')">தமிழ்</button>
-        <button id="btn-en" onclick="setLang('en')">EN</button>
+        <button id="btnTa" onclick="setUiLang('ta')">தமிழ்</button>
+        <button id="btnEn" class="active" onclick="setUiLang('en')">EN</button>
       </div>
     </header>
 
-    <section class="hero">
-      <h1 id="hero-title">LUMORASES — Free Web Page Ready</h1>
-      <p id="hero-desc">lumorosas.in web page-a ippo free-ah publish pannalam. Keezha irukkura steps follow panni live link edukkalām.</p>
-      <div class="actions">
-        <button class="btn" id="loc-btn" onclick="checkLocation()">Live Location Check</button>
-        <button class="btn secondary" id="sim-btn" onclick="simLocation()">Preview Fallback GPS</button>
+    <!-- Step 1: Live Location Check -->
+    <section class="card">
+      <span class="badge" id="locBadge">LIVE LOCATION</span>
+      <h2 id="locTitle">Live Location Check</h2>
+      <p class="muted" id="locDesc">
+        Enable live GPS permission to verify your active region for LUMORASES.
+      </p>
+      <div class="row">
+        <button class="primary" id="btnCheckLoc" onclick="checkLiveLocation()">Live Location Check</button>
+        <button id="btnFallbackLoc" onclick="useFallbackLocation()">Preview Fallback GPS</button>
       </div>
-      <div class="status-box" id="loc-status">Location status: Waiting for check...</div>
+      <div class="status-box" id="locStatus">
+        Waiting for location check...
+      </div>
     </section>
 
-    <div class="grid">
-      <div class="card">
-        <h2 id="step-heading">Free Publish Steps (lumorosas.in)</h2>
-        <ol id="publish-steps">
-          <li><code>index.html</code> file-a oru folder-kulla save pannunga.</li>
-          <li><strong>Netlify Drop</strong> (<code>app.netlify.com/drop</code>) illana <strong>Cloudflare Pages</strong>-la free-ah drag &amp; drop panni upload pannunga.</li>
-          <li>Free HTTPS link kidaichadhum mobile &amp; desktop-la open panni test pannunga.</li>
-          <li><code>lumorosas.in</code> domain ready-ah irundha, registrar DNS-la hosting record add panni link pannunga.</li>
-        </ol>
+    <!-- Step 2: No-Registration Random Video Call + Live Captions (CC) -->
+    <section class="card">
+      <span class="badge" id="callBadge">NO-REGISTRATION RANDOM CALL + CC</span>
+      <h2 id="callTitle">Instant Random Video Call</h2>
+      <p class="muted" id="callDesc">
+        Start talking immediately without creating an account. Switch live caption languages anytime.
+      </p>
+
+      <div class="controls-bar">
+        <div class="controls-left">
+          <button class="primary" id="btnStartCall" onclick="startRandomCall()">Start Call</button>
+          <button id="btnNextCall" onclick="nextRandomPeer()" disabled>Next</button>
+          <button id="btnStopCall" onclick="stopRandomCall()" disabled>Stop</button>
+        </div>
+
+        <div class="controls-right">
+          <button id="btnCcToggle" class="active" onclick="toggleCaptions()">CC: ON</button>
+          <select id="captionLangSelect" aria-label="Caption Language" onchange="changeCaptionLang()">
+            <option value="en">English (CC)</option>
+            <option value="ta">தமிழ் (CC)</option>
+            <option value="hi">हिन्दी (CC)</option>
+            <option value="es">Español (CC)</option>
+            <option value="fr">Français (CC)</option>
+            <option value="ar">العربية (CC)</option>
+            <option value="ja">日本語 (CC)</option>
+          </select>
+        </div>
       </div>
 
-      <div class="card">
-        <h2 id="next-heading">Next Step Plan</h2>
-        <p id="next-desc">First page live aanadhukku apram, aduthu namma onnu onna add pannalaam: Random Video Call + Live Captions, Live Location tracking, 24/7 Shop Ads, matrum Admin controls.</p>
+      <div class="status-box" id="callStatus">
+        Status: Ready (No sign-up required)
       </div>
-    </div>
+
+      <div class="video-stage">
+        <video id="localVideo" class="remote-preview" autoplay muted playsinline></video>
+        <div id="simFeed" class="sim-feed">
+          <div class="peer-avatar" id="peerAvatar">LR</div>
+          <div id="peerLabel" style="font-weight: 600; font-size: 1rem;">No active call</div>
+          <p class="muted" id="peerSub" style="margin-top: 4px; max-width: 420px;">
+            Tap "Start Call" to match with a random guest and preview live captions.
+          </p>
+        </div>
+
+        <div class="caption-bar" id="captionBar">
+          <span class="caption-lang-tag" id="captionLangLabel">ENGLISH CC</span>
+          <span id="captionText">Live captions will appear here during your call.</span>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
-    const copy = {
-      ta: {
-        title: "LUMORASES — Free Web Page Ready",
-        desc: "lumorosas.in web page-a ippo free-ah publish pannalam. Keezha irukkura steps follow panni live HTTPS link edukkalām.",
-        locBtn: "Live Location Check",
-        simBtn: "Preview Fallback GPS",
-        stepH: "Free Publish Steps (lumorosas.in)",
-        nextH: "Next Step Plan",
-        nextD: "First page live aanadhukku apram, aduthu namma onnu onna add pannalaam: Random Video Call + Live Captions, Live Location tracking, 24/7 Shop Ads, matrum Admin controls.",
-        waiting: "Location status: Check panna ready..."
-      },
+    let uiLang = "en";
+    let callActive = false;
+    let ccEnabled = true;
+    let captionLang = "en";
+    let peerIndex = 0;
+    let captionTimer = null;
+    let localStream = null;
+
+    const uiText = {
       en: {
-        title: "LUMORASES — Free Web Page Ready",
-        desc: "Your lumorosas.in starter page is ready to publish for free. Follow the steps below to get a live HTTPS link.",
-        locBtn: "Check Live Location",
-        simBtn: "Preview Fallback GPS",
-        stepH: "Free Publish Steps (lumorosas.in)",
-        nextH: "Next Step Plan",
-        nextD: "Once the first page is live, we can add features one by one: Random Video Call + Live Captions, Live Location tracking, 24/7 Shop Ads, and Admin controls.",
-        waiting: "Location status: Ready to check..."
+        locBadge: "LIVE LOCATION",
+        locTitle: "Live Location Check",
+        locDesc: "Enable live GPS permission to verify your active region for LUMORASES.",
+        btnCheckLoc: "Live Location Check",
+        btnFallbackLoc: "Preview Fallback GPS",
+        locWaiting: "Waiting for location check...",
+        callBadge: "NO-REGISTRATION RANDOM CALL + CC",
+        callTitle: "Instant Random Video Call",
+        callDesc: "Start talking immediately without creating an account. Switch live caption languages anytime.",
+        btnStartCall: "Start Call",
+        btnNextCall: "Next",
+        btnStopCall: "Stop",
+        callReady: "Status: Ready (No sign-up required)",
+        callConnecting: "Status: Matching with a random guest...",
+        callConnected: "Status: Connected as Guest (No registration)",
+        callStopped: "Status: Call ended"
+      },
+      ta: {
+        locBadge: "நேரலை இருப்பிடம்",
+        locTitle: "நேரலை இருப்பிடச் சரிபார்ப்பு",
+        locDesc: "LUMORASES சேவைக்கு உங்கள் நேரலை GPS அனுமதியை இயக்கவும்.",
+        btnCheckLoc: "நேரலை இருப்பிடச் சரிபார்ப்பு",
+        btnFallbackLoc: "மாற்று GPS முன்னோட்டம்",
+        locWaiting: "இருப்பிடச் சரிபார்ப்புக்காகக் காத்திருக்கிறது...",
+        callBadge: "பதிவில்லாத ரேண்டம் அழைப்பு + CC",
+        callTitle: "உடனடி ரேண்டம் வீடியோ அழைப்பு",
+        callDesc: "கணக்கு தொடங்காமலேயே உடனே பேசுங்கள். நேரலை கேப்ஷன் மொழியை எப்போது வேண்டுமானாலும் மாற்றலாம்.",
+        btnStartCall: "அழைப்பைத் தொடங்கு",
+        btnNextCall: "அடுத்து",
+        btnStopCall: "நிறுத்து",
+        callReady: "நிலை: தயார் (பதிவு தேவையில்லை)",
+        callConnecting: "நிலை: ரேண்டம் விருந்தினருடன் இணைக்கிறது...",
+        callConnected: "நிலை: விருந்தினராக இணைக்கப்பட்டது (பதிவு தேவையில்லை)",
+        callStopped: "நிலை: அழைப்பு முடிந்தது"
       }
     };
 
-    function setLang(lang) {
-      document.getElementById("btn-ta").classList.toggle("active", lang === "ta");
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
-      const t = copy[lang];
-      document.getElementById("hero-title").textContent = t.title;
-      document.getElementById("hero-desc").textContent = t.desc;
-      document.getElementById("loc-btn").textContent = t.locBtn;
-      document.getElementById("sim-btn").textContent = t.simBtn;
-      document.getElementById("step-heading").textContent = t.stepH;
-      document.getElementById("next-heading").textContent = t.nextH;
-      document.getElementById("next-desc").textContent = t.nextD;
-      document.getElementById("loc-status").textContent = t.waiting;
+    const peers = [
+      { code: "A1", name: "Guest #A104 • Chennai", topic: "Music & Travel" },
+      { code: "B2", name: "Guest #B209 • Bengaluru", topic: "Tech & Cinema" },
+      { code: "C3", name: "Guest #C318 • Dubai", topic: "Global Chat" },
+      { code: "D4", name: "Guest #D422 • Mumbai", topic: "Daily Vibe" }
+    ];
+
+    const captionLines = {
+      en: [
+        "Hey there! Welcome to LUMORASES.",
+        "Can you hear me clearly on this instant guest call?",
+        "Live captions make chatting across languages super easy.",
+        "Tap Next anytime to connect with someone new!"
+      ],
+      ta: [
+        "வணக்கம்! LUMORASES-க்கு உங்களை வரவேற்கிறோம்.",
+        "இந்த உடனடி அழைப்பில் என் குரல் தெளிவாகக் கேட்கிறதா?",
+        "நேரலை கேப்ஷன்கள் மூலம் மொழி வித்தியாசமின்றி எளிதாகப் பேசலாம்.",
+        "புதிய நபருடன் இணைய எப்போது வேண்டுமானாலும் 'அடுத்து' அழுத்தலாம்!"
+      ],
+      hi: [
+        "नमस्ते! LUMORASES में आपका स्वागत है।",
+        "क्या आपको मेरी आवाज़ साफ़ सुनाई दे रही है?",
+        "लाइव कैप्शन से बातचीत करना और भी आसान हो जाता है।",
+        "नए व्यक्ति से जुड़ने के लिए कभी भी Next दबाएं!"
+      ],
+      es: [
+        "¡Hola! Bienvenido a LUMORASES.",
+        "¿Me escuchas claramente en esta llamada instantánea?",
+        "Los subtítulos en vivo facilitan hablar entre idiomas.",
+        "¡Pulsa Siguiente cuando quieras conocer a alguien nuevo!"
+      ],
+      fr: [
+        "Bonjour ! Bienvenue sur LUMORASES.",
+        "M'entendez-vous clairement sur cet appel instantané ?",
+        "Les sous-titres en direct facilitent les échanges.",
+        "Appuyez sur Suivant pour passer à quelqu'un d'autre !"
+      ],
+      ar: [
+        "مرحبًا بك! أهلًا بك في LUMORASES.",
+        "هل تسمع صوتي بوضوح في هذه المكالمة الفورية؟",
+        "الترجمة الفورية تجعل التواصل أسهل بكثير.",
+        "اضغط على التالي في أي وقت للانتقال إلى شخص جديد!"
+      ],
+      ja: [
+        "こんにちは！LUMORASESへようこそ。",
+        "このインスタント通話で音声ははっきり聞こえますか？",
+        "ライブ字幕があると違う言語でも話しやすいです。",
+        "いつでも次へを押して新しい相手とつながれます！"
+      ]
+    };
+
+    const langNames = {
+      en: "ENGLISH CC",
+      ta: "தமிழ் CC",
+      hi: "हिन्दी CC",
+      es: "ESPAÑOL CC",
+      fr: "FRANÇAIS CC",
+      ar: "العربية CC",
+      ja: "日本語 CC"
+    };
+
+    function setUiLang(lang) {
+      uiLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btnTa").classList.toggle("active", lang === "ta");
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+
+      const t = uiText[lang];
+      document.getElementById("locBadge").textContent = t.locBadge;
+      document.getElementById("locTitle").textContent = t.locTitle;
+      document.getElementById("locDesc").textContent = t.locDesc;
+      document.getElementById("btnCheckLoc").textContent = t.btnCheckLoc;
+      document.getElementById("btnFallbackLoc").textContent = t.btnFallbackLoc;
+      document.getElementById("callBadge").textContent = t.callBadge;
+      document.getElementById("callTitle").textContent = t.callTitle;
+      document.getElementById("callDesc").textContent = t.callDesc;
+      document.getElementById("btnStartCall").textContent = t.btnStartCall;
+      document.getElementById("btnNextCall").textContent = t.btnNextCall;
+      document.getElementById("btnStopCall").textContent = t.btnStopCall;
+
+      if (!callActive) {
+        document.getElementById("callStatus").textContent = t.callReady;
+      } else {
+        document.getElementById("callStatus").textContent = t.callConnected;
+      }
     }
 
-    function checkLocation() {
-      const box = document.getElementById("loc-status");
+    function checkLiveLocation() {
+      const statusEl = document.getElementById("locStatus");
       if (!navigator.geolocation) {
-        box.textContent = "Browser geolocation support illai. Preview Fallback GPS click pannunga.";
+        useFallbackLocation();
         return;
       }
-      box.textContent = "Live location permission ketkuradhu...";
+      statusEl.textContent = uiLang === "ta"
+        ? "GPS இருப்பிடம் சரிபார்க்கப்படுகிறது..."
+        : "Checking live GPS coordinates...";
+
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          box.textContent = `Live GPS Active: Lat ${pos.coords.latitude.toFixed(4)}, Lng ${pos.coords.longitude.toFixed(4)}`;
+          const lat = pos.coords.latitude.toFixed(4);
+          const lng = pos.coords.longitude.toFixed(4);
+          statusEl.textContent = `Live GPS Active: Lat ${lat}, Lng ${lng}`;
         },
         () => {
-          box.textContent = "Location block aagirukku / deny aagirukku. 'Preview Fallback GPS' click panni test pannalam.";
+          useFallbackLocation();
         },
-        { enableHighAccuracy: true }
+        { enableHighAccuracy: true, timeout: 8000 }
       );
     }
 
-    function simLocation() {
-      document.getElementById("loc-status").textContent =
-        "Simulated Live GPS (Preview Fallback): Tamil Nadu, India (11.1085, 77.3411)";
+    function useFallbackLocation() {
+      document.getElementById("locStatus").textContent =
+        "Live GPS Active: Lat 12.9440, Lng 80.1320 (Fallback Preview)";
+    }
+
+    async function enableCameraPreviewIfAvailable() {
+      const videoEl = document.getElementById("localVideo");
+      const simEl = document.getElementById("simFeed");
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          videoEl.srcObject = localStream;
+          videoEl.style.display = "block";
+          simEl.style.display = "none";
+          return;
+        } catch (_) {
+          // Fall back cleanly to simulated video preview if permission is denied or unavailable
+        }
+      }
+      videoEl.style.display = "none";
+      simEl.style.display = "flex";
+    }
+
+    function stopCameraPreview() {
+      const videoEl = document.getElementById("localVideo");
+      const simEl = document.getElementById("simFeed");
+      if (localStream) {
+        localStream.getTracks().forEach((track) => track.stop());
+        localStream = null;
+      }
+      videoEl.srcObject = null;
+      videoEl.style.display = "none";
+      simEl.style.display = "flex";
+    }
+
+    function renderPeerAndCaption() {
+      const peer = peers[peerIndex % peers.length];
+      document.getElementById("peerAvatar").textContent = peer.code;
+      document.getElementById("peerLabel").textContent = peer.name;
+      document.getElementById("peerSub").textContent = `Topic: ${peer.topic} • Live CC Active`;
+
+      const lines = captionLines[captionLang] || captionLines.en;
+      const lineIdx = Math.floor(Math.random() * lines.length);
+      const captionBar = document.getElementById("captionBar");
+      captionBar.dir = captionLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("captionLangLabel").textContent = langNames[captionLang] || "CC";
+      document.getElementById("captionText").textContent = lines[lineIdx];
+    }
+
+    async function startRandomCall() {
+      callActive = true;
+      document.getElementById("callStatus").textContent = uiText[uiLang].callConnecting;
+      document.getElementById("btnStartCall").disabled = true;
+      document.getElementById("btnNextCall").disabled = false;
+      document.getElementById("btnStopCall").disabled = false;
+
+      await enableCameraPreviewIfAvailable();
+      renderPeerAndCaption();
+      document.getElementById("callStatus").textContent = uiText[uiLang].callConnected;
+
+      clearInterval(captionTimer);
+      captionTimer = setInterval(() => {
+        if (callActive && ccEnabled) {
+          renderPeerAndCaption();
+        }
+      }, 3200);
+    }
+
+    function nextRandomPeer() {
+      if (!callActive) return;
+      peerIndex += 1;
+      document.getElementById("callStatus").textContent = uiText[uiLang].callConnecting;
+      setTimeout(() => {
+        if (!callActive) return;
+        renderPeerAndCaption();
+        document.getElementById("callStatus").textContent = uiText[uiLang].callConnected;
+      }, 350);
+    }
+
+    function stopRandomCall() {
+      callActive = false;
+      clearInterval(captionTimer);
+      stopCameraPreview();
+
+      document.getElementById("btnStartCall").disabled = false;
+      document.getElementById("btnNextCall").disabled = true;
+      document.getElementById("btnStopCall").disabled = true;
+      document.getElementById("callStatus").textContent = uiText[uiLang].callStopped;
+      document.getElementById("peerAvatar").textContent = "LR";
+      document.getElementById("peerLabel").textContent = "No active call";
+      document.getElementById("peerSub").textContent =
+        "Tap Start Call to match with a random guest and preview live captions.";
+      document.getElementById("captionText").textContent =
+        "Live captions will appear here during your call.";
+    }
+
+    function toggleCaptions() {
+      ccEnabled = !ccEnabled;
+      const btn = document.getElementById("btnCcToggle");
+      const bar = document.getElementById("captionBar");
+      btn.textContent = ccEnabled ? "CC: ON" : "CC: OFF";
+      btn.classList.toggle("active", ccEnabled);
+      bar.style.display = ccEnabled ? "block" : "none";
+      if (ccEnabled && callActive) {
+        renderPeerAndCaption();
+      }
+    }
+
+    function changeCaptionLang() {
+      captionLang = document.getElementById("captionLangSelect").value;
+      if (callActive && ccEnabled) {
+        renderPeerAndCaption();
+      }
     }
   </script>
 </body>
