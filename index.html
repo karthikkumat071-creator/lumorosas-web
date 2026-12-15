@@ -16,6 +16,7 @@
       --text-muted: #b8aed6;
       --ok: #34d399;
       --warn: #fbbf24;
+      --danger: #f87171;
     }
 
     * {
@@ -56,6 +57,11 @@
       flex-wrap: wrap;
     }
 
+    .brand {
+      user-select: none;
+      cursor: default;
+    }
+
     .brand h1 {
       font-size: 1.25rem;
       letter-spacing: 0.06em;
@@ -72,7 +78,7 @@
       gap: 8px;
     }
 
-    button, select, input[type="text"] {
+    button, select, input[type="text"], input[type="password"] {
       font-family: inherit;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -87,13 +93,13 @@
       cursor: pointer;
     }
 
-    input[type="text"] {
+    input[type="text"], input[type="password"] {
       flex: 1;
       min-width: 170px;
       outline: none;
     }
 
-    input[type="text"]:focus {
+    input[type="text"]:focus, input[type="password"]:focus {
       border-color: var(--purple-light);
     }
 
@@ -123,6 +129,13 @@
       padding: 7px 12px;
       font-size: 0.82rem;
       width: fit-content;
+    }
+
+    button.danger-btn {
+      background: rgba(248, 113, 113, 0.16);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      font-weight: 600;
     }
 
     button:disabled, input:disabled, select:disabled {
@@ -365,13 +378,46 @@
       border: 1px solid rgba(192, 132, 252, 0.35);
       text-align: center;
     }
+
+    /* Hidden Anonymous Admin Command Center */
+    .hidden-panel {
+      display: none;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat-tile {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(9, 6, 18, 0.78);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+    }
+
+    .stat-tile .k {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-tile .v {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Header -->
+    <!-- Header (5 taps on LUMORASES or Ctrl+Shift+L opens hidden access) -->
     <header class="card topbar">
-      <div class="brand">
+      <div class="brand" id="brandTrigger" onclick="handleBrandTap()">
         <h1>LUMORASES</h1>
         <p>lumorosas.in</p>
       </div>
@@ -501,10 +547,62 @@
         </p>
       </div>
     </section>
+
+    <!-- Hidden Access Key Prompt (Visible only after secret trigger) -->
+    <section class="card hidden-panel" id="adminAuthCard">
+      <span class="badge">PRIVATE ACCESS</span>
+      <h2>Restricted Console</h2>
+      <p class="muted">Enter access key to open console.</p>
+      <div class="row">
+        <input type="password" id="adminKeyInput" placeholder="Access key..." onkeydown="if(event.key==='Enter') unlockAdminConsole()" />
+        <button class="primary" onclick="unlockAdminConsole()">Unlock</button>
+        <button onclick="hideAllAdminPanels()">Cancel</button>
+      </div>
+      <div class="status-box locked" id="adminAuthStatus">Key required.</div>
+    </section>
+
+    <!-- Hidden Anonymous Admin Command Center -->
+    <section class="card hidden-panel" id="adminCommandCard">
+      <span class="badge">ANONYMOUS OPERATOR CONSOLE</span>
+      <h2>Command Center</h2>
+      <p class="muted">Operator identity remains anonymous. Monitor and control live platform states.</p>
+
+      <div class="admin-grid">
+        <div class="stat-tile">
+          <div class="k">Location Gate</div>
+          <div class="v" id="admGateVal">Locked</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">Call & CC State</div>
+          <div class="v" id="admCallVal">Idle • CC ON</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">Media Items</div>
+          <div class="v" id="admMediaCountVal">0 Shared</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">Default Save Target</div>
+          <div class="v" id="admSaveVal">Mobile Storage</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="primary" onclick="adminForceUnlockGate()">Verify Gate Now</button>
+        <button onclick="adminResetGateLock()">Lock Gate</button>
+        <button onclick="adminInjectTestCaption()">Push Test CC</button>
+        <button class="danger-btn" onclick="adminClearMediaFeed()">Clear Media Feed</button>
+        <button onclick="hideAllAdminPanels()">Lock & Hide</button>
+      </div>
+
+      <div class="status-box verified" id="adminLogBox">
+        Console active in anonymous mode.
+      </div>
+    </section>
   </div>
 
   <script>
     const MAX_MEDIA_BYTES = 4 * 1024 * 1024 * 1024; // 4 GB
+    const SECRET_ACCESS_KEY = "LR-ADMIN-2026";
 
     let uiLang = "en";
     let locationVerified = false;
@@ -514,6 +612,10 @@
     let captionLang = "en";
     let peerIndex = 0;
     let sampleIndex = 0;
+    let mediaCount = 0;
+    let brandTapCount = 0;
+    let brandTapTimer = null;
+    let adminUnlocked = false;
     let captionTimer = null;
     let localStream = null;
 
@@ -670,11 +772,15 @@
       ja: "日本語 CC"
     };
 
-    function formatFileSize(bytes) {
-      if (bytes >= 1024 * 1024 * 1024) {
-        return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+    function refreshAdminStats(logMsg) {
+      if (!adminUnlocked) return;
+      document.getElementById("admGateVal").textContent = locationVerified ? "Verified" : "Locked";
+      document.getElementById("admCallVal").textContent = `${callActive ? "In Call" : "Idle"} • ${ccEnabled ? "CC ON" : "CC OFF"}`;
+      document.getElementById("admMediaCountVal").textContent = `${mediaCount} Shared`;
+      document.getElementById("admSaveVal").textContent = document.getElementById("saveTargetSelect").value;
+      if (logMsg) {
+        document.getElementById("adminLogBox").textContent = logMsg;
       }
-      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
     }
 
     function syncGateUI() {
@@ -733,6 +839,7 @@
           document.getElementById("peerSub").textContent = t.unlockedPeerSub;
         }
       }
+      refreshAdminStats();
     }
 
     function setUiLang(lang) {
@@ -824,7 +931,7 @@
       simEl.style.display = "flex";
     }
 
-    function renderPeerAndCaption() {
+    function renderPeerAndCaption(customLine) {
       const peer = peers[peerIndex % peers.length];
       document.getElementById("peerAvatar").textContent = peer.code;
       document.getElementById("peerLabel").textContent = peer.name;
@@ -835,7 +942,7 @@
       const captionBar = document.getElementById("captionBar");
       captionBar.dir = captionLang === "ar" ? "rtl" : "ltr";
       document.getElementById("captionLangLabel").textContent = langNames[captionLang] || "CC";
-      document.getElementById("captionText").textContent = lines[lineIdx];
+      document.getElementById("captionText").textContent = customLine || lines[lineIdx];
     }
 
     async function startRandomCall() {
@@ -859,6 +966,7 @@
           renderPeerAndCaption();
         }
       }, 3200);
+      refreshAdminStats();
     }
 
     function nextRandomPeer() {
@@ -886,6 +994,7 @@
       document.getElementById("peerSub").textContent = uiText[uiLang].unlockedPeerSub;
       document.getElementById("captionText").textContent =
         "Live captions will appear here during your call.";
+      refreshAdminStats();
     }
 
     function toggleCaptions() {
@@ -898,6 +1007,7 @@
       if (ccEnabled && callActive) {
         renderPeerAndCaption();
       }
+      refreshAdminStats();
     }
 
     function changeCaptionLang() {
@@ -905,6 +1015,13 @@
       if (callActive && ccEnabled) {
         renderPeerAndCaption();
       }
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes >= 1024 * 1024 * 1024) {
+        return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+      }
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
     }
 
     function nowTimeStr() {
@@ -1061,11 +1178,13 @@
 
         feed.appendChild(bubble);
         feed.scrollTop = feed.scrollHeight;
+        mediaCount += 1;
 
         mediaBox.className = "status-box verified";
         mediaBox.textContent = `Sent ${file.name} (${sendQuality} • ${sizeText}) — Choose Mobile Storage, Memory Card, or iCloud to download.`;
         captionInput.value = "";
         event.target.value = "";
+        refreshAdminStats();
       });
     }
 
@@ -1106,10 +1225,94 @@
 
         feed.appendChild(bubble);
         feed.scrollTop = feed.scrollHeight;
+        mediaCount += 1;
 
         mediaBox.className = "status-box verified";
         mediaBox.textContent = `Received ${sample.fileName} (${recvQuality} • ${sample.sizeLabel}) — User can save to Mobile Storage, Memory Card, or iCloud.`;
+        refreshAdminStats();
       });
+    }
+
+    /* Hidden Anonymous Admin Command Center Controls */
+    function openSecretKeyPrompt() {
+      if (adminUnlocked) {
+        document.getElementById("adminCommandCard").style.display = "block";
+        refreshAdminStats();
+        return;
+      }
+      document.getElementById("adminAuthCard").style.display = "block";
+      document.getElementById("adminKeyInput").value = "";
+      document.getElementById("adminKeyInput").focus();
+    }
+
+    function handleBrandTap() {
+      brandTapCount += 1;
+      clearTimeout(brandTapTimer);
+      brandTapTimer = setTimeout(() => {
+        brandTapCount = 0;
+      }, 1800);
+
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        openSecretKeyPrompt();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
+        e.preventDefault();
+        openSecretKeyPrompt();
+      }
+    });
+
+    function unlockAdminConsole() {
+      const entered = document.getElementById("adminKeyInput").value.trim();
+      const authStatus = document.getElementById("adminAuthStatus");
+      if (entered === SECRET_ACCESS_KEY) {
+        adminUnlocked = true;
+        document.getElementById("adminAuthCard").style.display = "none";
+        document.getElementById("adminCommandCard").style.display = "block";
+        refreshAdminStats("Unlocked in anonymous mode.");
+      } else {
+        authStatus.className = "status-box locked";
+        authStatus.textContent = "Invalid key.";
+      }
+    }
+
+    function hideAllAdminPanels() {
+      adminUnlocked = false;
+      document.getElementById("adminAuthCard").style.display = "none";
+      document.getElementById("adminCommandCard").style.display = "none";
+      document.getElementById("adminKeyInput").value = "";
+    }
+
+    function adminForceUnlockGate() {
+      unlockWithLocation("Live GPS Active: Verified by Operator • Unlocked");
+      refreshAdminStats("Gate verified.");
+    }
+
+    function adminResetGateLock() {
+      if (callActive) stopRandomCall();
+      locationVerified = false;
+      lastCoordsText = "";
+      syncGateUI();
+      refreshAdminStats("Gate locked.");
+    }
+
+    function adminInjectTestCaption() {
+      ccEnabled = true;
+      document.getElementById("btnCcToggle").textContent = "CC: ON";
+      document.getElementById("btnCcToggle").classList.add("active");
+      document.getElementById("captionBar").style.display = "block";
+      renderPeerAndCaption("System notice: Live captions active.");
+      refreshAdminStats("Test caption pushed.");
+    }
+
+    function adminClearMediaFeed() {
+      const feed = document.getElementById("mediaFeed");
+      feed.innerHTML = `<p class="muted" id="mediaEmptyHint" style="text-align:center; padding: 14px 6px;">No videos or photos shared yet. User can choose Mobile Storage, Memory Card, or iCloud on each media item.</p>`;
+      mediaCount = 0;
+      refreshAdminStats("Media feed cleared.");
     }
 
     syncGateUI();
