@@ -9,6 +9,7 @@
       --bg-main: #090612;
       --bg-card: #120c22;
       --bg-card-soft: #1a1130;
+      --bg-bar: #160d2b;
       --border: rgba(192, 132, 252, 0.22);
       --purple: #9333ea;
       --purple-light: #c084fc;
@@ -27,10 +28,10 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1d0f38 0%, var(--bg-main) 65%);
+      background: radial-gradient(circle at top, #1d0f38 0%, var(--bg-main) 68%);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 16px;
+      padding: 14px 14px 88px;
     }
 
     .app {
@@ -38,38 +39,39 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(26, 17, 48, 0.92), rgba(18, 12, 34, 0.96));
+      background: linear-gradient(180deg, rgba(26, 17, 48, 0.94), rgba(18, 12, 34, 0.98));
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
+    /* Messenger-style Top Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .brand {
       user-select: none;
-      cursor: default;
+      cursor: pointer;
     }
 
     .brand h1 {
-      font-size: 1.25rem;
-      letter-spacing: 0.06em;
+      font-size: 1.3rem;
+      letter-spacing: 0.05em;
       color: #ffffff;
     }
 
     .brand p {
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       color: var(--purple-light);
     }
 
@@ -82,29 +84,30 @@
 
     .lang-group {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .private-icon-btn {
-      padding: 8px 11px;
-      font-size: 0.92rem;
-      line-height: 1;
-      border-radius: 10px;
-      border: 1px solid rgba(192, 132, 252, 0.25);
-      background: rgba(26, 17, 48, 0.72);
-      color: var(--text-muted);
+    .icon-pill-btn {
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      background: rgba(26, 17, 48, 0.85);
+      color: var(--text-main);
     }
 
-    .private-icon-btn:hover {
-      border-color: var(--purple-light);
+    .icon-pill-btn.fab {
+      background: linear-gradient(135deg, var(--purple), #7e22ce);
+      border-color: rgba(192, 132, 252, 0.6);
+      font-weight: 700;
       color: #ffffff;
     }
 
     button, select, input[type="text"], input[type="password"] {
       font-family: inherit;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      padding: 9px 14px;
+      padding: 9px 13px;
       font-size: 0.9rem;
       color: var(--text-main);
       background: var(--bg-card-soft);
@@ -117,7 +120,7 @@
 
     input[type="text"], input[type="password"] {
       flex: 1;
-      min-width: 170px;
+      min-width: 150px;
       outline: none;
     }
 
@@ -144,7 +147,7 @@
     }
 
     button.dl-btn {
-      background: rgba(147, 51, 234, 0.25);
+      background: rgba(147, 51, 234, 0.26);
       border-color: rgba(192, 132, 252, 0.5);
       color: #f5f3ff;
       font-weight: 600;
@@ -165,14 +168,117 @@
       cursor: not-allowed;
     }
 
+    .search-bar {
+      width: 100%;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: rgba(9, 6, 18, 0.78);
+      border: 1px solid rgba(192, 132, 252, 0.24);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      margin-top: 10px;
+    }
+
+    .search-bar:focus {
+      border-color: var(--purple-light);
+    }
+
+    /* Messenger Chat List Rows */
+    .chat-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 6px;
+      border-bottom: 1px solid rgba(192, 132, 252, 0.12);
+      cursor: pointer;
+      border-radius: 12px;
+      transition: background 0.15s ease;
+    }
+
+    .chat-row:last-child {
+      border-bottom: none;
+    }
+
+    .chat-row:hover {
+      background: rgba(147, 51, 234, 0.14);
+    }
+
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--purple), #4c1d95);
+      border: 1.5px solid rgba(192, 132, 252, 0.5);
+    }
+
+    .chat-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .chat-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-time {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .chat-preview {
+      margin-top: 3px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tab-page {
+      display: none;
+    }
+
+    .tab-page.active-page {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
     h2 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
+      font-size: 1.12rem;
+      margin-bottom: 5px;
     }
 
     .muted {
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.45;
     }
 
@@ -197,11 +303,11 @@
 
     .status-box {
       margin-top: 12px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: rgba(9, 6, 18, 0.72);
       border: 1px dashed rgba(192, 132, 252, 0.3);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-main);
     }
 
@@ -219,7 +325,7 @@
       display: inline-block;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       background: rgba(147, 51, 234, 0.22);
       border: 1px solid rgba(192, 132, 252, 0.4);
@@ -229,12 +335,12 @@
 
     .video-stage {
       position: relative;
-      margin-top: 14px;
+      margin-top: 12px;
       border-radius: 16px;
       overflow: hidden;
       background: #06040c;
       border: 1px solid rgba(192, 132, 252, 0.35);
-      min-height: 240px;
+      min-height: 220px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -242,15 +348,15 @@
 
     video.remote-preview {
       width: 100%;
-      max-height: 320px;
+      max-height: 300px;
       object-fit: cover;
       display: none;
     }
 
     .sim-feed {
       width: 100%;
-      min-height: 240px;
-      padding: 24px 16px;
+      min-height: 220px;
+      padding: 20px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -260,42 +366,39 @@
     }
 
     .peer-avatar {
-      width: 68px;
-      height: 68px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--purple), #4c1d95);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       border: 2px solid var(--purple-light);
     }
 
     .caption-bar {
       position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      background: rgba(9, 6, 18, 0.88);
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(9, 6, 18, 0.9);
       border: 1px solid rgba(192, 132, 252, 0.45);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 9px 12px;
       text-align: center;
-      font-size: 0.95rem;
-      line-height: 1.4;
+      font-size: 0.92rem;
       color: #ffffff;
-      backdrop-filter: blur(6px);
     }
 
     .caption-lang-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--purple-light);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .controls-bar {
@@ -342,17 +445,17 @@
     }
 
     .perm-sheet h3 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       margin-bottom: 6px;
       color: #ffffff;
     }
 
     .media-feed {
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 400px;
+      max-height: 360px;
       overflow-y: auto;
       padding: 10px;
       border-radius: 14px;
@@ -389,14 +492,6 @@
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pill-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
     }
 
     .q-pill {
@@ -413,18 +508,26 @@
 
     .msg-media {
       width: 100%;
-      max-height: 220px;
+      max-height: 210px;
       border-radius: 10px;
       object-fit: cover;
       background: #000;
     }
 
     .received-card-box {
-      padding: 14px;
+      padding: 12px;
       border-radius: 10px;
       background: radial-gradient(circle at top left, rgba(147, 51, 234, 0.32), rgba(9, 6, 18, 0.95));
       border: 1px solid rgba(192, 132, 252, 0.35);
       text-align: center;
+    }
+
+    .promo-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(9, 6, 18, 0.78);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      margin-top: 10px;
     }
 
     .hidden-panel {
@@ -433,269 +536,128 @@
 
     .admin-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
 
     .stat-tile {
-      padding: 12px;
+      padding: 11px;
       border-radius: 12px;
       background: rgba(9, 6, 18, 0.78);
       border: 1px solid rgba(192, 132, 252, 0.25);
     }
 
     .stat-tile .k {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
     .stat-tile .v {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: #ffffff;
-      margin-top: 4px;
+      margin-top: 3px;
+    }
+
+    /* Messenger-style Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(18, 12, 34, 0.96);
+      border-top: 1px solid rgba(192, 132, 252, 0.25);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px 10px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      flex: 1;
+      max-width: 130px;
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .nav-btn span.ico {
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+
+    .nav-btn.active-tab {
+      background: rgba(147, 51, 234, 0.25);
+      color: #ffffff;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Header with Admin Private Icon -->
+    <!-- Top Header -->
     <header class="card topbar">
       <div class="brand" id="brandTrigger" onclick="handleBrandTap()">
         <h1>LUMORASES</h1>
-        <p>lumorosas.in</p>
+        <p id="homeSubTitle">lumorosas.in • Chats</p>
       </div>
       <div class="top-actions">
         <div class="lang-group">
-          <button id="btnTa" onclick="setUiLang('ta')">தமிழ்</button>
-          <button id="btnEn" class="active" onclick="setUiLang('en')">EN</button>
+          <button type="button" id="btnTa" onclick="setUiLang('ta')">தமிழ்</button>
+          <button type="button" id="btnEn" class="active" onclick="setUiLang('en')">EN</button>
         </div>
-        <button
-          type="button"
-          class="private-icon-btn"
-          id="adminPrivateIconBtn"
-          title="Private Mode"
-          aria-label="Private Mode"
-          onclick="openPrivateAdminEntry()"
-        >🔒</button>
+        <button type="button" class="icon-pill-btn" onclick="switchTab('media')" title="Media">📷</button>
+        <button type="button" class="icon-pill-btn fab" onclick="switchTab('calls')" title="Quick Call">+</button>
+        <button type="button" class="icon-pill-btn" id="adminPrivateIconBtn" title="Private Mode" aria-label="Private Mode" onclick="openPrivateAdminEntry()">🔒</button>
       </div>
     </header>
 
-    <!-- Email ID or Mobile Number Login + Human / Robot Confirmation -->
-    <section class="card">
-      <span class="badge" id="loginBadge">ACCOUNT LOGIN + HUMAN / ROBOT CHECK</span>
-      <h2 id="loginTitle">Login with Email ID or Mobile Number</h2>
-      <p class="muted" id="loginDesc">
-        Enter your Email ID or Mobile Number and confirm you are a human (not a robot) to sign in.
-      </p>
-
-      <div id="loginFormArea">
-        <div class="row">
-          <input type="text" id="loginContactInput" placeholder="Enter Email ID or Mobile Number..." />
-          <button class="primary" id="btnSendLoginCode" onclick="sendVerificationCode()">Send Code</button>
-        </div>
-
-        <div class="human-box" id="humanCheckBox">
-          <div style="font-size:0.88rem; font-weight:600; color:#ffffff;" id="humanPromptLabel">
-            Human / Robot Check: Solve <span id="captchaQuestion">4 + 3 = ?</span>
-          </div>
-          <div class="row" style="margin-top:0;">
-            <input type="text" id="captchaAnswerInput" placeholder="Type answer to confirm Human..." style="max-width:220px;" />
-            <button id="btnVerifyHuman" onclick="verifyHumanCheck()">Confirm Human</button>
-            <button id="btnRefreshHuman" onclick="generateHumanChallenge()">New Check</button>
-          </div>
-        </div>
-
-        <div class="row" id="otpStepRow" style="display:none;">
-          <input type="text" id="loginOtpInput" placeholder="Enter 6-digit verification code..." style="max-width:240px;" />
-          <button class="primary" id="btnCompleteLogin" onclick="completeLogin()">Verify & Login</button>
-        </div>
-      </div>
-
-      <div id="loggedInBar" style="display:none;" class="row">
-        <span class="q-pill" id="loggedInUserBadge">Signed In</span>
-        <button onclick="logoutUser()">Logout</button>
-      </div>
-
-      <div class="status-box locked" id="loginStatus">
-        Not Logged In: Enter Email/Mobile & complete Human / Robot check.
-      </div>
-    </section>
-
-    <!-- Mandatory Live Location Gate -->
-    <section class="card">
-      <span class="badge" id="locBadge">MANDATORY LIVE LOCATION GATE</span>
-      <h2 id="locTitle">Live Location Verification Required</h2>
-      <p class="muted" id="locDesc">
-        Verify your live GPS location to unlock instant random video calls and media sharing on LUMORASES.
-      </p>
-      <div class="row">
-        <button class="primary" id="btnCheckLoc" onclick="checkLiveLocation()">Live Location Check</button>
-        <button id="btnFallbackLoc" onclick="useFallbackLocation()">Preview Fallback GPS</button>
-      </div>
-      <div class="status-box locked" id="locStatus">
-        Gate Locked: Complete Live Location Check to unlock calls & media sharing.
-      </div>
-    </section>
-
-    <!-- No-Registration Random Video Call + Live Captions (CC) -->
-    <section class="card">
-      <span class="badge" id="callBadge">NO-REGISTRATION RANDOM CALL + CC</span>
-      <h2 id="callTitle">Instant Random Video Call</h2>
-      <p class="muted" id="callDesc">
-        Start talking immediately without creating an account. Switch live caption languages anytime.
-      </p>
-
-      <div class="controls-bar">
-        <div class="controls-left">
-          <button class="primary" id="btnStartCall" onclick="startRandomCall()" disabled>Start Call</button>
-          <button id="btnNextCall" onclick="nextRandomPeer()" disabled>Next</button>
-          <button id="btnStopCall" onclick="stopRandomCall()" disabled>Stop</button>
-        </div>
-
-        <div class="controls-right">
-          <button id="btnCcToggle" class="active" onclick="toggleCaptions()">CC: ON</button>
-          <select id="captionLangSelect" aria-label="Caption Language" onchange="changeCaptionLang()">
-            <option value="en">English (CC)</option>
-            <option value="ta">தமிழ் (CC)</option>
-            <option value="hi">हिन्दी (CC)</option>
-            <option value="es">Español (CC)</option>
-            <option value="fr">Français (CC)</option>
-            <option value="ar">العربية (CC)</option>
-            <option value="ja">日本語 (CC)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="status-box locked" id="callStatus">
-        Status: Locked — Live location verification required first
-      </div>
-
-      <div class="video-stage">
-        <video id="localVideo" class="remote-preview" autoplay muted playsinline></video>
-        <div id="simFeed" class="sim-feed">
-          <div class="peer-avatar" id="peerAvatar">LR</div>
-          <div id="peerLabel" style="font-weight: 600; font-size: 1rem;">Location gate active</div>
-          <p class="muted" id="peerSub" style="margin-top: 4px; max-width: 420px;">
-            Verify live location above to unlock Start Call and connect with random guests.
-          </p>
-        </div>
-
-        <div class="caption-bar" id="captionBar">
-          <span class="caption-lang-tag" id="captionLangLabel">ENGLISH CC</span>
-          <span id="captionText">Live captions will appear here during your call.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Photo & Video Send and Receive (With WhatsApp-style Media Send Permission) -->
-    <section class="card">
-      <span class="badge" id="mediaBadge">MEDIA PERMISSION • UP TO 4GB • 480P–4K</span>
-      <h2 id="mediaTitle">Photo & Video Send / Receive</h2>
-      <p class="muted" id="mediaDesc">
-        Grant media permission to send photos or videos up to 4 GB in 480p–4K and save to Mobile Storage, Memory Card, or iCloud.
-      </p>
-
-      <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none;" onchange="handleMediaSelected(event)" />
-
-      <div class="row">
-        <select id="sendQualitySelect" aria-label="Send Quality" disabled>
-          <option value="480p">Send: 480p</option>
-          <option value="720p">Send: 720p HD</option>
-          <option value="1080p" selected>Send: 1080p Full HD</option>
-          <option value="2.7K">Send: 2.7K Ultra</option>
-          <option value="4K">Send: 4K UHD</option>
-        </select>
-
-        <select id="receiveQualitySelect" aria-label="Receive Quality" disabled>
-          <option value="480p">Receive: 480p</option>
-          <option value="720p">Receive: 720p HD</option>
-          <option value="1080p" selected>Receive: 1080p Full HD</option>
-          <option value="2.7K">Receive: 2.7K Ultra</option>
-          <option value="4K">Receive: 4K UHD</option>
-        </select>
-
-        <select id="saveTargetSelect" aria-label="Save Destination" disabled>
-          <option value="Mobile Storage" selected>Save To: Mobile Storage</option>
-          <option value="Memory Card">Save To: Memory Card</option>
-          <option value="iCloud">Save To: iCloud</option>
-        </select>
-      </div>
-
-      <div class="row">
-        <input type="text" id="mediaCaptionInput" placeholder="Add a caption (optional)..." disabled />
-        <button class="primary" id="btnChooseMedia" onclick="requestSendMediaPermission()" disabled>Send Photo / Video</button>
-        <button id="btnSimReceive" onclick="simulateIncomingMedia()" disabled>Receive Video</button>
-      </div>
-
-      <div class="perm-sheet" id="mediaPermSheet">
-        <h3 id="permHeading">Allow LUMORASES to access Photos & Videos?</h3>
-        <p class="muted" id="permBody">
-          Permission is required before choosing a photo or video to send.
-        </p>
-        <div class="row">
-          <button class="primary" id="btnAllowMedia" onclick="allowMediaSendPermission()">Allow</button>
-          <button class="danger-btn" id="btnDenyMedia" onclick="denyMediaSendPermission()">Deny</button>
-        </div>
-      </div>
-
-      <div class="progress-wrap" id="transferProgressWrap">
-        <div class="progress-fill" id="transferProgressFill"></div>
-      </div>
-
-      <div class="status-box locked" id="mediaStatus">
-        Media Locked: Verify live location above (Max video size: 4 GB • Photos & Videos permission required to send).
-      </div>
-
-      <div class="media-feed" id="mediaFeed">
-        <p class="muted" id="mediaEmptyHint" style="text-align:center; padding: 14px 6px;">
-          No videos or photos shared yet. Tap "Send Photo / Video" to grant permission and share.
-        </p>
-      </div>
-    </section>
-
-    <!-- Private Admin Place: Step A - Set Custom Username & Password -->
+    <!-- Hidden Private Admin Panels (Shown only when triggered) -->
     <section class="card hidden-panel" id="adminSetupCard">
       <span class="badge">PRIVATE ADMIN PLACE • SETUP</span>
       <h2>Set Your Admin Username & Password</h2>
-      <p class="muted">Create your own private admin credentials. You can change them anytime inside the console.</p>
+      <p class="muted">Create your private admin credentials. Change them anytime inside the console.</p>
       <div class="row">
         <input type="text" id="setupAdminUserInput" placeholder="Set Admin Username..." />
         <input type="password" id="setupAdminPassInput" placeholder="Set Admin Password (min 4 chars)..." />
       </div>
       <div class="row">
-        <button class="primary" onclick="saveCustomAdminCredentials()">Save & Enter Private Place</button>
-        <button onclick="hideAllAdminPanels()">Hide</button>
+        <button type="button" class="primary" onclick="saveCustomAdminCredentials()">Save & Enter Private Place</button>
+        <button type="button" onclick="hideAllAdminPanels()">Hide</button>
       </div>
       <div class="status-box locked" id="adminSetupStatus">Set your username and password to continue.</div>
     </section>
 
-    <!-- Private Admin Place: Step B - Custom Username & Password Sign-In -->
     <section class="card hidden-panel" id="adminAuthCard">
       <span class="badge">PRIVATE ADMIN PLACE</span>
       <h2>Private Admin Sign In</h2>
-      <p class="muted">Enter your saved admin username and password to open the private command center.</p>
+      <p class="muted">Enter your saved admin username and password.</p>
       <div class="row">
         <input type="text" id="adminUserInput" placeholder="Admin Username..." onkeydown="if(event.key==='Enter') unlockAdminConsole()" />
         <input type="password" id="adminPassInput" placeholder="Admin Password..." onkeydown="if(event.key==='Enter') unlockAdminConsole()" />
       </div>
       <div class="row">
-        <button class="primary" onclick="unlockAdminConsole()">Enter Private Place</button>
-        <button onclick="openCredentialEditor()">Change Username / Password</button>
-        <button onclick="hideAllAdminPanels()">Hide</button>
+        <button type="button" class="primary" onclick="unlockAdminConsole()">Enter Private Place</button>
+        <button type="button" onclick="openCredentialEditor()">Change Username / Password</button>
+        <button type="button" onclick="hideAllAdminPanels()">Hide</button>
       </div>
       <div class="status-box locked" id="adminAuthStatus">Credentials required.</div>
     </section>
 
-    <!-- Private Admin Place: Step C - Authenticated Private Command Center -->
     <section class="card hidden-panel" id="adminCommandCard">
       <span class="badge">PRIVATE ADMIN PLACE • ACTIVE</span>
       <h2>Admin Command Center</h2>
-      <p class="muted">Private space active. Operator identity stays hidden from public users.</p>
-
+      <p class="muted">Operator identity remains hidden from public users.</p>
       <div class="admin-grid">
         <div class="stat-tile">
           <div class="k">Admin Account</div>
@@ -714,24 +676,277 @@
           <div class="v" id="admSaveVal">Mobile Storage</div>
         </div>
       </div>
-
       <div class="row">
-        <button class="primary" onclick="adminForceUnlockGate()">Verify Gate Now</button>
-        <button onclick="adminResetGateLock()">Lock Gate</button>
-        <button onclick="adminInjectTestCaption()">Push Test CC</button>
-        <button class="danger-btn" onclick="adminClearMediaFeed()">Clear Media Feed</button>
-        <button onclick="openCredentialEditor()">Change Username / Password</button>
-        <button onclick="hideAllAdminPanels()">Lock & Hide</button>
+        <button type="button" class="primary" onclick="adminForceUnlockGate()">Verify Gate Now</button>
+        <button type="button" onclick="adminResetGateLock()">Lock Gate</button>
+        <button type="button" onclick="adminInjectTestCaption()">Push Test CC</button>
+        <button type="button" class="danger-btn" onclick="adminClearMediaFeed()">Clear Media Feed</button>
+        <button type="button" onclick="openCredentialEditor()">Change Username / Password</button>
+        <button type="button" onclick="hideAllAdminPanels()">Lock & Hide</button>
+      </div>
+      <div class="status-box verified" id="adminLogBox">Private admin place unlocked.</div>
+    </section>
+
+    <!-- TAB 1: HOME PAGE (WhatsApp-style Chats List) -->
+    <main class="tab-page active-page" id="tab-chats">
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h2 id="chatsHeading" style="font-size:1.35rem; margin:0;">Chats</h2>
+          <span class="q-pill" id="homeGatePill">Location Locked</span>
+        </div>
+
+        <input type="text" class="search-bar" id="chatSearchInput" placeholder="Search chats, rooms, or shop promos..." oninput="filterChatList()" />
+
+        <div class="chat-list" id="chatListContainer">
+          <div class="chat-row" data-search="guest lounge random video call cc" onclick="switchTab('calls')">
+            <div class="chat-avatar">CC</div>
+            <div class="chat-main">
+              <div class="chat-top">
+                <span class="chat-name">Guest Lounge (Random Call + CC)</span>
+                <span class="chat-time">Live</span>
+              </div>
+              <div class="chat-preview">No registration • Multi-language live captions ready</div>
+            </div>
+          </div>
+
+          <div class="chat-row" data-search="4gb media photo video mobile storage memory card icloud" onclick="switchTab('media')">
+            <div class="chat-avatar">4G</div>
+            <div class="chat-main">
+              <div class="chat-top">
+                <span class="chat-name">Media Exchange (Up to 4 GB)</span>
+                <span class="chat-time">480p–4K</span>
+              </div>
+              <div class="chat-preview">✓✓ Photo & Video • Save to Mobile Storage / Memory Card / iCloud</div>
+            </div>
+          </div>
+
+          <div class="chat-row" data-search="local shop promotion 24/7 299 offer" onclick="switchTab('shops')">
+            <div class="chat-avatar">SP</div>
+            <div class="chat-main">
+              <div class="chat-top">
+                <span class="chat-name">24/7 Shop Promotion Board</span>
+                <span class="chat-time">₹299/mo</span>
+              </div>
+              <div class="chat-preview">Shop promo spotlight • ₹299/month for first 3 months</div>
+            </div>
+          </div>
+
+          <div class="chat-row" data-search="location gps gate verification" onclick="switchTab('you')">
+            <div class="chat-avatar">GP</div>
+            <div class="chat-main">
+              <div class="chat-top">
+                <span class="chat-name">Live Location & Account Gate</span>
+                <span class="chat-time" id="homeGateTime">Locked</span>
+              </div>
+              <div class="chat-preview" id="homeGateSub">Verify live GPS to unlock calls & media sharing</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: CALLS (No-Registration Random Call + Live Captions) -->
+    <section class="tab-page" id="tab-calls">
+      <div class="card">
+        <span class="badge" id="callBadge">NO-REGISTRATION RANDOM CALL + CC</span>
+        <h2 id="callTitle">Instant Random Video Call</h2>
+        <p class="muted" id="callDesc">Start talking without sign-up. Switch live caption languages anytime.</p>
+
+        <div class="controls-bar">
+          <div class="controls-left">
+            <button type="button" class="primary" id="btnStartCall" onclick="startRandomCall()" disabled>Start Call</button>
+            <button type="button" id="btnNextCall" onclick="nextRandomPeer()" disabled>Next</button>
+            <button type="button" id="btnStopCall" onclick="stopRandomCall()" disabled>Stop</button>
+          </div>
+          <div class="controls-right">
+            <button type="button" id="btnCcToggle" class="active" onclick="toggleCaptions()">CC: ON</button>
+            <select id="captionLangSelect" aria-label="Caption Language" onchange="changeCaptionLang()">
+              <option value="en">English (CC)</option>
+              <option value="ta">தமிழ் (CC)</option>
+              <option value="hi">हिन्दी (CC)</option>
+              <option value="es">Español (CC)</option>
+              <option value="fr">Français (CC)</option>
+              <option value="ar">العربية (CC)</option>
+              <option value="ja">日本語 (CC)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="status-box locked" id="callStatus">Status: Locked — Live location verification required first</div>
+
+        <div class="video-stage">
+          <video id="localVideo" class="remote-preview" autoplay muted playsinline></video>
+          <div id="simFeed" class="sim-feed">
+            <div class="peer-avatar" id="peerAvatar">LR</div>
+            <div id="peerLabel" style="font-weight:600; font-size:1rem;">Location gate active</div>
+            <p class="muted" id="peerSub" style="margin-top:4px; max-width:420px;">Verify live location in You tab to unlock Start Call.</p>
+          </div>
+          <div class="caption-bar" id="captionBar">
+            <span class="caption-lang-tag" id="captionLangLabel">ENGLISH CC</span>
+            <span id="captionText">Live captions will appear here during your call.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MEDIA (Permission + Up to 4GB + 480p-4K + Save Target) -->
+    <section class="tab-page" id="tab-media">
+      <div class="card">
+        <span class="badge" id="mediaBadge">MEDIA PERMISSION • UP TO 4GB • 480P–4K</span>
+        <h2 id="mediaTitle">Photo & Video Send / Receive</h2>
+        <p class="muted" id="mediaDesc">Grant permission to send up to 4 GB in 480p–4K and download to Mobile Storage, Memory Card, or iCloud.</p>
+
+        <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none;" onchange="handleMediaSelected(event)" />
+
+        <div class="row">
+          <select id="sendQualitySelect" aria-label="Send Quality" disabled>
+            <option value="480p">Send: 480p</option>
+            <option value="720p">Send: 720p HD</option>
+            <option value="1080p" selected>Send: 1080p Full HD</option>
+            <option value="2.7K">Send: 2.7K Ultra</option>
+            <option value="4K">Send: 4K UHD</option>
+          </select>
+          <select id="receiveQualitySelect" aria-label="Receive Quality" disabled>
+            <option value="480p">Receive: 480p</option>
+            <option value="720p">Receive: 720p HD</option>
+            <option value="1080p" selected>Receive: 1080p Full HD</option>
+            <option value="2.7K">Receive: 2.7K Ultra</option>
+            <option value="4K">Receive: 4K UHD</option>
+          </select>
+          <select id="saveTargetSelect" aria-label="Save Destination" disabled>
+            <option value="Mobile Storage" selected>Save To: Mobile Storage</option>
+            <option value="Memory Card">Save To: Memory Card</option>
+            <option value="iCloud">Save To: iCloud</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <input type="text" id="mediaCaptionInput" placeholder="Add a caption (optional)..." disabled />
+          <button type="button" class="primary" id="btnChooseMedia" onclick="requestSendMediaPermission()" disabled>Send Photo / Video</button>
+          <button type="button" id="btnSimReceive" onclick="simulateIncomingMedia()" disabled>Receive Video</button>
+        </div>
+
+        <div class="perm-sheet" id="mediaPermSheet">
+          <h3 id="permHeading">Allow LUMORASES to access Photos & Videos?</h3>
+          <p class="muted" id="permBody">Permission is required before choosing a photo or video to send.</p>
+          <div class="row">
+            <button type="button" class="primary" id="btnAllowMedia" onclick="allowMediaSendPermission()">Allow</button>
+            <button type="button" class="danger-btn" id="btnDenyMedia" onclick="denyMediaSendPermission()">Deny</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap" id="transferProgressWrap">
+          <div class="progress-fill" id="transferProgressFill"></div>
+        </div>
+
+        <div class="status-box locked" id="mediaStatus">Media Locked: Verify live location first (Up to 4 GB • 480p–4K).</div>
+
+        <div class="media-feed" id="mediaFeed">
+          <p class="muted" id="mediaEmptyHint" style="text-align:center; padding:12px 6px;">No photos or videos shared yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SHOPS (24/7 Home Page Shop Promotion Ads • ₹299/mo for first 3 months) -->
+    <section class="tab-page" id="tab-shops">
+      <div class="card">
+        <span class="badge">24/7 SHOP PROMOTION • ₹299/MONTH (FIRST 3 MONTHS)</span>
+        <h2>Shop Promotion Ads</h2>
+        <p class="muted">24/7 promotional listing at ₹299/month for the first 3 months on LUMORASES.</p>
+
+        <div class="row">
+          <input type="text" id="shopNameInput" placeholder="Shop name..." />
+          <input type="text" id="shopOfferInput" placeholder="Offer details..." />
+          <button type="button" class="primary" onclick="addShopPromoPreview()">Add Promo</button>
+        </div>
+
+        <div id="shopPromoList">
+          <div class="promo-card">
+            <span class="q-pill">24/7 ACTIVE • ₹299/MO (FIRST 3 MONTHS)</span>
+            <div style="font-weight:700; margin-top:6px;">Lumoroses Local Mart</div>
+            <div class="muted">24/7 daily essentials & express delivery offer.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: YOU (Live Location Gate + Email/Mobile Login + Human/Robot Check) -->
+    <section class="tab-page" id="tab-you">
+      <div class="card">
+        <span class="badge" id="locBadge">MANDATORY LIVE LOCATION GATE</span>
+        <h2 id="locTitle">Live Location Verification Required</h2>
+        <p class="muted" id="locDesc">Verify your live GPS location to unlock instant random video calls and media sharing.</p>
+        <div class="row">
+          <button type="button" class="primary" id="btnCheckLoc" onclick="checkLiveLocation()">Live Location Check</button>
+          <button type="button" id="btnFallbackLoc" onclick="useFallbackLocation()">Preview Fallback GPS</button>
+        </div>
+        <div class="status-box locked" id="locStatus">Gate Locked: Complete Live Location Check to unlock calls & media sharing.</div>
       </div>
 
-      <div class="status-box verified" id="adminLogBox">
-        Private admin place unlocked.
+      <div class="card">
+        <span class="badge" id="loginBadge">ACCOUNT LOGIN + HUMAN / ROBOT CHECK</span>
+        <h2 id="loginTitle">Login with Email ID or Mobile Number</h2>
+        <p class="muted" id="loginDesc">Enter Email ID or Mobile Number and confirm you are human (not a robot).</p>
+
+        <div id="loginFormArea">
+          <div class="row">
+            <input type="text" id="loginContactInput" placeholder="Enter Email ID or Mobile Number..." />
+            <button type="button" class="primary" id="btnSendLoginCode" onclick="sendVerificationCode()">Send Code</button>
+          </div>
+
+          <div class="human-box" id="humanCheckBox">
+            <div style="font-size:0.88rem; font-weight:600; color:#ffffff;">
+              Human / Robot Check: Solve <span id="captchaQuestion">4 + 3 = ?</span>
+            </div>
+            <div class="row" style="margin-top:0;">
+              <input type="text" id="captchaAnswerInput" placeholder="Type answer..." style="max-width:200px;" />
+              <button type="button" id="btnVerifyHuman" onclick="verifyHumanCheck()">Confirm Human</button>
+              <button type="button" id="btnRefreshHuman" onclick="generateHumanChallenge()">New Check</button>
+            </div>
+          </div>
+
+          <div class="row" id="otpStepRow" style="display:none;">
+            <input type="text" id="loginOtpInput" placeholder="Enter 6-digit code..." style="max-width:220px;" />
+            <button type="button" class="primary" id="btnCompleteLogin" onclick="completeLogin()">Verify & Login</button>
+          </div>
+        </div>
+
+        <div id="loggedInBar" style="display:none;" class="row">
+          <span class="q-pill" id="loggedInUserBadge">Signed In</span>
+          <button type="button" onclick="logoutUser()">Logout</button>
+        </div>
+
+        <div class="status-box locked" id="loginStatus">Not Logged In: Enter Email/Mobile & complete Human / Robot check.</div>
       </div>
     </section>
   </div>
 
+  <!-- Messenger Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Main Navigation">
+    <button type="button" class="nav-btn active-tab" id="nav-chats" onclick="switchTab('chats')">
+      <span class="ico">💬</span>
+      <span>Chats</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-calls" onclick="switchTab('calls')">
+      <span class="ico">📹</span>
+      <span>Calls</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-media" onclick="switchTab('media')">
+      <span class="ico">📁</span>
+      <span>Media</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-shops" onclick="switchTab('shops')">
+      <span class="ico">🏪</span>
+      <span>Shops</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-you" onclick="switchTab('you')">
+      <span class="ico">👤</span>
+      <span>You</span>
+    </button>
+  </nav>
+
   <script>
-    const MAX_MEDIA_BYTES = 4 * 1024 * 1024 * 1024; // 4 GB
+    const MAX_MEDIA_BYTES = 4 * 1024 * 1024 * 1024;
     const ADMIN_CREDS_STORAGE_KEY = "lumorases_private_admin_creds_v1";
 
     let uiLang = "en";
@@ -756,27 +971,18 @@
 
     const uiText = {
       en: {
-        loginBadge: "ACCOUNT LOGIN + HUMAN / ROBOT CHECK",
-        loginTitle: "Login with Email ID or Mobile Number",
-        loginDesc: "Enter your Email ID or Mobile Number and confirm you are a human (not a robot) to sign in.",
-        loginPlaceholder: "Enter Email ID or Mobile Number...",
-        btnSendLoginCode: "Send Code",
-        captchaPlaceholder: "Type answer...",
-        btnVerifyHuman: "Confirm Human",
-        btnRefreshHuman: "New Check",
-        otpPlaceholder: "Enter 6-digit code...",
-        btnCompleteLogin: "Verify & Login",
-        loginLocked: "Not Logged In: Enter Email/Mobile & complete Human / Robot check.",
+        chatsHeading: "Chats",
+        subSuffix: "Chats",
         locBadge: "MANDATORY LIVE LOCATION GATE",
         locTitle: "Live Location Verification Required",
-        locDesc: "Verify your live GPS location to unlock instant random video calls and media sharing on LUMORASES.",
+        locDesc: "Verify your live GPS location to unlock instant random video calls and media sharing.",
         btnCheckLoc: "Live Location Check",
         btnFallbackLoc: "Preview Fallback GPS",
         locLocked: "Gate Locked: Complete Live Location Check to unlock calls & media sharing.",
         locChecking: "Checking live GPS coordinates...",
         callBadge: "NO-REGISTRATION RANDOM CALL + CC",
         callTitle: "Instant Random Video Call",
-        callDesc: "Start talking immediately without creating an account. Switch live caption languages anytime.",
+        callDesc: "Start talking without sign-up. Switch live caption languages anytime.",
         btnStartCall: "Start Call",
         btnNextCall: "Next",
         btnStopCall: "Stop",
@@ -785,40 +991,26 @@
         callConnecting: "Status: Matching with a random guest...",
         callConnected: "Status: Connected as Guest (No registration)",
         callStopped: "Status: Call ended",
-        gatePeerLabel: "Location gate active",
-        gatePeerSub: "Verify live location above to unlock Start Call and connect with random guests.",
-        unlockedPeerLabel: "No active call",
-        unlockedPeerSub: "Tap Start Call to match with a random guest and preview live captions.",
         mediaBadge: "MEDIA PERMISSION • UP TO 4GB • 480P–4K",
         mediaTitle: "Photo & Video Send / Receive",
-        mediaDesc: "Grant media permission to send photos or videos up to 4 GB in 480p–4K and save to Mobile Storage, Memory Card, or iCloud.",
-        mediaPlaceholder: "Add a caption (optional)...",
+        mediaDesc: "Grant permission to send up to 4 GB in 480p–4K and download to Mobile Storage, Memory Card, or iCloud.",
         btnChooseMedia: "Send Photo / Video",
         btnSimReceive: "Receive Video",
         permHeading: "Allow LUMORASES to access Photos & Videos?",
         permBody: "Permission is required before choosing a photo or video to send.",
         btnAllowMedia: "Allow",
         btnDenyMedia: "Deny",
-        mediaLocked: "Media Locked: Verify live location above (Max video size: 4 GB • Permission required to send).",
+        mediaLocked: "Media Locked: Verify live location first (Up to 4 GB • 480p–4K).",
         mediaReady: "Media Ready: Tap Send Photo / Video to grant permission (Up to 4 GB • 480p–4K).",
         mediaPermAllowed: "Media Permission Allowed: Select a photo or video up to 4 GB to send.",
-        mediaPermDenied: "Media Permission Denied: Tap Send Photo / Video and select Allow to send photos or videos."
+        mediaPermDenied: "Media Permission Denied: Tap Send Photo / Video and select Allow."
       },
       ta: {
-        loginBadge: "கணக்கு உள்நுழைவு + HUMAN / ROBOT சரிபார்ப்பு",
-        loginTitle: "Email ID அல்லது Mobile Number மூலம் உள்நுழைக",
-        loginDesc: "Email ID அல்லது Mobile Number உள்ளிட்டு, நீங்கள் Human (ரோபோ இல்லை) என்பதை உறுதி செய்து உள்நுழையவும்.",
-        loginPlaceholder: "Email ID அல்லது Mobile Number உள்ளிடவும்...",
-        btnSendLoginCode: "கோட் அனுப்பு",
-        captchaPlaceholder: "விடை உள்ளிடவும்...",
-        btnVerifyHuman: "Human உறுதி செய்",
-        btnRefreshHuman: "புதிய சரிபார்ப்பு",
-        otpPlaceholder: "6-இலக்க கோட் உள்ளிடவும்...",
-        btnCompleteLogin: "சரிபார்த்து உள்நுழைக",
-        loginLocked: "உள்நுழையவில்லை: Email/Mobile மற்றும் Human / Robot சரிபார்ப்பை முடிக்கவும்.",
+        chatsHeading: "அரட்டைகள்",
+        subSuffix: "அரட்டைகள்",
         locBadge: "கட்டாய நேரலை இருப்பிடக் கேட்",
         locTitle: "நேரலை இருப்பிடச் சரிபார்ப்பு அவசியம்",
-        locDesc: "LUMORASES-ல் ரேண்டம் வீடியோ அழைப்பு மற்றும் மீடியா பகிர்வைத் திறக்க நேரலை GPS சரிபார்க்கவும்.",
+        locDesc: "ரேண்டம் வீடியோ அழைப்பு மற்றும் மீடியா பகிர்வைத் திறக்க நேரலை GPS சரிபார்க்கவும்.",
         btnCheckLoc: "நேரலை இருப்பிடச் சரிபார்ப்பு",
         btnFallbackLoc: "மாற்று GPS முன்னோட்டம்",
         locLocked: "கேட் பூட்டப்பட்டுள்ளது: அழைப்பு & மீடியாவைத் திறக்க நேரலை இருப்பிடச் சரிபார்ப்பை முடிக்கவும்.",
@@ -834,21 +1026,16 @@
         callConnecting: "நிலை: ரேண்டம் விருந்தினருடன் இணைக்கிறது...",
         callConnected: "நிலை: விருந்தினராக இணைக்கப்பட்டது (பதிவு தேவையில்லை)",
         callStopped: "நிலை: அழைப்பு முடிந்தது",
-        gatePeerLabel: "இருப்பிடக் கேட் செயல்படுகிறது",
-        gatePeerSub: "Start Call-ஐத் திறக்க மேலே உள்ள நேரலை இருப்பிடத்தைச் சரிபார்க்கவும்.",
-        unlockedPeerLabel: "செயலில் அழைப்பு இல்லை",
-        unlockedPeerSub: "ரேண்டம் விருந்தினருடன் இணைய அழைப்பைத் தொடங்கு பட்டனைத் தட்டவும்.",
         mediaBadge: "மீடியா அனுமதி • 4GB வரை • 480P–4K",
         mediaTitle: "போட்டோ & வீடியோ அனுப்பு / பெறு",
         mediaDesc: "போட்டோ/வீடியோ அனுப்ப அனுமதி கொடுத்து 4 GB வரை 480p–4K தரத்தில் அனுப்பலாம்; Mobile Storage, Memory Card அல்லது iCloud-ல் சேமிக்கலாம்.",
-        mediaPlaceholder: "விளக்கம் சேர்க்கவும் (விருப்பம்)...",
         btnChooseMedia: "போட்டோ / வீடியோ அனுப்பு",
         btnSimReceive: "வீடியோ பெறுக",
         permHeading: "போட்டோக்கள் & வீடியோக்களை அணுக LUMORASES-க்கு அனுமதி (Allow) வழங்கவா?",
         permBody: "போட்டோ அல்லது வீடியோ தேர்வு செய்து அனுப்ப இந்த அனுமதி அவசியம்.",
         btnAllowMedia: "Allow (அனுமதி)",
         btnDenyMedia: "Deny (மறு)",
-        mediaLocked: "பூட்டப்பட்டுள்ளது: முதலில் நேரலை இருப்பிடத்தைச் சரிபார்க்கவும் (4 GB வரை • அனுப்ப அனுமதி தேவை).",
+        mediaLocked: "பூட்டப்பட்டுள்ளது: முதலில் நேரலை இருப்பிடத்தைச் சரிபார்க்கவும் (4 GB வரை).",
         mediaReady: "தயார்: போட்டோ/வீடியோ அனுப்ப அனுமதி வழங்க 'போட்டோ / வீடியோ அனுப்பு' தட்டவும்.",
         mediaPermAllowed: "அனுமதி வழங்கப்பட்டது: 4 GB வரையிலான போட்டோ அல்லது வீடியோவைத் தேர்வு செய்யவும்.",
         mediaPermDenied: "அனுமதி மறுக்கப்பட்டது: அனுப்ப மீண்டும் தட்டி Allow கொடுக்கவும்."
@@ -863,27 +1050,9 @@
     ];
 
     const incomingSamples = [
-      {
-        sender: "Guest #A104 • Chennai",
-        kind: "VIDEO RECEIVED",
-        fileName: "Cinema_Vlog_Master.mp4",
-        sizeLabel: "1.45 GB",
-        caption: "Incoming high-res video clip from guest."
-      },
-      {
-        sender: "Guest #B209 • Bengaluru",
-        kind: "VIDEO RECEIVED",
-        fileName: "Drone_Sunset_Reel.mov",
-        sizeLabel: "2.80 GB",
-        caption: "Smooth aerial footage shared in selected receive quality."
-      },
-      {
-        sender: "Guest #C318 • Dubai",
-        kind: "PHOTO RECEIVED",
-        fileName: "City_Lights_Shot.jpg",
-        sizeLabel: "14.2 MB",
-        caption: "Crisp photo received on LUMORASES."
-      }
+      { sender: "Guest #A104 • Chennai", kind: "VIDEO RECEIVED", fileName: "Cinema_Vlog_Master.mp4", sizeLabel: "1.45 GB", caption: "Incoming high-res video clip." },
+      { sender: "Guest #B209 • Bengaluru", kind: "VIDEO RECEIVED", fileName: "Drone_Sunset_Reel.mov", sizeLabel: "2.80 GB", caption: "Smooth aerial footage shared." },
+      { sender: "Guest #C318 • Dubai", kind: "PHOTO RECEIVED", fileName: "City_Lights_Shot.jpg", sizeLabel: "14.2 MB", caption: "Crisp photo received." }
     ];
 
     const captionLines = {
@@ -899,47 +1068,51 @@
         "நேரலை கேப்ஷன்கள் மூலம் மொழி வித்தியாசமின்றி எளிதாகப் பேசலாம்.",
         "புதிய நபருடன் இணைய எப்போது வேண்டுமானாலும் 'அடுத்து' அழுத்தலாம்!"
       ],
-      hi: [
-        "नमस्ते! LUMORASES में आपका स्वागत है।",
-        "क्या आपको मेरी आवाज़ साफ़ सुनाई दे रही है?",
-        "लाइव कैप्शन से बातचीत करना और भी आसान हो जाता है।",
-        "नए व्यक्ति से जुड़ने के लिए कभी भी Next दबाएं!"
-      ],
-      es: [
-        "¡Hola! Bienvenido a LUMORASES.",
-        "¿Me escuchas claramente en esta llamada instantánea?",
-        "Los subtítulos en vivo facilitan hablar entre idiomas.",
-        "¡Pulsa Siguiente cuando quieras conocer a alguien nuevo!"
-      ],
-      fr: [
-        "Bonjour ! Bienvenue sur LUMORASES.",
-        "M'entendez-vous clairement sur cet appel instantané ?",
-        "Les sous-titres en direct facilitent les échanges.",
-        "Appuyez sur Suivant pour passer à quelqu'un d'autre !"
-      ],
-      ar: [
-        "مرحبًا بك! أهلًا بك في LUMORASES.",
-        "هل تسمع صوتي بوضوح في هذه المكالمة الفورية؟",
-        "الترجمة الفورية تجعل التواصل أسهل بكثير.",
-        "اضغط على التالي في أي وقت للانتقال إلى شخص جديد!"
-      ],
-      ja: [
-        "こんにちは！LUMORASESへようこそ。",
-        "このインスタント通話で音声ははっきり聞こえますか？",
-        "ライブ字幕があると違う言語でも話しやすいです。",
-        "いつでも次へを押して新しい相手とつながれます！"
-      ]
+      hi: ["नमस्ते! LUMORASES में आपका स्वागत है।", "क्या आपको मेरी आवाज़ साफ़ सुनाई दे रही है?", "लाइव कैप्शन से बातचीत करना और भी आसान हो जाता है।"],
+      es: ["¡Hola! Bienvenido a LUMORASES.", "¿Me escuchas claramente?", "Los subtítulos en vivo facilitan hablar."],
+      fr: ["Bonjour ! Bienvenue sur LUMORASES.", "M'entendez-vous clairement ?", "Les sous-titres en direct aident beaucoup."],
+      ar: ["مرحبًا بك في LUMORASES.", "هل تسمع صوتي بوضوح؟", "الترجمة الفورية تجعل التواصل أسهل."],
+      ja: ["こんにちは！LUMORASESへようこそ。", "音声ははっきり聞こえますか？", "ライブ字幕があると話しやすいです。"]
     };
 
-    const langNames = {
-      en: "ENGLISH CC",
-      ta: "தமிழ் CC",
-      hi: "हिन्दी CC",
-      es: "ESPAÑOL CC",
-      fr: "FRANÇAIS CC",
-      ar: "العربية CC",
-      ja: "日本語 CC"
-    };
+    const langNames = { en: "ENGLISH CC", ta: "தமிழ் CC", hi: "हिन्दी CC", es: "ESPAÑOL CC", fr: "FRANÇAIS CC", ar: "العربية CC", ja: "日本語 CC" };
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-page").forEach((el) => el.classList.remove("active-page"));
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active-tab"));
+
+      const page = document.getElementById(`tab-${tabName}`);
+      const nav = document.getElementById(`nav-${tabName}`);
+      if (page) page.classList.add("active-page");
+      if (nav) nav.classList.add("active-tab");
+
+      const labels = { chats: "Chats", calls: "Calls", media: "Media", shops: "Shops", you: "You" };
+      document.getElementById("homeSubTitle").textContent = `lumorosas.in • ${labels[tabName] || "Chats"}`;
+    }
+
+    function filterChatList() {
+      const q = document.getElementById("chatSearchInput").value.trim().toLowerCase();
+      document.querySelectorAll("#chatListContainer .chat-row").forEach((row) => {
+        const hay = `${row.textContent} ${row.getAttribute("data-search") || ""}`.toLowerCase();
+        row.style.display = !q || hay.includes(q) ? "flex" : "none";
+      });
+    }
+
+    function addShopPromoPreview() {
+      const name = document.getElementById("shopNameInput").value.trim();
+      const offer = document.getElementById("shopOfferInput").value.trim();
+      if (!name) return;
+      const box = document.createElement("div");
+      box.className = "promo-card";
+      box.innerHTML = `
+        <span class="q-pill">24/7 ACTIVE • ₹299/MO (FIRST 3 MONTHS)</span>
+        <div style="font-weight:700; margin-top:6px;">${name}</div>
+        <div class="muted">${offer || "24/7 shop promotion offer active."}</div>
+      `;
+      document.getElementById("shopPromoList").prepend(box);
+      document.getElementById("shopNameInput").value = "";
+      document.getElementById("shopOfferInput").value = "";
+    }
 
     function getSavedAdminCreds() {
       try {
@@ -976,64 +1149,53 @@
       if (ans === captchaExpected) {
         humanVerified = true;
         loginBox.className = "status-box verified";
-        loginBox.textContent = "Human confirmed (Not a robot). Now enter Email/Mobile and tap Send Code.";
+        loginBox.textContent = "Human confirmed (Not a robot). Now tap Send Code.";
       } else {
         humanVerified = false;
         loginBox.className = "status-box locked";
-        loginBox.textContent = "Human check failed. Please enter the correct sum.";
+        loginBox.textContent = "Human check failed. Enter the correct sum.";
       }
     }
 
     function sendVerificationCode() {
       const contact = document.getElementById("loginContactInput").value.trim();
       const loginBox = document.getElementById("loginStatus");
-
       if (!isValidEmailOrMobile(contact)) {
         loginBox.className = "status-box locked";
-        loginBox.textContent = "Enter a valid Email ID (e.g. user@mail.com) or Mobile Number (10+ digits).";
+        loginBox.textContent = "Enter a valid Email ID or Mobile Number.";
         return;
       }
-
       if (!humanVerified) {
         const ans = parseInt(document.getElementById("captchaAnswerInput").value.trim(), 10);
         if (ans === captchaExpected) {
           humanVerified = true;
         } else {
           loginBox.className = "status-box locked";
-          loginBox.textContent = "Robot protection: Please complete the Human / Robot check first.";
+          loginBox.textContent = "Robot protection: Confirm Human first.";
           return;
         }
       }
-
       generatedOtpCode = String(Math.floor(100000 + Math.random() * 900000));
       document.getElementById("otpStepRow").style.display = "flex";
       loginBox.className = "status-box verified";
-      loginBox.textContent = `Human confirmed. Demo verification code sent to ${contact}: ${generatedOtpCode}`;
+      loginBox.textContent = `Human confirmed. Verification code for ${contact}: ${generatedOtpCode}`;
     }
 
     function completeLogin() {
       const contact = document.getElementById("loginContactInput").value.trim();
       const enteredOtp = document.getElementById("loginOtpInput").value.trim();
       const loginBox = document.getElementById("loginStatus");
-
-      if (!humanVerified) {
+      if (!humanVerified || enteredOtp !== generatedOtpCode) {
         loginBox.className = "status-box locked";
-        loginBox.textContent = "Human / Robot confirmation required.";
+        loginBox.textContent = "Complete Human check and enter the exact 6-digit code.";
         return;
       }
-
-      if (!enteredOtp || enteredOtp !== generatedOtpCode) {
-        loginBox.className = "status-box locked";
-        loginBox.textContent = `Invalid code. Enter the code shown above (${generatedOtpCode}).`;
-        return;
-      }
-
       loggedInAccount = contact;
       document.getElementById("loginFormArea").style.display = "none";
       document.getElementById("loggedInBar").style.display = "flex";
-      document.getElementById("loggedInUserBadge").textContent = `Verified User: ${loggedInAccount}`;
+      document.getElementById("loggedInUserBadge").textContent = `Verified: ${loggedInAccount}`;
       loginBox.className = "status-box verified";
-      loginBox.textContent = `Logged in as ${loggedInAccount} (Human verified).`;
+      loginBox.textContent = `Logged in as ${loggedInAccount}.`;
     }
 
     function logoutUser() {
@@ -1046,9 +1208,8 @@
       document.getElementById("loginFormArea").style.display = "block";
       document.getElementById("loggedInBar").style.display = "none";
       generateHumanChallenge();
-      const loginBox = document.getElementById("loginStatus");
-      loginBox.className = "status-box locked";
-      loginBox.textContent = uiText[uiLang].loginLocked;
+      document.getElementById("loginStatus").className = "status-box locked";
+      document.getElementById("loginStatus").textContent = "Not Logged In: Enter Email/Mobile & complete Human / Robot check.";
     }
 
     function refreshAdminStats(logMsg) {
@@ -1058,9 +1219,7 @@
       document.getElementById("admGateVal").textContent = locationVerified ? "Verified" : "Locked";
       document.getElementById("admMediaCountVal").textContent = `${mediaCount} Shared`;
       document.getElementById("admSaveVal").textContent = document.getElementById("saveTargetSelect").value;
-      if (logMsg) {
-        document.getElementById("adminLogBox").textContent = logMsg;
-      }
+      if (logMsg) document.getElementById("adminLogBox").textContent = logMsg;
     }
 
     function syncGateUI() {
@@ -1069,12 +1228,6 @@
       const callBox = document.getElementById("callStatus");
       const startBtn = document.getElementById("btnStartCall");
       const mediaBox = document.getElementById("mediaStatus");
-      const captionInput = document.getElementById("mediaCaptionInput");
-      const chooseMediaBtn = document.getElementById("btnChooseMedia");
-      const simReceiveBtn = document.getElementById("btnSimReceive");
-      const sendQ = document.getElementById("sendQualitySelect");
-      const recvQ = document.getElementById("receiveQualitySelect");
-      const saveTarget = document.getElementById("saveTargetSelect");
 
       if (!locationVerified) {
         locBox.className = "status-box locked";
@@ -1082,43 +1235,29 @@
         callBox.className = "status-box locked";
         callBox.textContent = t.callLocked;
         startBtn.disabled = true;
-
         mediaBox.className = "status-box locked";
         mediaBox.textContent = t.mediaLocked;
-        captionInput.disabled = true;
-        chooseMediaBtn.disabled = true;
-        simReceiveBtn.disabled = true;
-        sendQ.disabled = true;
-        recvQ.disabled = true;
-        saveTarget.disabled = true;
+        ["mediaCaptionInput", "btnChooseMedia", "btnSimReceive", "sendQualitySelect", "receiveQualitySelect", "saveTargetSelect"].forEach((id) => {
+          document.getElementById(id).disabled = true;
+        });
         document.getElementById("mediaPermSheet").style.display = "none";
-
-        if (!callActive) {
-          document.getElementById("peerLabel").textContent = t.gatePeerLabel;
-          document.getElementById("peerSub").textContent = t.gatePeerSub;
-        }
+        document.getElementById("homeGatePill").textContent = "Location Locked";
+        document.getElementById("homeGateTime").textContent = "Locked";
+        document.getElementById("homeGateSub").textContent = "Verify live GPS to unlock calls & media sharing";
       } else {
         locBox.className = "status-box verified";
         locBox.textContent = lastCoordsText;
         callBox.className = "status-box verified";
-
+        callBox.textContent = callActive ? t.callConnected : t.callReady;
+        startBtn.disabled = callActive;
         mediaBox.className = "status-box verified";
         mediaBox.textContent = mediaSendAllowed ? t.mediaPermAllowed : t.mediaReady;
-        captionInput.disabled = false;
-        chooseMediaBtn.disabled = false;
-        simReceiveBtn.disabled = false;
-        sendQ.disabled = false;
-        recvQ.disabled = false;
-        saveTarget.disabled = false;
-
-        if (callActive) {
-          callBox.textContent = t.callConnected;
-        } else {
-          callBox.textContent = t.callReady;
-          startBtn.disabled = false;
-          document.getElementById("peerLabel").textContent = t.unlockedPeerLabel;
-          document.getElementById("peerSub").textContent = t.unlockedPeerSub;
-        }
+        ["mediaCaptionInput", "btnChooseMedia", "btnSimReceive", "sendQualitySelect", "receiveQualitySelect", "saveTargetSelect"].forEach((id) => {
+          document.getElementById(id).disabled = false;
+        });
+        document.getElementById("homeGatePill").textContent = "GPS Unlocked";
+        document.getElementById("homeGateTime").textContent = "Active";
+        document.getElementById("homeGateSub").textContent = "Live location verified • Calls & Media unlocked";
       }
       refreshAdminStats();
     }
@@ -1128,19 +1267,8 @@
       document.documentElement.lang = lang;
       document.getElementById("btnTa").classList.toggle("active", lang === "ta");
       document.getElementById("btnEn").classList.toggle("active", lang === "en");
-
       const t = uiText[lang];
-      document.getElementById("loginBadge").textContent = t.loginBadge;
-      document.getElementById("loginTitle").textContent = t.loginTitle;
-      document.getElementById("loginDesc").textContent = t.loginDesc;
-      document.getElementById("loginContactInput").placeholder = t.loginPlaceholder;
-      document.getElementById("btnSendLoginCode").textContent = t.btnSendLoginCode;
-      document.getElementById("captchaAnswerInput").placeholder = t.captchaPlaceholder;
-      document.getElementById("btnVerifyHuman").textContent = t.btnVerifyHuman;
-      document.getElementById("btnRefreshHuman").textContent = t.btnRefreshHuman;
-      document.getElementById("loginOtpInput").placeholder = t.otpPlaceholder;
-      document.getElementById("btnCompleteLogin").textContent = t.btnCompleteLogin;
-
+      document.getElementById("chatsHeading").textContent = t.chatsHeading;
       document.getElementById("locBadge").textContent = t.locBadge;
       document.getElementById("locTitle").textContent = t.locTitle;
       document.getElementById("locDesc").textContent = t.locDesc;
@@ -1152,22 +1280,15 @@
       document.getElementById("btnStartCall").textContent = t.btnStartCall;
       document.getElementById("btnNextCall").textContent = t.btnNextCall;
       document.getElementById("btnStopCall").textContent = t.btnStopCall;
-
       document.getElementById("mediaBadge").textContent = t.mediaBadge;
       document.getElementById("mediaTitle").textContent = t.mediaTitle;
       document.getElementById("mediaDesc").textContent = t.mediaDesc;
-      document.getElementById("mediaCaptionInput").placeholder = t.mediaPlaceholder;
       document.getElementById("btnChooseMedia").textContent = t.btnChooseMedia;
       document.getElementById("btnSimReceive").textContent = t.btnSimReceive;
       document.getElementById("permHeading").textContent = t.permHeading;
       document.getElementById("permBody").textContent = t.permBody;
       document.getElementById("btnAllowMedia").textContent = t.btnAllowMedia;
       document.getElementById("btnDenyMedia").textContent = t.btnDenyMedia;
-
-      if (!loggedInAccount) {
-        document.getElementById("loginStatus").textContent = t.loginLocked;
-      }
-
       syncGateUI();
     }
 
@@ -1185,16 +1306,9 @@
       }
       statusEl.className = "status-box";
       statusEl.textContent = uiText[uiLang].locChecking;
-
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = pos.coords.latitude.toFixed(4);
-          const lng = pos.coords.longitude.toFixed(4);
-          unlockWithLocation(`Live GPS Active: Lat ${lat}, Lng ${lng} • Unlocked`);
-        },
-        () => {
-          useFallbackLocation();
-        },
+        (pos) => unlockWithLocation(`Live GPS Active: Lat ${pos.coords.latitude.toFixed(4)}, Lng ${pos.coords.longitude.toFixed(4)} • Unlocked`),
+        () => useFallbackLocation(),
         { enableHighAccuracy: true, timeout: 8000 }
       );
     }
@@ -1236,35 +1350,26 @@
       document.getElementById("peerAvatar").textContent = peer.code;
       document.getElementById("peerLabel").textContent = peer.name;
       document.getElementById("peerSub").textContent = `Topic: ${peer.topic} • Live CC Active`;
-
       const lines = captionLines[captionLang] || captionLines.en;
-      const lineIdx = Math.floor(Math.random() * lines.length);
       const captionBar = document.getElementById("captionBar");
       captionBar.dir = captionLang === "ar" ? "rtl" : "ltr";
       document.getElementById("captionLangLabel").textContent = langNames[captionLang] || "CC";
-      document.getElementById("captionText").textContent = customLine || lines[lineIdx];
+      document.getElementById("captionText").textContent = customLine || lines[Math.floor(Math.random() * lines.length)];
     }
 
     async function startRandomCall() {
-      if (!locationVerified) {
-        syncGateUI();
-        return;
-      }
+      if (!locationVerified) return;
       callActive = true;
       document.getElementById("callStatus").textContent = uiText[uiLang].callConnecting;
       document.getElementById("btnStartCall").disabled = true;
       document.getElementById("btnNextCall").disabled = false;
       document.getElementById("btnStopCall").disabled = false;
-
       await enableCameraPreviewIfAvailable();
       renderPeerAndCaption();
       document.getElementById("callStatus").textContent = uiText[uiLang].callConnected;
-
       clearInterval(captionTimer);
       captionTimer = setInterval(() => {
-        if (callActive && ccEnabled) {
-          renderPeerAndCaption();
-        }
+        if (callActive && ccEnabled) renderPeerAndCaption();
       }, 3200);
       refreshAdminStats();
     }
@@ -1272,99 +1377,62 @@
     function nextRandomPeer() {
       if (!callActive) return;
       peerIndex += 1;
-      document.getElementById("callStatus").textContent = uiText[uiLang].callConnecting;
-      setTimeout(() => {
-        if (!callActive) return;
-        renderPeerAndCaption();
-        document.getElementById("callStatus").textContent = uiText[uiLang].callConnected;
-      }, 350);
+      renderPeerAndCaption();
     }
 
     function stopRandomCall() {
       callActive = false;
       clearInterval(captionTimer);
       stopCameraPreview();
-
       document.getElementById("btnStartCall").disabled = !locationVerified;
       document.getElementById("btnNextCall").disabled = true;
       document.getElementById("btnStopCall").disabled = true;
       document.getElementById("callStatus").textContent = uiText[uiLang].callStopped;
-      document.getElementById("peerAvatar").textContent = "LR";
-      document.getElementById("peerLabel").textContent = uiText[uiLang].unlockedPeerLabel;
-      document.getElementById("peerSub").textContent = uiText[uiLang].unlockedPeerSub;
-      document.getElementById("captionText").textContent =
-        "Live captions will appear here during your call.";
       refreshAdminStats();
     }
 
     function toggleCaptions() {
       ccEnabled = !ccEnabled;
       const btn = document.getElementById("btnCcToggle");
-      const bar = document.getElementById("captionBar");
       btn.textContent = ccEnabled ? "CC: ON" : "CC: OFF";
       btn.classList.toggle("active", ccEnabled);
-      bar.style.display = ccEnabled ? "block" : "none";
-      if (ccEnabled && callActive) {
-        renderPeerAndCaption();
-      }
+      document.getElementById("captionBar").style.display = ccEnabled ? "block" : "none";
       refreshAdminStats();
     }
 
     function changeCaptionLang() {
       captionLang = document.getElementById("captionLangSelect").value;
-      if (callActive && ccEnabled) {
-        renderPeerAndCaption();
-      }
+      if (callActive && ccEnabled) renderPeerAndCaption();
     }
 
     function requestSendMediaPermission() {
-      if (!locationVerified) {
-        syncGateUI();
-        return;
-      }
+      if (!locationVerified) return;
       if (mediaSendAllowed) {
         document.getElementById("mediaFileInput").click();
         return;
       }
       document.getElementById("mediaPermSheet").style.display = "block";
-      const mediaBox = document.getElementById("mediaStatus");
-      mediaBox.className = "status-box";
-      mediaBox.textContent = uiText[uiLang].permHeading;
     }
 
     function allowMediaSendPermission() {
       mediaSendAllowed = true;
       document.getElementById("mediaPermSheet").style.display = "none";
-      const mediaBox = document.getElementById("mediaStatus");
-      mediaBox.className = "status-box verified";
-      mediaBox.textContent = uiText[uiLang].mediaPermAllowed;
-      refreshAdminStats("Media permission allowed.");
+      document.getElementById("mediaStatus").className = "status-box verified";
+      document.getElementById("mediaStatus").textContent = uiText[uiLang].mediaPermAllowed;
       document.getElementById("mediaFileInput").click();
     }
 
     function denyMediaSendPermission() {
       mediaSendAllowed = false;
       document.getElementById("mediaPermSheet").style.display = "none";
-      const mediaBox = document.getElementById("mediaStatus");
-      mediaBox.className = "status-box locked";
-      mediaBox.textContent = uiText[uiLang].mediaPermDenied;
-      refreshAdminStats("Media permission denied.");
+      document.getElementById("mediaStatus").className = "status-box locked";
+      document.getElementById("mediaStatus").textContent = uiText[uiLang].mediaPermDenied;
     }
 
     function formatFileSize(bytes) {
-      if (bytes >= 1024 * 1024 * 1024) {
-        return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
-      }
-      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-    }
-
-    function nowTimeStr() {
-      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function removeEmptyMediaHint() {
-      const hint = document.getElementById("mediaEmptyHint");
-      if (hint) hint.remove();
+      return bytes >= 1024 * 1024 * 1024
+        ? `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`
+        : `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
     }
 
     function runTransferProgress(onComplete) {
@@ -1372,7 +1440,6 @@
       const fill = document.getElementById("transferProgressFill");
       wrap.style.display = "block";
       fill.style.width = "0%";
-
       let pct = 0;
       const timer = setInterval(() => {
         pct += 25;
@@ -1383,35 +1450,16 @@
             wrap.style.display = "none";
             fill.style.width = "0%";
             onComplete();
-          }, 220);
+          }, 200);
         }
-      }, 140);
-    }
-
-    function downloadToUserTarget(url, fileName, targetSelectEl, statusBoxEl) {
-      const chosenTarget = targetSelectEl ? targetSelectEl.value : "Mobile Storage";
-      const safeName = `${chosenTarget.toLowerCase().replace(/\s+/g, "-")}-${fileName}`;
-
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = safeName;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-
-      if (statusBoxEl) {
-        statusBoxEl.className = "status-box verified";
-        statusBoxEl.textContent = `Download started (${fileName}) → User Target: ${chosenTarget} (Select ${chosenTarget} in your device Save/Files/iCloud dialog).`;
-      }
+      }, 130);
     }
 
     function buildDownloadControls(fileName, getBlobUrlFn) {
       const wrap = document.createElement("div");
       wrap.className = "row";
       wrap.style.marginTop = "4px";
-
       const select = document.createElement("select");
-      select.setAttribute("aria-label", "Choose save location");
       const defaultTarget = document.getElementById("saveTargetSelect").value;
       ["Mobile Storage", "Memory Card", "iCloud"].forEach((optVal) => {
         const opt = document.createElement("option");
@@ -1420,25 +1468,24 @@
         if (optVal === defaultTarget) opt.selected = true;
         select.appendChild(opt);
       });
-
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "dl-btn";
       btn.textContent = "Download";
       btn.onclick = () => {
-        const mediaBox = document.getElementById("mediaStatus");
-        downloadToUserTarget(getBlobUrlFn(), fileName, select, mediaBox);
+        const chosen = select.value;
+        const a = document.createElement("a");
+        a.href = getBlobUrlFn();
+        a.download = `${chosen.toLowerCase().replace(/\s+/g, "-")}-${fileName}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        document.getElementById("mediaStatus").className = "status-box verified";
+        document.getElementById("mediaStatus").textContent = `Download started (${fileName}) → ${chosen}`;
       };
-
       wrap.appendChild(select);
       wrap.appendChild(btn);
       return wrap;
-    }
-
-    function createSampleBlobUrl(sample) {
-      const content = `LUMORASES Media Package\nFile: ${sample.fileName}\nSender: ${sample.sender}\nSize: ${sample.sizeLabel}\nNote: ${sample.caption}`;
-      const blob = new Blob([content], { type: "application/octet-stream" });
-      return URL.createObjectURL(blob);
     }
 
     function handleMediaSelected(event) {
@@ -1447,77 +1494,40 @@
         requestSendMediaPermission();
         return;
       }
-
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-
-      const mediaBox = document.getElementById("mediaStatus");
       if (file.size > MAX_MEDIA_BYTES) {
-        mediaBox.className = "status-box locked";
-        mediaBox.textContent = "Exceeds 4 GB limit. Please select a file up to 4 GB.";
+        document.getElementById("mediaStatus").className = "status-box locked";
+        document.getElementById("mediaStatus").textContent = "Exceeds 4 GB limit.";
         event.target.value = "";
         return;
       }
-
-      const sendQuality = document.getElementById("sendQualitySelect").value;
-      const captionInput = document.getElementById("mediaCaptionInput");
-      const caption = captionInput.value.trim();
+      const sendQ = document.getElementById("sendQualitySelect").value;
+      const cap = document.getElementById("mediaCaptionInput").value.trim();
       const sizeText = formatFileSize(file.size);
       const isVideo = file.type.startsWith("video/");
-      const objectUrl = URL.createObjectURL(file);
-
-      mediaBox.className = "status-box";
-      mediaBox.textContent = `Sending ${isVideo ? "video" : "photo"} (${sendQuality} • ${sizeText})...`;
+      const url = URL.createObjectURL(file);
 
       runTransferProgress(() => {
-        removeEmptyMediaHint();
+        const hint = document.getElementById("mediaEmptyHint");
+        if (hint) hint.remove();
         const feed = document.getElementById("mediaFeed");
         const bubble = document.createElement("div");
         bubble.className = "msg-bubble msg-sent";
-
-        const meta = document.createElement("div");
-        meta.className = "msg-meta";
-        meta.innerHTML = `<span>You • ${isVideo ? "VIDEO SENT" : "PHOTO SENT"} • ${sizeText}</span><span>${nowTimeStr()}</span>`;
-        bubble.appendChild(meta);
-
-        const pills = document.createElement("div");
-        pills.className = "pill-row";
-        const qBadge = document.createElement("span");
-        qBadge.className = "q-pill";
-        qBadge.textContent = `QUALITY: ${sendQuality}`;
-        pills.appendChild(qBadge);
-        bubble.appendChild(pills);
-
+        bubble.innerHTML = `<div class="msg-meta"><span>You • ${sendQ} • ${sizeText}</span><span>Now</span></div>`;
         if (isVideo) {
-          const vid = document.createElement("video");
-          vid.className = "msg-media";
-          vid.src = objectUrl;
-          vid.controls = true;
-          vid.playsInline = true;
-          bubble.appendChild(vid);
+          bubble.innerHTML += `<video class="msg-media" src="${url}" controls playsinline></video>`;
         } else {
-          const img = document.createElement("img");
-          img.className = "msg-media";
-          img.src = objectUrl;
-          img.alt = file.name;
-          bubble.appendChild(img);
+          bubble.innerHTML += `<img class="msg-media" src="${url}" alt="${file.name}" />`;
         }
-
-        const info = document.createElement("div");
-        info.style.fontSize = "0.82rem";
-        info.style.color = "#e9d5ff";
-        info.textContent = caption ? caption : file.name;
-        bubble.appendChild(info);
-
-        bubble.appendChild(buildDownloadControls(file.name, () => objectUrl));
-
+        const txt = document.createElement("div");
+        txt.textContent = cap || file.name;
+        bubble.appendChild(txt);
+        bubble.appendChild(buildDownloadControls(file.name, () => url));
         feed.appendChild(bubble);
         feed.scrollTop = feed.scrollHeight;
         mediaCount += 1;
-
-        mediaBox.className = "status-box verified";
-        mediaBox.textContent = `Sent ${file.name} (${sendQuality} • ${sizeText}) — Choose Mobile Storage, Memory Card, or iCloud to download.`;
-        captionInput.value = "";
+        document.getElementById("mediaCaptionInput").value = "";
         event.target.value = "";
         refreshAdminStats();
       });
@@ -1525,75 +1535,47 @@
 
     function simulateIncomingMedia() {
       if (!locationVerified) return;
-      const recvQuality = document.getElementById("receiveQualitySelect").value;
+      const recvQ = document.getElementById("receiveQualitySelect").value;
       const sample = incomingSamples[sampleIndex % incomingSamples.length];
       sampleIndex += 1;
-
-      const mediaBox = document.getElementById("mediaStatus");
-      mediaBox.className = "status-box";
-      mediaBox.textContent = `Receiving ${sample.fileName} (${recvQuality} • ${sample.sizeLabel})...`;
-
       runTransferProgress(() => {
-        removeEmptyMediaHint();
+        const hint = document.getElementById("mediaEmptyHint");
+        if (hint) hint.remove();
         const feed = document.getElementById("mediaFeed");
         const bubble = document.createElement("div");
         bubble.className = "msg-bubble msg-received";
-
         bubble.innerHTML = `
-          <div class="msg-meta">
-            <span>${sample.sender} • ${sample.sizeLabel}</span>
-            <span>${nowTimeStr()}</span>
-          </div>
-          <div class="pill-row">
-            <span class="q-pill">RECEIVED AT ${recvQuality}</span>
-          </div>
-          <div class="received-card-box">
-            <div style="font-size:0.74rem; color:#c084fc; font-weight:700; letter-spacing:0.05em;">${sample.kind}</div>
-            <div style="font-size:0.95rem; font-weight:600; margin-top:4px; color:#fff;">${sample.fileName}</div>
-          </div>
-          <div style="font-size:0.85rem; color:#f5f3ff;">${sample.caption}</div>
+          <div class="msg-meta"><span>${sample.sender} • ${sample.sizeLabel}</span><span>Now</span></div>
+          <span class="q-pill">RECEIVED AT ${recvQ}</span>
+          <div class="received-card-box"><strong>${sample.fileName}</strong></div>
+          <div>${sample.caption}</div>
         `;
-
-        bubble.appendChild(
-          buildDownloadControls(sample.fileName, () => createSampleBlobUrl(sample))
-        );
-
+        bubble.appendChild(buildDownloadControls(sample.fileName, () => {
+          const blob = new Blob([`${sample.fileName} (${sample.sizeLabel})`], { type: "application/octet-stream" });
+          return URL.createObjectURL(blob);
+        }));
         feed.appendChild(bubble);
         feed.scrollTop = feed.scrollHeight;
         mediaCount += 1;
-
-        mediaBox.className = "status-box verified";
-        mediaBox.textContent = `Received ${sample.fileName} (${recvQuality} • ${sample.sizeLabel}) — User can save to Mobile Storage, Memory Card, or iCloud.`;
         refreshAdminStats();
       });
     }
 
-    /* Private Admin Place: Custom Username & Password via Private Icon */
     function openPrivateAdminEntry() {
       document.getElementById("adminSetupCard").style.display = "none";
       document.getElementById("adminAuthCard").style.display = "none";
       document.getElementById("adminCommandCard").style.display = "none";
-
       if (adminUnlocked) {
         document.getElementById("adminCommandCard").style.display = "block";
         refreshAdminStats();
         return;
       }
-
       const saved = getSavedAdminCreds();
       if (!saved) {
         document.getElementById("adminSetupCard").style.display = "block";
-        document.getElementById("setupAdminUserInput").value = "";
-        document.getElementById("setupAdminPassInput").value = "";
-        document.getElementById("adminSetupStatus").className = "status-box locked";
-        document.getElementById("adminSetupStatus").textContent = "First-time setup: Choose your own Admin Username and Password.";
         document.getElementById("setupAdminUserInput").focus();
       } else {
         document.getElementById("adminAuthCard").style.display = "block";
-        document.getElementById("adminUserInput").value = "";
-        document.getElementById("adminPassInput").value = "";
-        document.getElementById("adminAuthStatus").className = "status-box locked";
-        document.getElementById("adminAuthStatus").textContent = "Enter your Admin Username and Password.";
         document.getElementById("adminUserInput").focus();
       }
     }
@@ -1602,23 +1584,16 @@
       const u = document.getElementById("setupAdminUserInput").value.trim();
       const p = document.getElementById("setupAdminPassInput").value;
       const setupBox = document.getElementById("adminSetupStatus");
-
-      if (u.length < 3) {
+      if (u.length < 3 || p.length < 4) {
         setupBox.className = "status-box locked";
-        setupBox.textContent = "Username must be at least 3 characters.";
+        setupBox.textContent = "Username must be 3+ chars and password 4+ chars.";
         return;
       }
-      if (p.length < 4) {
-        setupBox.className = "status-box locked";
-        setupBox.textContent = "Password must be at least 4 characters.";
-        return;
-      }
-
       setSavedAdminCreds(u, p);
       adminUnlocked = true;
       document.getElementById("adminSetupCard").style.display = "none";
       document.getElementById("adminCommandCard").style.display = "block";
-      refreshAdminStats(`Saved custom admin account (${u}). Private place unlocked.`);
+      refreshAdminStats(`Saved admin (${u}). Private place open.`);
     }
 
     function openCredentialEditor() {
@@ -1629,19 +1604,12 @@
       document.getElementById("adminSetupCard").style.display = "block";
       document.getElementById("setupAdminUserInput").value = saved ? saved.username : "";
       document.getElementById("setupAdminPassInput").value = "";
-      const setupBox = document.getElementById("adminSetupStatus");
-      setupBox.className = "status-box";
-      setupBox.textContent = "Update your Admin Username and Password.";
-      document.getElementById("setupAdminUserInput").focus();
     }
 
     function handleBrandTap() {
       brandTapCount += 1;
       clearTimeout(brandTapTimer);
-      brandTapTimer = setTimeout(() => {
-        brandTapCount = 0;
-      }, 1800);
-
+      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1800);
       if (brandTapCount >= 5) {
         brandTapCount = 0;
         openPrivateAdminEntry();
@@ -1658,19 +1626,14 @@
     function unlockAdminConsole() {
       const saved = getSavedAdminCreds();
       const authStatus = document.getElementById("adminAuthStatus");
-      if (!saved) {
-        openPrivateAdminEntry();
-        return;
-      }
-
-      const enteredUser = document.getElementById("adminUserInput").value.trim();
-      const enteredPass = document.getElementById("adminPassInput").value;
-
-      if (enteredUser === saved.username && enteredPass === saved.password) {
+      if (!saved) { openPrivateAdminEntry(); return; }
+      const u = document.getElementById("adminUserInput").value.trim();
+      const p = document.getElementById("adminPassInput").value;
+      if (u === saved.username && p === saved.password) {
         adminUnlocked = true;
         document.getElementById("adminAuthCard").style.display = "none";
         document.getElementById("adminCommandCard").style.display = "block";
-        refreshAdminStats(`Signed in as ${saved.username}. Private place active.`);
+        refreshAdminStats(`Signed in as ${saved.username}.`);
       } else {
         authStatus.className = "status-box locked";
         authStatus.textContent = "Incorrect username or password.";
@@ -1679,11 +1642,9 @@
 
     function hideAllAdminPanels() {
       adminUnlocked = false;
-      document.getElementById("adminSetupCard").style.display = "none";
-      document.getElementById("adminAuthCard").style.display = "none";
-      document.getElementById("adminCommandCard").style.display = "none";
-      document.getElementById("setupAdminPassInput").value = "";
-      document.getElementById("adminPassInput").value = "";
+      ["adminSetupCard", "adminAuthCard", "adminCommandCard"].forEach((id) => {
+        document.getElementById(id).style.display = "none";
+      });
     }
 
     function adminForceUnlockGate() {
@@ -1710,8 +1671,7 @@
     }
 
     function adminClearMediaFeed() {
-      const feed = document.getElementById("mediaFeed");
-      feed.innerHTML = `<p class="muted" id="mediaEmptyHint" style="text-align:center; padding: 14px 6px;">No videos or photos shared yet. Tap "Send Photo / Video" to grant permission and share.</p>`;
+      document.getElementById("mediaFeed").innerHTML = `<p class="muted" id="mediaEmptyHint" style="text-align:center; padding:12px 6px;">No photos or videos shared yet.</p>`;
       mediaCount = 0;
       refreshAdminStats("Media feed cleared.");
     }
