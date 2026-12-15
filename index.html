@@ -115,6 +115,16 @@
       font-weight: 600;
     }
 
+    button.dl-btn {
+      background: rgba(147, 51, 234, 0.25);
+      border-color: rgba(192, 132, 252, 0.5);
+      color: #f5f3ff;
+      font-weight: 600;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      width: fit-content;
+    }
+
     button:disabled, input:disabled, select:disabled {
       opacity: 0.45;
       cursor: not-allowed;
@@ -281,7 +291,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 380px;
+      max-height: 400px;
       overflow-y: auto;
       padding: 10px;
       border-radius: 14px;
@@ -290,14 +300,14 @@
     }
 
     .msg-bubble {
-      max-width: 86%;
+      max-width: 88%;
       padding: 10px 12px;
       border-radius: 14px;
       font-size: 0.88rem;
       line-height: 1.4;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .msg-sent {
@@ -319,6 +329,13 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .q-pill {
@@ -430,12 +447,12 @@
       </div>
     </section>
 
-    <!-- Photo & Video Send and Receive (Up to 4 GB • 480p to 4K) -->
+    <!-- Photo & Video Send and Receive (Up to 4 GB • 480p to 4K • User Choice Download) -->
     <section class="card">
-      <span class="badge" id="mediaBadge">UP TO 4GB MEDIA • 480P–4K QUALITY</span>
+      <span class="badge" id="mediaBadge">UP TO 4GB MEDIA • 480P–4K • CUSTOM SAVE</span>
       <h2 id="mediaTitle">Photo & Video Send / Receive</h2>
       <p class="muted" id="mediaDesc">
-        Send photos or videos up to 4 GB in 480p, 720p, 1080p, 2.7K, or 4K quality and receive incoming media.
+        Send/receive up to 4 GB in 480p–4K and let each user choose where to download: Mobile Storage, Memory Card, or iCloud.
       </p>
 
       <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none;" onchange="handleMediaSelected(event)" />
@@ -456,6 +473,12 @@
           <option value="2.7K">Receive: 2.7K Ultra</option>
           <option value="4K">Receive: 4K UHD</option>
         </select>
+
+        <select id="saveTargetSelect" aria-label="Save Destination" disabled>
+          <option value="Mobile Storage" selected>Save To: Mobile Storage</option>
+          <option value="Memory Card">Save To: Memory Card</option>
+          <option value="iCloud">Save To: iCloud</option>
+        </select>
       </div>
 
       <div class="row">
@@ -469,12 +492,12 @@
       </div>
 
       <div class="status-box locked" id="mediaStatus">
-        Media Locked: Verify live location above (Max video size: 4 GB • 480p–4K).
+        Media Locked: Verify live location above (Max video size: 4 GB • Save to Mobile Storage / Memory Card / iCloud).
       </div>
 
       <div class="media-feed" id="mediaFeed">
         <p class="muted" id="mediaEmptyHint" style="text-align:center; padding: 14px 6px;">
-          No videos or photos shared yet. Supports up to 4 GB (480p, 720p, 1080p, 2.7K, 4K).
+          No videos or photos shared yet. User can choose Mobile Storage, Memory Card, or iCloud on each media item.
         </p>
       </div>
     </section>
@@ -518,14 +541,14 @@
         gatePeerSub: "Verify live location above to unlock Start Call and connect with random guests.",
         unlockedPeerLabel: "No active call",
         unlockedPeerSub: "Tap Start Call to match with a random guest and preview live captions.",
-        mediaBadge: "UP TO 4GB MEDIA • 480P–4K QUALITY",
+        mediaBadge: "UP TO 4GB MEDIA • 480P–4K • CUSTOM SAVE",
         mediaTitle: "Photo & Video Send / Receive",
-        mediaDesc: "Send photos or videos up to 4 GB in 480p, 720p, 1080p, 2.7K, or 4K quality and receive incoming media.",
+        mediaDesc: "Send/receive up to 4 GB in 480p–4K and let each user choose where to download: Mobile Storage, Memory Card, or iCloud.",
         mediaPlaceholder: "Add a caption (optional)...",
         btnChooseMedia: "Send Photo / Video",
         btnSimReceive: "Receive Video",
-        mediaLocked: "Media Locked: Verify live location above (Max video size: 4 GB • 480p–4K).",
-        mediaReady: "Media Ready: Up to 4 GB supported • Select 480p, 720p, 1080p, 2.7K, or 4K."
+        mediaLocked: "Media Locked: Verify live location above (Max video size: 4 GB • Mobile Storage / Memory Card / iCloud).",
+        mediaReady: "Media Ready: Choose Mobile Storage, Memory Card, or iCloud per download (Up to 4 GB • 480p–4K)."
       },
       ta: {
         locBadge: "கட்டாய நேரலை இருப்பிடக் கேட்",
@@ -550,14 +573,14 @@
         gatePeerSub: "Start Call-ஐத் திறக்க மேலே உள்ள நேரலை இருப்பிடத்தைச் சரிபார்க்கவும்.",
         unlockedPeerLabel: "செயலில் அழைப்பு இல்லை",
         unlockedPeerSub: "ரேண்டம் விருந்தினருடன் இணைய அழைப்பைத் தொடங்கு பட்டனைத் தட்டவும்.",
-        mediaBadge: "4GB வரை மீடியா • 480P–4K தரம்",
+        mediaBadge: "4GB வரை மீடியா • 480P–4K • சேமிப்புத் தேர்வு",
         mediaTitle: "போட்டோ & வீடியோ அனுப்பு / பெறு",
-        mediaDesc: "480p, 720p, 1080p, 2.7K, அல்லது 4K தரத்தில் 4 GB வரை வீடியோ & போட்டோ அனுப்பவும் பெறவும்.",
+        mediaDesc: "4 GB வரை 480p–4K மீடியாவை அனுப்பலாம்/பெறலாம்; Mobile Storage, Memory Card அல்லது iCloud-ல் பயனர் விருப்பப்படி டவுன்லோட் செய்யலாம்.",
         mediaPlaceholder: "விளக்கம் சேர்க்கவும் (விருப்பம்)...",
         btnChooseMedia: "போட்டோ / வீடியோ அனுப்பு",
         btnSimReceive: "வீடியோ பெறுக",
-        mediaLocked: "பூட்டப்பட்டுள்ளது: முதலில் நேரலை இருப்பிடத்தைச் சரிபார்க்கவும் (அதிகபட்சம் 4 GB • 480p–4K).",
-        mediaReady: "தயார்: 4 GB வரை ஆதரவு • 480p, 720p, 1080p, 2.7K, அல்லது 4K தேர்வு செய்யலாம்."
+        mediaLocked: "பூட்டப்பட்டுள்ளது: முதலில் நேரலை இருப்பிடத்தைச் சரிபார்க்கவும் (4 GB வரை • Mobile Storage / Memory Card / iCloud).",
+        mediaReady: "தயார்: ஒவ்வொரு மீடியாவையும் Mobile Storage, Memory Card அல்லது iCloud-ல் டவுன்லோட் செய்யலாம்."
       }
     };
 
@@ -572,21 +595,21 @@
       {
         sender: "Guest #A104 • Chennai",
         kind: "VIDEO RECEIVED",
-        title: "Cinema_Vlog_Master.mp4",
+        fileName: "Cinema_Vlog_Master.mp4",
         sizeLabel: "1.45 GB",
         caption: "Incoming high-res video clip from guest."
       },
       {
         sender: "Guest #B209 • Bengaluru",
         kind: "VIDEO RECEIVED",
-        title: "Drone_Sunset_Reel.mov",
+        fileName: "Drone_Sunset_Reel.mov",
         sizeLabel: "2.80 GB",
         caption: "Smooth aerial footage shared in selected receive quality."
       },
       {
         sender: "Guest #C318 • Dubai",
         kind: "PHOTO RECEIVED",
-        title: "City_Lights_Shot.jpg",
+        fileName: "City_Lights_Shot.jpg",
         sizeLabel: "14.2 MB",
         caption: "Crisp photo received on LUMORASES."
       }
@@ -665,6 +688,7 @@
       const simReceiveBtn = document.getElementById("btnSimReceive");
       const sendQ = document.getElementById("sendQualitySelect");
       const recvQ = document.getElementById("receiveQualitySelect");
+      const saveTarget = document.getElementById("saveTargetSelect");
 
       if (!locationVerified) {
         locBox.className = "status-box locked";
@@ -680,6 +704,7 @@
         simReceiveBtn.disabled = true;
         sendQ.disabled = true;
         recvQ.disabled = true;
+        saveTarget.disabled = true;
 
         if (!callActive) {
           document.getElementById("peerLabel").textContent = t.gatePeerLabel;
@@ -697,6 +722,7 @@
         simReceiveBtn.disabled = false;
         sendQ.disabled = false;
         recvQ.disabled = false;
+        saveTarget.disabled = false;
 
         if (callActive) {
           callBox.textContent = t.callConnected;
@@ -881,7 +907,6 @@
       }
     }
 
-    /* 4GB Media Send & Receive (480p, 720p, 1080p, 2.7K, 4K) */
     function nowTimeStr() {
       return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
@@ -917,6 +942,59 @@
       }, 140);
     }
 
+    function downloadToUserTarget(url, fileName, targetSelectEl, statusBoxEl) {
+      const chosenTarget = targetSelectEl ? targetSelectEl.value : "Mobile Storage";
+      const safeName = `${chosenTarget.toLowerCase().replace(/\s+/g, "-")}-${fileName}`;
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = safeName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      if (statusBoxEl) {
+        statusBoxEl.className = "status-box verified";
+        statusBoxEl.textContent = `Download started (${fileName}) → User Target: ${chosenTarget} (Select ${chosenTarget} in your device Save/Files/iCloud dialog).`;
+      }
+    }
+
+    function buildDownloadControls(fileName, getBlobUrlFn) {
+      const wrap = document.createElement("div");
+      wrap.className = "row";
+      wrap.style.marginTop = "4px";
+
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", "Choose save location");
+      const defaultTarget = document.getElementById("saveTargetSelect").value;
+      ["Mobile Storage", "Memory Card", "iCloud"].forEach((optVal) => {
+        const opt = document.createElement("option");
+        opt.value = optVal;
+        opt.textContent = optVal;
+        if (optVal === defaultTarget) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dl-btn";
+      btn.textContent = "Download";
+      btn.onclick = () => {
+        const mediaBox = document.getElementById("mediaStatus");
+        downloadToUserTarget(getBlobUrlFn(), fileName, select, mediaBox);
+      };
+
+      wrap.appendChild(select);
+      wrap.appendChild(btn);
+      return wrap;
+    }
+
+    function createSampleBlobUrl(sample) {
+      const content = `LUMORASES Media Package\nFile: ${sample.fileName}\nSender: ${sample.sender}\nSize: ${sample.sizeLabel}\nNote: ${sample.caption}`;
+      const blob = new Blob([content], { type: "application/octet-stream" });
+      return URL.createObjectURL(blob);
+    }
+
     function handleMediaSelected(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -950,10 +1028,13 @@
         meta.innerHTML = `<span>You • ${isVideo ? "VIDEO SENT" : "PHOTO SENT"} • ${sizeText}</span><span>${nowTimeStr()}</span>`;
         bubble.appendChild(meta);
 
+        const pills = document.createElement("div");
+        pills.className = "pill-row";
         const qBadge = document.createElement("span");
         qBadge.className = "q-pill";
         qBadge.textContent = `QUALITY: ${sendQuality}`;
-        bubble.appendChild(qBadge);
+        pills.appendChild(qBadge);
+        bubble.appendChild(pills);
 
         if (isVideo) {
           const vid = document.createElement("video");
@@ -976,11 +1057,13 @@
         info.textContent = caption ? caption : file.name;
         bubble.appendChild(info);
 
+        bubble.appendChild(buildDownloadControls(file.name, () => objectUrl));
+
         feed.appendChild(bubble);
         feed.scrollTop = feed.scrollHeight;
 
         mediaBox.className = "status-box verified";
-        mediaBox.textContent = `Sent ${file.name} (${sendQuality} • ${sizeText})`;
+        mediaBox.textContent = `Sent ${file.name} (${sendQuality} • ${sizeText}) — Choose Mobile Storage, Memory Card, or iCloud to download.`;
         captionInput.value = "";
         event.target.value = "";
       });
@@ -994,7 +1077,7 @@
 
       const mediaBox = document.getElementById("mediaStatus");
       mediaBox.className = "status-box";
-      mediaBox.textContent = `Receiving ${sample.title} (${recvQuality} • ${sample.sizeLabel})...`;
+      mediaBox.textContent = `Receiving ${sample.fileName} (${recvQuality} • ${sample.sizeLabel})...`;
 
       runTransferProgress(() => {
         removeEmptyMediaHint();
@@ -1007,19 +1090,25 @@
             <span>${sample.sender} • ${sample.sizeLabel}</span>
             <span>${nowTimeStr()}</span>
           </div>
-          <span class="q-pill">RECEIVED AT ${recvQuality}</span>
+          <div class="pill-row">
+            <span class="q-pill">RECEIVED AT ${recvQuality}</span>
+          </div>
           <div class="received-card-box">
             <div style="font-size:0.74rem; color:#c084fc; font-weight:700; letter-spacing:0.05em;">${sample.kind}</div>
-            <div style="font-size:0.95rem; font-weight:600; margin-top:4px; color:#fff;">${sample.title}</div>
+            <div style="font-size:0.95rem; font-weight:600; margin-top:4px; color:#fff;">${sample.fileName}</div>
           </div>
           <div style="font-size:0.85rem; color:#f5f3ff;">${sample.caption}</div>
         `;
+
+        bubble.appendChild(
+          buildDownloadControls(sample.fileName, () => createSampleBlobUrl(sample))
+        );
 
         feed.appendChild(bubble);
         feed.scrollTop = feed.scrollHeight;
 
         mediaBox.className = "status-box verified";
-        mediaBox.textContent = `Received ${sample.title} (${recvQuality} • ${sample.sizeLabel})`;
+        mediaBox.textContent = `Received ${sample.fileName} (${recvQuality} • ${sample.sizeLabel}) — User can save to Mobile Storage, Memory Card, or iCloud.`;
       });
     }
 
