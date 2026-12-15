@@ -9,15 +9,11 @@
       --bg-main: #090612;
       --bg-card: #120c22;
       --bg-card-soft: #1a1130;
-      --bg-bar: #160d2b;
       --border: rgba(192, 132, 252, 0.22);
       --purple: #9333ea;
       --purple-light: #c084fc;
       --text-main: #f5f3ff;
       --text-muted: #b8aed6;
-      --ok: #34d399;
-      --warn: #fbbf24;
-      --danger: #f87171;
     }
 
     * {
@@ -31,11 +27,11 @@
       background: radial-gradient(circle at top, #1d0f38 0%, var(--bg-main) 68%);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 14px 14px 88px;
+      padding: 14px 14px 96px;
     }
 
     .app {
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -50,7 +46,6 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
-    /* Messenger-style Top Header */
     .topbar {
       display: flex;
       align-items: center;
@@ -120,7 +115,7 @@
 
     input[type="text"], input[type="password"] {
       flex: 1;
-      min-width: 150px;
+      min-width: 145px;
       outline: none;
     }
 
@@ -180,11 +175,124 @@
       margin-top: 10px;
     }
 
-    .search-bar:focus {
-      border-color: var(--purple-light);
+    .status-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 10px 2px 4px;
     }
 
-    /* Messenger Chat List Rows */
+    .status-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      min-width: 66px;
+      cursor: pointer;
+    }
+
+    .status-ring {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #c084fc, #9333ea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #170e2b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: #ffffff;
+    }
+
+    .status-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 72px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-viewer {
+      display: none;
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top left, rgba(147, 51, 234, 0.28), rgba(9, 6, 18, 0.95));
+      border: 1px solid rgba(192, 132, 252, 0.4);
+    }
+
+    .reel-box {
+      margin-top: 12px;
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(147, 51, 234, 0.34), rgba(9, 6, 18, 0.96));
+      border: 1px solid rgba(192, 132, 252, 0.38);
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .song-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(147, 51, 234, 0.26);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #f3e8ff;
+      width: fit-content;
+    }
+
+    .song-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .song-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: rgba(9, 6, 18, 0.78);
+      border: 1px solid rgba(192, 132, 252, 0.22);
+    }
+
+    .song-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #ffffff;
+    }
+
+    .song-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
     .chat-list {
       margin-top: 10px;
       display: flex;
@@ -561,7 +669,6 @@
       margin-top: 3px;
     }
 
-    /* Messenger-style Bottom Navigation Bar */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -572,27 +679,27 @@
       backdrop-filter: blur(10px);
       display: flex;
       justify-content: space-around;
-      padding: 8px 6px 10px;
+      padding: 8px 3px 10px;
       z-index: 50;
     }
 
     .nav-btn {
       flex: 1;
-      max-width: 130px;
+      max-width: 104px;
       background: transparent;
       border: none;
       border-radius: 12px;
-      padding: 6px 4px;
+      padding: 6px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 0.74rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
     }
 
     .nav-btn span.ico {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       line-height: 1.1;
     }
 
@@ -609,20 +716,20 @@
     <header class="card topbar">
       <div class="brand" id="brandTrigger" onclick="handleBrandTap()">
         <h1>LUMORASES</h1>
-        <p id="homeSubTitle">lumorosas.in • Chats</p>
+        <p id="homeSubTitle">lumorosas.in • Chats & Status</p>
       </div>
       <div class="top-actions">
         <div class="lang-group">
           <button type="button" id="btnTa" onclick="setUiLang('ta')">தமிழ்</button>
           <button type="button" id="btnEn" class="active" onclick="setUiLang('en')">EN</button>
         </div>
-        <button type="button" class="icon-pill-btn" onclick="switchTab('media')" title="Media">📷</button>
+        <button type="button" class="icon-pill-btn" onclick="switchTab('songs')" title="Songs">🎵</button>
         <button type="button" class="icon-pill-btn fab" onclick="switchTab('calls')" title="Quick Call">+</button>
         <button type="button" class="icon-pill-btn" id="adminPrivateIconBtn" title="Private Mode" aria-label="Private Mode" onclick="openPrivateAdminEntry()">🔒</button>
       </div>
     </header>
 
-    <!-- Hidden Private Admin Panels (Shown only when triggered) -->
+    <!-- Hidden Private Admin Panels -->
     <section class="card hidden-panel" id="adminSetupCard">
       <span class="badge">PRIVATE ADMIN PLACE • SETUP</span>
       <h2>Set Your Admin Username & Password</h2>
@@ -668,8 +775,8 @@
           <div class="v" id="admGateVal">Locked</div>
         </div>
         <div class="stat-tile">
-          <div class="k">Media Items</div>
-          <div class="v" id="admMediaCountVal">0 Shared</div>
+          <div class="k">Songs in Catalog</div>
+          <div class="v" id="admSongsCountVal">0 Songs</div>
         </div>
         <div class="stat-tile">
           <div class="k">Default Save Target</div>
@@ -687,15 +794,60 @@
       <div class="status-box verified" id="adminLogBox">Private admin place unlocked.</div>
     </section>
 
-    <!-- TAB 1: HOME PAGE (WhatsApp-style Chats List) -->
+    <!-- TAB 1: CHATS + STATUS -->
     <main class="tab-page active-page" id="tab-chats">
       <section class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <h2 id="chatsHeading" style="font-size:1.35rem; margin:0;">Chats</h2>
+          <h2 id="chatsHeading" style="font-size:1.3rem; margin:0;">Chats & Status</h2>
           <span class="q-pill" id="homeGatePill">Location Locked</span>
         </div>
 
-        <input type="text" class="search-bar" id="chatSearchInput" placeholder="Search chats, rooms, or shop promos..." oninput="filterChatList()" />
+        <div class="status-strip" id="statusStrip">
+          <div class="status-item" onclick="toggleStatusComposer()">
+            <div class="status-ring">
+              <div class="status-ring-inner">+</div>
+            </div>
+            <span class="status-label">My Status</span>
+          </div>
+          <div class="status-item" onclick="viewStatusItem(0)">
+            <div class="status-ring">
+              <div class="status-ring-inner">A1</div>
+            </div>
+            <span class="status-label">Guest A104</span>
+          </div>
+          <div class="status-item" onclick="viewStatusItem(1)">
+            <div class="status-ring">
+              <div class="status-ring-inner">SP</div>
+            </div>
+            <span class="status-label">Shop Promo</span>
+          </div>
+          <div class="status-item" onclick="viewStatusItem(2)">
+            <div class="status-ring">
+              <div class="status-ring-inner">RL</div>
+            </div>
+            <span class="status-label">Trending Reel</span>
+          </div>
+        </div>
+
+        <div class="status-viewer" id="statusComposerBox">
+          <div style="font-weight:700; font-size:0.92rem; margin-bottom:8px;">Post Status + Song</div>
+          <div class="row" style="margin-top:0;">
+            <input type="text" id="newStatusTextInput" placeholder="Write your status update..." />
+            <select id="statusSongSelect" aria-label="Status Song"></select>
+            <button type="button" class="primary" onclick="publishUserStatus()">Post</button>
+          </div>
+        </div>
+
+        <div class="status-viewer" id="statusViewerBox">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="statusViewerTitle">Status</strong>
+            <button type="button" style="padding:4px 10px; font-size:0.78rem;" onclick="closeStatusViewer()">Close</button>
+          </div>
+          <p id="statusViewerBody" style="margin-top:8px; font-size:0.95rem;"></p>
+          <span class="song-chip" id="statusViewerSong" style="margin-top:8px;">🎵 Song</span>
+        </div>
+
+        <input type="text" class="search-bar" id="chatSearchInput" placeholder="Search chats, reels, songs, or shops..." oninput="filterChatList()" />
 
         <div class="chat-list" id="chatListContainer">
           <div class="chat-row" data-search="guest lounge random video call cc" onclick="switchTab('calls')">
@@ -709,6 +861,28 @@
             </div>
           </div>
 
+          <div class="chat-row" data-search="reels short video trending music songs" onclick="switchTab('reels')">
+            <div class="chat-avatar">RL</div>
+            <div class="chat-main">
+              <div class="chat-top">
+                <span class="chat-name">Reels Studio</span>
+                <span class="chat-time">🎬 Live</span>
+              </div>
+              <div class="chat-preview">Watch & post reels with latest songs</div>
+            </div>
+          </div>
+
+          <div class="chat-row" data-search="songs new release music catalog" onclick="switchTab('songs')">
+            <div class="chat-avatar">🎵</div>
+            <div class="chat-main">
+              <div class="chat-top">
+                <span class="chat-name">Songs Catalog (Auto New Releases)</span>
+                <span class="chat-time" id="chatSongsBadge">New</span>
+              </div>
+              <div class="chat-preview">Add newly released songs directly into the songs list</div>
+            </div>
+          </div>
+
           <div class="chat-row" data-search="4gb media photo video mobile storage memory card icloud" onclick="switchTab('media')">
             <div class="chat-avatar">4G</div>
             <div class="chat-main">
@@ -716,7 +890,7 @@
                 <span class="chat-name">Media Exchange (Up to 4 GB)</span>
                 <span class="chat-time">480p–4K</span>
               </div>
-              <div class="chat-preview">✓✓ Photo & Video • Save to Mobile Storage / Memory Card / iCloud</div>
+              <div class="chat-preview">✓✓ Photo & Video • Mobile Storage / Memory Card / iCloud</div>
             </div>
           </div>
 
@@ -745,7 +919,68 @@
       </section>
     </main>
 
-    <!-- TAB 2: CALLS (No-Registration Random Call + Live Captions) -->
+    <!-- TAB 2: REELS -->
+    <section class="tab-page" id="tab-reels">
+      <div class="card">
+        <span class="badge">REELS • SHORT VIDEO FEED</span>
+        <h2>Reels</h2>
+        <p class="muted">Watch reels, pick any song from the catalog, or post a new reel.</p>
+
+        <div class="row">
+          <input type="text" id="reelCaptionInput" placeholder="Reel caption..." />
+          <select id="reelSongSelect" aria-label="Choose Song"></select>
+          <button type="button" class="primary" onclick="postNewReel()">Post Reel</button>
+        </div>
+
+        <div class="reel-box" id="activeReelBox">
+          <div>
+            <span class="q-pill" id="reelBadgeTag">REEL #1</span>
+            <div id="reelCreatorName" style="font-weight:700; font-size:1.05rem; margin-top:8px;">@lumoroses_creator</div>
+            <p id="reelCaptionText" style="margin-top:6px; font-size:0.95rem; color:#f5f3ff;">
+              Black & purple night vibe on LUMORASES with live captions and instant calls.
+            </p>
+          </div>
+
+          <div>
+            <div class="song-chip" id="reelSongBadge">🎵 Song</div>
+            <div class="controls-bar">
+              <div class="controls-left">
+                <button type="button" class="primary" id="btnReelLike" onclick="toggleReelLike()">♡ Like (24)</button>
+                <button type="button" onclick="playCurrentReelSong()">▶ Song Audio</button>
+              </div>
+              <div class="controls-right">
+                <button type="button" onclick="nextReel()">Next Reel →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-box" id="reelAudioStatus">Songs synced automatically with Reels & Status.</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SONGS (Auto New Song Release List) -->
+    <section class="tab-page" id="tab-songs">
+      <div class="card">
+        <span class="badge">SONGS CATALOG • NEW RELEASES AUTO-ADD</span>
+        <h2>Songs List</h2>
+        <p class="muted">When a new song releases, add it here and it immediately appears in the Songs list, Reels, and Status.</p>
+
+        <div class="row">
+          <input type="text" id="newSongTitleInput" placeholder="New song title..." />
+          <input type="text" id="newSongArtistInput" placeholder="Artist / Movie / Tag..." />
+          <button type="button" class="primary" onclick="addNewlyReleasedSong()">+ Add Released Song</button>
+        </div>
+
+        <input type="text" class="search-bar" id="songSearchInput" placeholder="Filter songs by title or artist..." oninput="renderSongsList()" />
+
+        <div class="song-list" id="songsCatalogList"></div>
+
+        <div class="status-box verified" id="songCatalogStatus">Songs list ready.</div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CALLS -->
     <section class="tab-page" id="tab-calls">
       <div class="card">
         <span class="badge" id="callBadge">NO-REGISTRATION RANDOM CALL + CC</span>
@@ -789,7 +1024,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: MEDIA (Permission + Up to 4GB + 480p-4K + Save Target) -->
+    <!-- TAB 5: MEDIA -->
     <section class="tab-page" id="tab-media">
       <div class="card">
         <span class="badge" id="mediaBadge">MEDIA PERMISSION • UP TO 4GB • 480P–4K</span>
@@ -847,7 +1082,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: SHOPS (24/7 Home Page Shop Promotion Ads • ₹299/mo for first 3 months) -->
+    <!-- TAB 6: SHOPS -->
     <section class="tab-page" id="tab-shops">
       <div class="card">
         <span class="badge">24/7 SHOP PROMOTION • ₹299/MONTH (FIRST 3 MONTHS)</span>
@@ -870,7 +1105,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: YOU (Live Location Gate + Email/Mobile Login + Human/Robot Check) -->
+    <!-- TAB 7: YOU -->
     <section class="tab-page" id="tab-you">
       <div class="card">
         <span class="badge" id="locBadge">MANDATORY LIVE LOCATION GATE</span>
@@ -921,11 +1156,19 @@
     </section>
   </div>
 
-  <!-- Messenger Bottom Navigation -->
+  <!-- Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Main Navigation">
     <button type="button" class="nav-btn active-tab" id="nav-chats" onclick="switchTab('chats')">
       <span class="ico">💬</span>
       <span>Chats</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-reels" onclick="switchTab('reels')">
+      <span class="ico">🎬</span>
+      <span>Reels</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-songs" onclick="switchTab('songs')">
+      <span class="ico">🎵</span>
+      <span>Songs</span>
     </button>
     <button type="button" class="nav-btn" id="nav-calls" onclick="switchTab('calls')">
       <span class="ico">📹</span>
@@ -948,7 +1191,20 @@
   <script>
     const MAX_MEDIA_BYTES = 4 * 1024 * 1024 * 1024;
     const ADMIN_CREDS_STORAGE_KEY = "lumorases_private_admin_creds_v1";
+    const SONGS_STORAGE_KEY = "lumorases_songs_catalog_v1";
 
+    const defaultSongs = [
+      { title: "Radhimaa", artist: "Sai Abhyankkar • Think Indie", isNew: true },
+      { title: "Ala Bolelo", artist: "Anirudh Ravichander • Jailer 2", isNew: true },
+      { title: "Pavazha Malli", artist: "Sai Abhyankkar, Shruti Haasan", isNew: true },
+      { title: "Kolar", artist: "Anirudh Ravichander", isNew: true },
+      { title: "Thalapathy Kacheri", artist: "Anirudh Ravichander, Vijay, Arivu", isNew: false },
+      { title: "Aura 10/10", artist: "Hiphop Tamizha • Meesaya Murukku 2", isNew: false },
+      { title: "Adi Alaye", artist: "G.V. Prakash, Sean Roldan", isNew: false },
+      { title: "Oorum Blood", artist: "Sai Abhyankkar, Paal Dabba", isNew: false }
+    ];
+
+    let songsCatalog = [];
     let uiLang = "en";
     let loggedInAccount = "";
     let humanVerified = false;
@@ -968,11 +1224,25 @@
     let adminUnlocked = false;
     let captionTimer = null;
     let localStream = null;
+    let currentReelIdx = 0;
+    let reelLiked = false;
+    let audioCtx = null;
+
+    const statusesData = [
+      { author: "Guest A104", text: "Online in Chennai lounge — come say hi!", song: "Radhimaa — Sai Abhyankkar" },
+      { author: "Shop Promo", text: "24/7 Shop Promotion open at ₹299/month for first 3 months!", song: "Ala Bolelo — Anirudh Ravichander" },
+      { author: "Trending Reel", text: "New multi-language live CC reel drop on LUMORASES.", song: "Pavazha Malli — Sai Abhyankkar, Shruti Haasan" }
+    ];
+
+    const reelsData = [
+      { creator: "@lumoroses_creator", caption: "Black & purple night vibe on LUMORASES with live captions and instant calls.", song: "Radhimaa — Sai Abhyankkar • Think Indie", likes: 24 },
+      { creator: "@chennai_beats", caption: "Tamil + English live CC in random video calls — zero sign-up needed!", song: "Ala Bolelo — Anirudh Ravichander • Jailer 2", likes: 58 },
+      { creator: "@purple_frames", caption: "4K media transfer & custom save target (Mobile Storage / Memory Card / iCloud).", song: "Pavazha Malli — Sai Abhyankkar, Shruti Haasan", likes: 41 }
+    ];
 
     const uiText = {
       en: {
-        chatsHeading: "Chats",
-        subSuffix: "Chats",
+        chatsHeading: "Chats & Status",
         locBadge: "MANDATORY LIVE LOCATION GATE",
         locTitle: "Live Location Verification Required",
         locDesc: "Verify your live GPS location to unlock instant random video calls and media sharing.",
@@ -1006,8 +1276,7 @@
         mediaPermDenied: "Media Permission Denied: Tap Send Photo / Video and select Allow."
       },
       ta: {
-        chatsHeading: "அரட்டைகள்",
-        subSuffix: "அரட்டைகள்",
+        chatsHeading: "அரட்டைகள் & ஸ்டேட்டஸ்",
         locBadge: "கட்டாய நேரலை இருப்பிடக் கேட்",
         locTitle: "நேரலை இருப்பிடச் சரிபார்ப்பு அவசியம்",
         locDesc: "ரேண்டம் வீடியோ அழைப்பு மற்றும் மீடியா பகிர்வைத் திறக்க நேரலை GPS சரிபார்க்கவும்.",
@@ -1056,628 +1325,4 @@
     ];
 
     const captionLines = {
-      en: [
-        "Hey there! Welcome to LUMORASES.",
-        "Can you hear me clearly on this instant guest call?",
-        "Live captions make chatting across languages super easy.",
-        "Tap Next anytime to connect with someone new!"
-      ],
-      ta: [
-        "வணக்கம்! LUMORASES-க்கு உங்களை வரவேற்கிறோம்.",
-        "இந்த உடனடி அழைப்பில் என் குரல் தெளிவாகக் கேட்கிறதா?",
-        "நேரலை கேப்ஷன்கள் மூலம் மொழி வித்தியாசமின்றி எளிதாகப் பேசலாம்.",
-        "புதிய நபருடன் இணைய எப்போது வேண்டுமானாலும் 'அடுத்து' அழுத்தலாம்!"
-      ],
-      hi: ["नमस्ते! LUMORASES में आपका स्वागत है।", "क्या आपको मेरी आवाज़ साफ़ सुनाई दे रही है?", "लाइव कैप्शन से बातचीत करना और भी आसान हो जाता है।"],
-      es: ["¡Hola! Bienvenido a LUMORASES.", "¿Me escuchas claramente?", "Los subtítulos en vivo facilitan hablar."],
-      fr: ["Bonjour ! Bienvenue sur LUMORASES.", "M'entendez-vous clairement ?", "Les sous-titres en direct aident beaucoup."],
-      ar: ["مرحبًا بك في LUMORASES.", "هل تسمع صوتي بوضوح؟", "الترجمة الفورية تجعل التواصل أسهل."],
-      ja: ["こんにちは！LUMORASESへようこそ。", "音声ははっきり聞こえますか？", "ライブ字幕があると話しやすいです。"]
-    };
-
-    const langNames = { en: "ENGLISH CC", ta: "தமிழ் CC", hi: "हिन्दी CC", es: "ESPAÑOL CC", fr: "FRANÇAIS CC", ar: "العربية CC", ja: "日本語 CC" };
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-page").forEach((el) => el.classList.remove("active-page"));
-      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active-tab"));
-
-      const page = document.getElementById(`tab-${tabName}`);
-      const nav = document.getElementById(`nav-${tabName}`);
-      if (page) page.classList.add("active-page");
-      if (nav) nav.classList.add("active-tab");
-
-      const labels = { chats: "Chats", calls: "Calls", media: "Media", shops: "Shops", you: "You" };
-      document.getElementById("homeSubTitle").textContent = `lumorosas.in • ${labels[tabName] || "Chats"}`;
-    }
-
-    function filterChatList() {
-      const q = document.getElementById("chatSearchInput").value.trim().toLowerCase();
-      document.querySelectorAll("#chatListContainer .chat-row").forEach((row) => {
-        const hay = `${row.textContent} ${row.getAttribute("data-search") || ""}`.toLowerCase();
-        row.style.display = !q || hay.includes(q) ? "flex" : "none";
-      });
-    }
-
-    function addShopPromoPreview() {
-      const name = document.getElementById("shopNameInput").value.trim();
-      const offer = document.getElementById("shopOfferInput").value.trim();
-      if (!name) return;
-      const box = document.createElement("div");
-      box.className = "promo-card";
-      box.innerHTML = `
-        <span class="q-pill">24/7 ACTIVE • ₹299/MO (FIRST 3 MONTHS)</span>
-        <div style="font-weight:700; margin-top:6px;">${name}</div>
-        <div class="muted">${offer || "24/7 shop promotion offer active."}</div>
-      `;
-      document.getElementById("shopPromoList").prepend(box);
-      document.getElementById("shopNameInput").value = "";
-      document.getElementById("shopOfferInput").value = "";
-    }
-
-    function getSavedAdminCreds() {
-      try {
-        const raw = localStorage.getItem(ADMIN_CREDS_STORAGE_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.username && parsed.password) return parsed;
-      } catch (_) {}
-      return null;
-    }
-
-    function setSavedAdminCreds(username, password) {
-      localStorage.setItem(ADMIN_CREDS_STORAGE_KEY, JSON.stringify({ username, password }));
-    }
-
-    function generateHumanChallenge() {
-      const a = Math.floor(Math.random() * 8) + 2;
-      const b = Math.floor(Math.random() * 8) + 1;
-      captchaExpected = a + b;
-      humanVerified = false;
-      document.getElementById("captchaQuestion").textContent = `${a} + ${b} = ?`;
-      document.getElementById("captchaAnswerInput").value = "";
-    }
-
-    function isValidEmailOrMobile(val) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      const mobileRegex = /^\+?[0-9]{10,14}$/;
-      return emailRegex.test(val) || mobileRegex.test(val.replace(/\s+/g, ""));
-    }
-
-    function verifyHumanCheck() {
-      const ans = parseInt(document.getElementById("captchaAnswerInput").value.trim(), 10);
-      const loginBox = document.getElementById("loginStatus");
-      if (ans === captchaExpected) {
-        humanVerified = true;
-        loginBox.className = "status-box verified";
-        loginBox.textContent = "Human confirmed (Not a robot). Now tap Send Code.";
-      } else {
-        humanVerified = false;
-        loginBox.className = "status-box locked";
-        loginBox.textContent = "Human check failed. Enter the correct sum.";
-      }
-    }
-
-    function sendVerificationCode() {
-      const contact = document.getElementById("loginContactInput").value.trim();
-      const loginBox = document.getElementById("loginStatus");
-      if (!isValidEmailOrMobile(contact)) {
-        loginBox.className = "status-box locked";
-        loginBox.textContent = "Enter a valid Email ID or Mobile Number.";
-        return;
-      }
-      if (!humanVerified) {
-        const ans = parseInt(document.getElementById("captchaAnswerInput").value.trim(), 10);
-        if (ans === captchaExpected) {
-          humanVerified = true;
-        } else {
-          loginBox.className = "status-box locked";
-          loginBox.textContent = "Robot protection: Confirm Human first.";
-          return;
-        }
-      }
-      generatedOtpCode = String(Math.floor(100000 + Math.random() * 900000));
-      document.getElementById("otpStepRow").style.display = "flex";
-      loginBox.className = "status-box verified";
-      loginBox.textContent = `Human confirmed. Verification code for ${contact}: ${generatedOtpCode}`;
-    }
-
-    function completeLogin() {
-      const contact = document.getElementById("loginContactInput").value.trim();
-      const enteredOtp = document.getElementById("loginOtpInput").value.trim();
-      const loginBox = document.getElementById("loginStatus");
-      if (!humanVerified || enteredOtp !== generatedOtpCode) {
-        loginBox.className = "status-box locked";
-        loginBox.textContent = "Complete Human check and enter the exact 6-digit code.";
-        return;
-      }
-      loggedInAccount = contact;
-      document.getElementById("loginFormArea").style.display = "none";
-      document.getElementById("loggedInBar").style.display = "flex";
-      document.getElementById("loggedInUserBadge").textContent = `Verified: ${loggedInAccount}`;
-      loginBox.className = "status-box verified";
-      loginBox.textContent = `Logged in as ${loggedInAccount}.`;
-    }
-
-    function logoutUser() {
-      loggedInAccount = "";
-      humanVerified = false;
-      generatedOtpCode = "";
-      document.getElementById("loginContactInput").value = "";
-      document.getElementById("loginOtpInput").value = "";
-      document.getElementById("otpStepRow").style.display = "none";
-      document.getElementById("loginFormArea").style.display = "block";
-      document.getElementById("loggedInBar").style.display = "none";
-      generateHumanChallenge();
-      document.getElementById("loginStatus").className = "status-box locked";
-      document.getElementById("loginStatus").textContent = "Not Logged In: Enter Email/Mobile & complete Human / Robot check.";
-    }
-
-    function refreshAdminStats(logMsg) {
-      if (!adminUnlocked) return;
-      const saved = getSavedAdminCreds();
-      document.getElementById("admAccountVal").textContent = saved ? saved.username : "Active";
-      document.getElementById("admGateVal").textContent = locationVerified ? "Verified" : "Locked";
-      document.getElementById("admMediaCountVal").textContent = `${mediaCount} Shared`;
-      document.getElementById("admSaveVal").textContent = document.getElementById("saveTargetSelect").value;
-      if (logMsg) document.getElementById("adminLogBox").textContent = logMsg;
-    }
-
-    function syncGateUI() {
-      const t = uiText[uiLang];
-      const locBox = document.getElementById("locStatus");
-      const callBox = document.getElementById("callStatus");
-      const startBtn = document.getElementById("btnStartCall");
-      const mediaBox = document.getElementById("mediaStatus");
-
-      if (!locationVerified) {
-        locBox.className = "status-box locked";
-        locBox.textContent = t.locLocked;
-        callBox.className = "status-box locked";
-        callBox.textContent = t.callLocked;
-        startBtn.disabled = true;
-        mediaBox.className = "status-box locked";
-        mediaBox.textContent = t.mediaLocked;
-        ["mediaCaptionInput", "btnChooseMedia", "btnSimReceive", "sendQualitySelect", "receiveQualitySelect", "saveTargetSelect"].forEach((id) => {
-          document.getElementById(id).disabled = true;
-        });
-        document.getElementById("mediaPermSheet").style.display = "none";
-        document.getElementById("homeGatePill").textContent = "Location Locked";
-        document.getElementById("homeGateTime").textContent = "Locked";
-        document.getElementById("homeGateSub").textContent = "Verify live GPS to unlock calls & media sharing";
-      } else {
-        locBox.className = "status-box verified";
-        locBox.textContent = lastCoordsText;
-        callBox.className = "status-box verified";
-        callBox.textContent = callActive ? t.callConnected : t.callReady;
-        startBtn.disabled = callActive;
-        mediaBox.className = "status-box verified";
-        mediaBox.textContent = mediaSendAllowed ? t.mediaPermAllowed : t.mediaReady;
-        ["mediaCaptionInput", "btnChooseMedia", "btnSimReceive", "sendQualitySelect", "receiveQualitySelect", "saveTargetSelect"].forEach((id) => {
-          document.getElementById(id).disabled = false;
-        });
-        document.getElementById("homeGatePill").textContent = "GPS Unlocked";
-        document.getElementById("homeGateTime").textContent = "Active";
-        document.getElementById("homeGateSub").textContent = "Live location verified • Calls & Media unlocked";
-      }
-      refreshAdminStats();
-    }
-
-    function setUiLang(lang) {
-      uiLang = lang;
-      document.documentElement.lang = lang;
-      document.getElementById("btnTa").classList.toggle("active", lang === "ta");
-      document.getElementById("btnEn").classList.toggle("active", lang === "en");
-      const t = uiText[lang];
-      document.getElementById("chatsHeading").textContent = t.chatsHeading;
-      document.getElementById("locBadge").textContent = t.locBadge;
-      document.getElementById("locTitle").textContent = t.locTitle;
-      document.getElementById("locDesc").textContent = t.locDesc;
-      document.getElementById("btnCheckLoc").textContent = t.btnCheckLoc;
-      document.getElementById("btnFallbackLoc").textContent = t.btnFallbackLoc;
-      document.getElementById("callBadge").textContent = t.callBadge;
-      document.getElementById("callTitle").textContent = t.callTitle;
-      document.getElementById("callDesc").textContent = t.callDesc;
-      document.getElementById("btnStartCall").textContent = t.btnStartCall;
-      document.getElementById("btnNextCall").textContent = t.btnNextCall;
-      document.getElementById("btnStopCall").textContent = t.btnStopCall;
-      document.getElementById("mediaBadge").textContent = t.mediaBadge;
-      document.getElementById("mediaTitle").textContent = t.mediaTitle;
-      document.getElementById("mediaDesc").textContent = t.mediaDesc;
-      document.getElementById("btnChooseMedia").textContent = t.btnChooseMedia;
-      document.getElementById("btnSimReceive").textContent = t.btnSimReceive;
-      document.getElementById("permHeading").textContent = t.permHeading;
-      document.getElementById("permBody").textContent = t.permBody;
-      document.getElementById("btnAllowMedia").textContent = t.btnAllowMedia;
-      document.getElementById("btnDenyMedia").textContent = t.btnDenyMedia;
-      syncGateUI();
-    }
-
-    function unlockWithLocation(coordsText) {
-      locationVerified = true;
-      lastCoordsText = coordsText;
-      syncGateUI();
-    }
-
-    function checkLiveLocation() {
-      const statusEl = document.getElementById("locStatus");
-      if (!navigator.geolocation) {
-        useFallbackLocation();
-        return;
-      }
-      statusEl.className = "status-box";
-      statusEl.textContent = uiText[uiLang].locChecking;
-      navigator.geolocation.getCurrentPosition(
-        (pos) => unlockWithLocation(`Live GPS Active: Lat ${pos.coords.latitude.toFixed(4)}, Lng ${pos.coords.longitude.toFixed(4)} • Unlocked`),
-        () => useFallbackLocation(),
-        { enableHighAccuracy: true, timeout: 8000 }
-      );
-    }
-
-    function useFallbackLocation() {
-      unlockWithLocation("Live GPS Active: Lat 12.9440, Lng 80.1320 (Fallback Preview) • Unlocked");
-    }
-
-    async function enableCameraPreviewIfAvailable() {
-      const videoEl = document.getElementById("localVideo");
-      const simEl = document.getElementById("simFeed");
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        try {
-          localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-          videoEl.srcObject = localStream;
-          videoEl.style.display = "block";
-          simEl.style.display = "none";
-          return;
-        } catch (_) {}
-      }
-      videoEl.style.display = "none";
-      simEl.style.display = "flex";
-    }
-
-    function stopCameraPreview() {
-      const videoEl = document.getElementById("localVideo");
-      const simEl = document.getElementById("simFeed");
-      if (localStream) {
-        localStream.getTracks().forEach((track) => track.stop());
-        localStream = null;
-      }
-      videoEl.srcObject = null;
-      videoEl.style.display = "none";
-      simEl.style.display = "flex";
-    }
-
-    function renderPeerAndCaption(customLine) {
-      const peer = peers[peerIndex % peers.length];
-      document.getElementById("peerAvatar").textContent = peer.code;
-      document.getElementById("peerLabel").textContent = peer.name;
-      document.getElementById("peerSub").textContent = `Topic: ${peer.topic} • Live CC Active`;
-      const lines = captionLines[captionLang] || captionLines.en;
-      const captionBar = document.getElementById("captionBar");
-      captionBar.dir = captionLang === "ar" ? "rtl" : "ltr";
-      document.getElementById("captionLangLabel").textContent = langNames[captionLang] || "CC";
-      document.getElementById("captionText").textContent = customLine || lines[Math.floor(Math.random() * lines.length)];
-    }
-
-    async function startRandomCall() {
-      if (!locationVerified) return;
-      callActive = true;
-      document.getElementById("callStatus").textContent = uiText[uiLang].callConnecting;
-      document.getElementById("btnStartCall").disabled = true;
-      document.getElementById("btnNextCall").disabled = false;
-      document.getElementById("btnStopCall").disabled = false;
-      await enableCameraPreviewIfAvailable();
-      renderPeerAndCaption();
-      document.getElementById("callStatus").textContent = uiText[uiLang].callConnected;
-      clearInterval(captionTimer);
-      captionTimer = setInterval(() => {
-        if (callActive && ccEnabled) renderPeerAndCaption();
-      }, 3200);
-      refreshAdminStats();
-    }
-
-    function nextRandomPeer() {
-      if (!callActive) return;
-      peerIndex += 1;
-      renderPeerAndCaption();
-    }
-
-    function stopRandomCall() {
-      callActive = false;
-      clearInterval(captionTimer);
-      stopCameraPreview();
-      document.getElementById("btnStartCall").disabled = !locationVerified;
-      document.getElementById("btnNextCall").disabled = true;
-      document.getElementById("btnStopCall").disabled = true;
-      document.getElementById("callStatus").textContent = uiText[uiLang].callStopped;
-      refreshAdminStats();
-    }
-
-    function toggleCaptions() {
-      ccEnabled = !ccEnabled;
-      const btn = document.getElementById("btnCcToggle");
-      btn.textContent = ccEnabled ? "CC: ON" : "CC: OFF";
-      btn.classList.toggle("active", ccEnabled);
-      document.getElementById("captionBar").style.display = ccEnabled ? "block" : "none";
-      refreshAdminStats();
-    }
-
-    function changeCaptionLang() {
-      captionLang = document.getElementById("captionLangSelect").value;
-      if (callActive && ccEnabled) renderPeerAndCaption();
-    }
-
-    function requestSendMediaPermission() {
-      if (!locationVerified) return;
-      if (mediaSendAllowed) {
-        document.getElementById("mediaFileInput").click();
-        return;
-      }
-      document.getElementById("mediaPermSheet").style.display = "block";
-    }
-
-    function allowMediaSendPermission() {
-      mediaSendAllowed = true;
-      document.getElementById("mediaPermSheet").style.display = "none";
-      document.getElementById("mediaStatus").className = "status-box verified";
-      document.getElementById("mediaStatus").textContent = uiText[uiLang].mediaPermAllowed;
-      document.getElementById("mediaFileInput").click();
-    }
-
-    function denyMediaSendPermission() {
-      mediaSendAllowed = false;
-      document.getElementById("mediaPermSheet").style.display = "none";
-      document.getElementById("mediaStatus").className = "status-box locked";
-      document.getElementById("mediaStatus").textContent = uiText[uiLang].mediaPermDenied;
-    }
-
-    function formatFileSize(bytes) {
-      return bytes >= 1024 * 1024 * 1024
-        ? `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`
-        : `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-    }
-
-    function runTransferProgress(onComplete) {
-      const wrap = document.getElementById("transferProgressWrap");
-      const fill = document.getElementById("transferProgressFill");
-      wrap.style.display = "block";
-      fill.style.width = "0%";
-      let pct = 0;
-      const timer = setInterval(() => {
-        pct += 25;
-        fill.style.width = `${Math.min(pct, 100)}%`;
-        if (pct >= 100) {
-          clearInterval(timer);
-          setTimeout(() => {
-            wrap.style.display = "none";
-            fill.style.width = "0%";
-            onComplete();
-          }, 200);
-        }
-      }, 130);
-    }
-
-    function buildDownloadControls(fileName, getBlobUrlFn) {
-      const wrap = document.createElement("div");
-      wrap.className = "row";
-      wrap.style.marginTop = "4px";
-      const select = document.createElement("select");
-      const defaultTarget = document.getElementById("saveTargetSelect").value;
-      ["Mobile Storage", "Memory Card", "iCloud"].forEach((optVal) => {
-        const opt = document.createElement("option");
-        opt.value = optVal;
-        opt.textContent = optVal;
-        if (optVal === defaultTarget) opt.selected = true;
-        select.appendChild(opt);
-      });
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "dl-btn";
-      btn.textContent = "Download";
-      btn.onclick = () => {
-        const chosen = select.value;
-        const a = document.createElement("a");
-        a.href = getBlobUrlFn();
-        a.download = `${chosen.toLowerCase().replace(/\s+/g, "-")}-${fileName}`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        document.getElementById("mediaStatus").className = "status-box verified";
-        document.getElementById("mediaStatus").textContent = `Download started (${fileName}) → ${chosen}`;
-      };
-      wrap.appendChild(select);
-      wrap.appendChild(btn);
-      return wrap;
-    }
-
-    function handleMediaSelected(event) {
-      if (!mediaSendAllowed) {
-        event.target.value = "";
-        requestSendMediaPermission();
-        return;
-      }
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      if (file.size > MAX_MEDIA_BYTES) {
-        document.getElementById("mediaStatus").className = "status-box locked";
-        document.getElementById("mediaStatus").textContent = "Exceeds 4 GB limit.";
-        event.target.value = "";
-        return;
-      }
-      const sendQ = document.getElementById("sendQualitySelect").value;
-      const cap = document.getElementById("mediaCaptionInput").value.trim();
-      const sizeText = formatFileSize(file.size);
-      const isVideo = file.type.startsWith("video/");
-      const url = URL.createObjectURL(file);
-
-      runTransferProgress(() => {
-        const hint = document.getElementById("mediaEmptyHint");
-        if (hint) hint.remove();
-        const feed = document.getElementById("mediaFeed");
-        const bubble = document.createElement("div");
-        bubble.className = "msg-bubble msg-sent";
-        bubble.innerHTML = `<div class="msg-meta"><span>You • ${sendQ} • ${sizeText}</span><span>Now</span></div>`;
-        if (isVideo) {
-          bubble.innerHTML += `<video class="msg-media" src="${url}" controls playsinline></video>`;
-        } else {
-          bubble.innerHTML += `<img class="msg-media" src="${url}" alt="${file.name}" />`;
-        }
-        const txt = document.createElement("div");
-        txt.textContent = cap || file.name;
-        bubble.appendChild(txt);
-        bubble.appendChild(buildDownloadControls(file.name, () => url));
-        feed.appendChild(bubble);
-        feed.scrollTop = feed.scrollHeight;
-        mediaCount += 1;
-        document.getElementById("mediaCaptionInput").value = "";
-        event.target.value = "";
-        refreshAdminStats();
-      });
-    }
-
-    function simulateIncomingMedia() {
-      if (!locationVerified) return;
-      const recvQ = document.getElementById("receiveQualitySelect").value;
-      const sample = incomingSamples[sampleIndex % incomingSamples.length];
-      sampleIndex += 1;
-      runTransferProgress(() => {
-        const hint = document.getElementById("mediaEmptyHint");
-        if (hint) hint.remove();
-        const feed = document.getElementById("mediaFeed");
-        const bubble = document.createElement("div");
-        bubble.className = "msg-bubble msg-received";
-        bubble.innerHTML = `
-          <div class="msg-meta"><span>${sample.sender} • ${sample.sizeLabel}</span><span>Now</span></div>
-          <span class="q-pill">RECEIVED AT ${recvQ}</span>
-          <div class="received-card-box"><strong>${sample.fileName}</strong></div>
-          <div>${sample.caption}</div>
-        `;
-        bubble.appendChild(buildDownloadControls(sample.fileName, () => {
-          const blob = new Blob([`${sample.fileName} (${sample.sizeLabel})`], { type: "application/octet-stream" });
-          return URL.createObjectURL(blob);
-        }));
-        feed.appendChild(bubble);
-        feed.scrollTop = feed.scrollHeight;
-        mediaCount += 1;
-        refreshAdminStats();
-      });
-    }
-
-    function openPrivateAdminEntry() {
-      document.getElementById("adminSetupCard").style.display = "none";
-      document.getElementById("adminAuthCard").style.display = "none";
-      document.getElementById("adminCommandCard").style.display = "none";
-      if (adminUnlocked) {
-        document.getElementById("adminCommandCard").style.display = "block";
-        refreshAdminStats();
-        return;
-      }
-      const saved = getSavedAdminCreds();
-      if (!saved) {
-        document.getElementById("adminSetupCard").style.display = "block";
-        document.getElementById("setupAdminUserInput").focus();
-      } else {
-        document.getElementById("adminAuthCard").style.display = "block";
-        document.getElementById("adminUserInput").focus();
-      }
-    }
-
-    function saveCustomAdminCredentials() {
-      const u = document.getElementById("setupAdminUserInput").value.trim();
-      const p = document.getElementById("setupAdminPassInput").value;
-      const setupBox = document.getElementById("adminSetupStatus");
-      if (u.length < 3 || p.length < 4) {
-        setupBox.className = "status-box locked";
-        setupBox.textContent = "Username must be 3+ chars and password 4+ chars.";
-        return;
-      }
-      setSavedAdminCreds(u, p);
-      adminUnlocked = true;
-      document.getElementById("adminSetupCard").style.display = "none";
-      document.getElementById("adminCommandCard").style.display = "block";
-      refreshAdminStats(`Saved admin (${u}). Private place open.`);
-    }
-
-    function openCredentialEditor() {
-      const saved = getSavedAdminCreds();
-      adminUnlocked = false;
-      document.getElementById("adminAuthCard").style.display = "none";
-      document.getElementById("adminCommandCard").style.display = "none";
-      document.getElementById("adminSetupCard").style.display = "block";
-      document.getElementById("setupAdminUserInput").value = saved ? saved.username : "";
-      document.getElementById("setupAdminPassInput").value = "";
-    }
-
-    function handleBrandTap() {
-      brandTapCount += 1;
-      clearTimeout(brandTapTimer);
-      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1800);
-      if (brandTapCount >= 5) {
-        brandTapCount = 0;
-        openPrivateAdminEntry();
-      }
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
-        e.preventDefault();
-        openPrivateAdminEntry();
-      }
-    });
-
-    function unlockAdminConsole() {
-      const saved = getSavedAdminCreds();
-      const authStatus = document.getElementById("adminAuthStatus");
-      if (!saved) { openPrivateAdminEntry(); return; }
-      const u = document.getElementById("adminUserInput").value.trim();
-      const p = document.getElementById("adminPassInput").value;
-      if (u === saved.username && p === saved.password) {
-        adminUnlocked = true;
-        document.getElementById("adminAuthCard").style.display = "none";
-        document.getElementById("adminCommandCard").style.display = "block";
-        refreshAdminStats(`Signed in as ${saved.username}.`);
-      } else {
-        authStatus.className = "status-box locked";
-        authStatus.textContent = "Incorrect username or password.";
-      }
-    }
-
-    function hideAllAdminPanels() {
-      adminUnlocked = false;
-      ["adminSetupCard", "adminAuthCard", "adminCommandCard"].forEach((id) => {
-        document.getElementById(id).style.display = "none";
-      });
-    }
-
-    function adminForceUnlockGate() {
-      unlockWithLocation("Live GPS Active: Verified by Operator • Unlocked");
-      refreshAdminStats("Gate verified.");
-    }
-
-    function adminResetGateLock() {
-      if (callActive) stopRandomCall();
-      locationVerified = false;
-      mediaSendAllowed = false;
-      lastCoordsText = "";
-      syncGateUI();
-      refreshAdminStats("Gate locked.");
-    }
-
-    function adminInjectTestCaption() {
-      ccEnabled = true;
-      document.getElementById("btnCcToggle").textContent = "CC: ON";
-      document.getElementById("btnCcToggle").classList.add("active");
-      document.getElementById("captionBar").style.display = "block";
-      renderPeerAndCaption("System notice: Live captions active.");
-      refreshAdminStats("Test caption pushed.");
-    }
-
-    function adminClearMediaFeed() {
-      document.getElementById("mediaFeed").innerHTML = `<p class="muted" id="mediaEmptyHint" style="text-align:center; padding:12px 6px;">No photos or videos shared yet.</p>`;
-      mediaCount = 0;
-      refreshAdminStats("Media feed cleared.");
-    }
-
-    generateHumanChallenge();
-    syncGateUI();
-  </script>
-</body>
-</html>
+      en: ["Hey there! Welcome to LUMORASES.", "Can you hear me
