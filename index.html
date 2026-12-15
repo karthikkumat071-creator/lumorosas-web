@@ -73,9 +73,31 @@
       color: var(--purple-light);
     }
 
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .lang-group {
       display: flex;
       gap: 8px;
+    }
+
+    .private-icon-btn {
+      padding: 8px 11px;
+      font-size: 0.92rem;
+      line-height: 1;
+      border-radius: 10px;
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      background: rgba(26, 17, 48, 0.72);
+      color: var(--text-muted);
+    }
+
+    .private-icon-btn:hover {
+      border-color: var(--purple-light);
+      color: #ffffff;
     }
 
     button, select, input[type="text"], input[type="password"] {
@@ -440,15 +462,25 @@
 </head>
 <body>
   <div class="app">
-    <!-- Header -->
+    <!-- Header with Admin Private Icon -->
     <header class="card topbar">
       <div class="brand" id="brandTrigger" onclick="handleBrandTap()">
         <h1>LUMORASES</h1>
         <p>lumorosas.in</p>
       </div>
-      <div class="lang-group">
-        <button id="btnTa" onclick="setUiLang('ta')">தமிழ்</button>
-        <button id="btnEn" class="active" onclick="setUiLang('en')">EN</button>
+      <div class="top-actions">
+        <div class="lang-group">
+          <button id="btnTa" onclick="setUiLang('ta')">தமிழ்</button>
+          <button id="btnEn" class="active" onclick="setUiLang('en')">EN</button>
+        </div>
+        <button
+          type="button"
+          class="private-icon-btn"
+          id="adminPrivateIconBtn"
+          title="Private Mode"
+          aria-label="Private Mode"
+          onclick="openPrivateAdminEntry()"
+        >🔒</button>
       </div>
     </header>
 
@@ -466,7 +498,6 @@
           <button class="primary" id="btnSendLoginCode" onclick="sendVerificationCode()">Send Code</button>
         </div>
 
-        <!-- Human / Robot Confirmation Box -->
         <div class="human-box" id="humanCheckBox">
           <div style="font-size:0.88rem; font-weight:600; color:#ffffff;" id="humanPromptLabel">
             Human / Robot Check: Solve <span id="captchaQuestion">4 + 3 = ?</span>
@@ -626,29 +657,49 @@
       </div>
     </section>
 
-    <!-- Hidden Access Key Prompt -->
-    <section class="card hidden-panel" id="adminAuthCard">
-      <span class="badge">PRIVATE ACCESS</span>
-      <h2>Restricted Console</h2>
-      <p class="muted">Enter access key to open console.</p>
+    <!-- Private Admin Place: Step A - Set Custom Username & Password -->
+    <section class="card hidden-panel" id="adminSetupCard">
+      <span class="badge">PRIVATE ADMIN PLACE • SETUP</span>
+      <h2>Set Your Admin Username & Password</h2>
+      <p class="muted">Create your own private admin credentials. You can change them anytime inside the console.</p>
       <div class="row">
-        <input type="password" id="adminKeyInput" placeholder="Access key..." onkeydown="if(event.key==='Enter') unlockAdminConsole()" />
-        <button class="primary" onclick="unlockAdminConsole()">Unlock</button>
-        <button onclick="hideAllAdminPanels()">Cancel</button>
+        <input type="text" id="setupAdminUserInput" placeholder="Set Admin Username..." />
+        <input type="password" id="setupAdminPassInput" placeholder="Set Admin Password (min 4 chars)..." />
       </div>
-      <div class="status-box locked" id="adminAuthStatus">Key required.</div>
+      <div class="row">
+        <button class="primary" onclick="saveCustomAdminCredentials()">Save & Enter Private Place</button>
+        <button onclick="hideAllAdminPanels()">Hide</button>
+      </div>
+      <div class="status-box locked" id="adminSetupStatus">Set your username and password to continue.</div>
     </section>
 
-    <!-- Hidden Anonymous Admin Command Center -->
+    <!-- Private Admin Place: Step B - Custom Username & Password Sign-In -->
+    <section class="card hidden-panel" id="adminAuthCard">
+      <span class="badge">PRIVATE ADMIN PLACE</span>
+      <h2>Private Admin Sign In</h2>
+      <p class="muted">Enter your saved admin username and password to open the private command center.</p>
+      <div class="row">
+        <input type="text" id="adminUserInput" placeholder="Admin Username..." onkeydown="if(event.key==='Enter') unlockAdminConsole()" />
+        <input type="password" id="adminPassInput" placeholder="Admin Password..." onkeydown="if(event.key==='Enter') unlockAdminConsole()" />
+      </div>
+      <div class="row">
+        <button class="primary" onclick="unlockAdminConsole()">Enter Private Place</button>
+        <button onclick="openCredentialEditor()">Change Username / Password</button>
+        <button onclick="hideAllAdminPanels()">Hide</button>
+      </div>
+      <div class="status-box locked" id="adminAuthStatus">Credentials required.</div>
+    </section>
+
+    <!-- Private Admin Place: Step C - Authenticated Private Command Center -->
     <section class="card hidden-panel" id="adminCommandCard">
-      <span class="badge">ANONYMOUS OPERATOR CONSOLE</span>
-      <h2>Command Center</h2>
-      <p class="muted">Operator identity remains anonymous. Monitor and control live platform states.</p>
+      <span class="badge">PRIVATE ADMIN PLACE • ACTIVE</span>
+      <h2>Admin Command Center</h2>
+      <p class="muted">Private space active. Operator identity stays hidden from public users.</p>
 
       <div class="admin-grid">
         <div class="stat-tile">
-          <div class="k">Login Session</div>
-          <div class="v" id="admLoginVal">Guest</div>
+          <div class="k">Admin Account</div>
+          <div class="v" id="admAccountVal">Verified</div>
         </div>
         <div class="stat-tile">
           <div class="k">Location Gate</div>
@@ -669,18 +720,19 @@
         <button onclick="adminResetGateLock()">Lock Gate</button>
         <button onclick="adminInjectTestCaption()">Push Test CC</button>
         <button class="danger-btn" onclick="adminClearMediaFeed()">Clear Media Feed</button>
+        <button onclick="openCredentialEditor()">Change Username / Password</button>
         <button onclick="hideAllAdminPanels()">Lock & Hide</button>
       </div>
 
       <div class="status-box verified" id="adminLogBox">
-        Console active in anonymous mode.
+        Private admin place unlocked.
       </div>
     </section>
   </div>
 
   <script>
     const MAX_MEDIA_BYTES = 4 * 1024 * 1024 * 1024; // 4 GB
-    const SECRET_ACCESS_KEY = "LR-ADMIN-2026";
+    const ADMIN_CREDS_STORAGE_KEY = "lumorases_private_admin_creds_v1";
 
     let uiLang = "en";
     let loggedInAccount = "";
@@ -889,6 +941,20 @@
       ja: "日本語 CC"
     };
 
+    function getSavedAdminCreds() {
+      try {
+        const raw = localStorage.getItem(ADMIN_CREDS_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.username && parsed.password) return parsed;
+      } catch (_) {}
+      return null;
+    }
+
+    function setSavedAdminCreds(username, password) {
+      localStorage.setItem(ADMIN_CREDS_STORAGE_KEY, JSON.stringify({ username, password }));
+    }
+
     function generateHumanChallenge() {
       const a = Math.floor(Math.random() * 8) + 2;
       const b = Math.floor(Math.random() * 8) + 1;
@@ -968,7 +1034,6 @@
       document.getElementById("loggedInUserBadge").textContent = `Verified User: ${loggedInAccount}`;
       loginBox.className = "status-box verified";
       loginBox.textContent = `Logged in as ${loggedInAccount} (Human verified).`;
-      refreshAdminStats(`User logged in: ${loggedInAccount}`);
     }
 
     function logoutUser() {
@@ -984,12 +1049,12 @@
       const loginBox = document.getElementById("loginStatus");
       loginBox.className = "status-box locked";
       loginBox.textContent = uiText[uiLang].loginLocked;
-      refreshAdminStats("User logged out.");
     }
 
     function refreshAdminStats(logMsg) {
       if (!adminUnlocked) return;
-      document.getElementById("admLoginVal").textContent = loggedInAccount ? "Verified" : "Guest";
+      const saved = getSavedAdminCreds();
+      document.getElementById("admAccountVal").textContent = saved ? saved.username : "Active";
       document.getElementById("admGateVal").textContent = locationVerified ? "Verified" : "Locked";
       document.getElementById("admMediaCountVal").textContent = `${mediaCount} Shared`;
       document.getElementById("admSaveVal").textContent = document.getElementById("saveTargetSelect").value;
@@ -1503,15 +1568,71 @@
       });
     }
 
-    function openSecretKeyPrompt() {
+    /* Private Admin Place: Custom Username & Password via Private Icon */
+    function openPrivateAdminEntry() {
+      document.getElementById("adminSetupCard").style.display = "none";
+      document.getElementById("adminAuthCard").style.display = "none";
+      document.getElementById("adminCommandCard").style.display = "none";
+
       if (adminUnlocked) {
         document.getElementById("adminCommandCard").style.display = "block";
         refreshAdminStats();
         return;
       }
-      document.getElementById("adminAuthCard").style.display = "block";
-      document.getElementById("adminKeyInput").value = "";
-      document.getElementById("adminKeyInput").focus();
+
+      const saved = getSavedAdminCreds();
+      if (!saved) {
+        document.getElementById("adminSetupCard").style.display = "block";
+        document.getElementById("setupAdminUserInput").value = "";
+        document.getElementById("setupAdminPassInput").value = "";
+        document.getElementById("adminSetupStatus").className = "status-box locked";
+        document.getElementById("adminSetupStatus").textContent = "First-time setup: Choose your own Admin Username and Password.";
+        document.getElementById("setupAdminUserInput").focus();
+      } else {
+        document.getElementById("adminAuthCard").style.display = "block";
+        document.getElementById("adminUserInput").value = "";
+        document.getElementById("adminPassInput").value = "";
+        document.getElementById("adminAuthStatus").className = "status-box locked";
+        document.getElementById("adminAuthStatus").textContent = "Enter your Admin Username and Password.";
+        document.getElementById("adminUserInput").focus();
+      }
+    }
+
+    function saveCustomAdminCredentials() {
+      const u = document.getElementById("setupAdminUserInput").value.trim();
+      const p = document.getElementById("setupAdminPassInput").value;
+      const setupBox = document.getElementById("adminSetupStatus");
+
+      if (u.length < 3) {
+        setupBox.className = "status-box locked";
+        setupBox.textContent = "Username must be at least 3 characters.";
+        return;
+      }
+      if (p.length < 4) {
+        setupBox.className = "status-box locked";
+        setupBox.textContent = "Password must be at least 4 characters.";
+        return;
+      }
+
+      setSavedAdminCreds(u, p);
+      adminUnlocked = true;
+      document.getElementById("adminSetupCard").style.display = "none";
+      document.getElementById("adminCommandCard").style.display = "block";
+      refreshAdminStats(`Saved custom admin account (${u}). Private place unlocked.`);
+    }
+
+    function openCredentialEditor() {
+      const saved = getSavedAdminCreds();
+      adminUnlocked = false;
+      document.getElementById("adminAuthCard").style.display = "none";
+      document.getElementById("adminCommandCard").style.display = "none";
+      document.getElementById("adminSetupCard").style.display = "block";
+      document.getElementById("setupAdminUserInput").value = saved ? saved.username : "";
+      document.getElementById("setupAdminPassInput").value = "";
+      const setupBox = document.getElementById("adminSetupStatus");
+      setupBox.className = "status-box";
+      setupBox.textContent = "Update your Admin Username and Password.";
+      document.getElementById("setupAdminUserInput").focus();
     }
 
     function handleBrandTap() {
@@ -1523,36 +1644,46 @@
 
       if (brandTapCount >= 5) {
         brandTapCount = 0;
-        openSecretKeyPrompt();
+        openPrivateAdminEntry();
       }
     }
 
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
         e.preventDefault();
-        openSecretKeyPrompt();
+        openPrivateAdminEntry();
       }
     });
 
     function unlockAdminConsole() {
-      const entered = document.getElementById("adminKeyInput").value.trim();
+      const saved = getSavedAdminCreds();
       const authStatus = document.getElementById("adminAuthStatus");
-      if (entered === SECRET_ACCESS_KEY) {
+      if (!saved) {
+        openPrivateAdminEntry();
+        return;
+      }
+
+      const enteredUser = document.getElementById("adminUserInput").value.trim();
+      const enteredPass = document.getElementById("adminPassInput").value;
+
+      if (enteredUser === saved.username && enteredPass === saved.password) {
         adminUnlocked = true;
         document.getElementById("adminAuthCard").style.display = "none";
         document.getElementById("adminCommandCard").style.display = "block";
-        refreshAdminStats("Unlocked in anonymous mode.");
+        refreshAdminStats(`Signed in as ${saved.username}. Private place active.`);
       } else {
         authStatus.className = "status-box locked";
-        authStatus.textContent = "Invalid key.";
+        authStatus.textContent = "Incorrect username or password.";
       }
     }
 
     function hideAllAdminPanels() {
       adminUnlocked = false;
+      document.getElementById("adminSetupCard").style.display = "none";
       document.getElementById("adminAuthCard").style.display = "none";
       document.getElementById("adminCommandCard").style.display = "none";
-      document.getElementById("adminKeyInput").value = "";
+      document.getElementById("setupAdminPassInput").value = "";
+      document.getElementById("adminPassInput").value = "";
     }
 
     function adminForceUnlockGate() {
