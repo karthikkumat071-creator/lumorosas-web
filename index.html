@@ -46,6 +46,51 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
+    /* Account Type Gate Screen (Shown before Home Page) */
+    .account-gate-wrap {
+      max-width: 540px;
+      margin: 28px auto;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .choice-card {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(9, 6, 18, 0.82);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple-light);
+      background: rgba(147, 51, 234, 0.18);
+    }
+
+    .choice-card h3 {
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin-top: 6px;
+    }
+
+    .choice-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .main-shell {
+      display: none;
+    }
+
     .topbar {
       display: flex;
       align-items: center;
@@ -711,14 +756,40 @@
   </style>
 </head>
 <body>
-  <div class="app">
-    <!-- Top Header -->
+  <!-- STEP 1 GATE: Choose Personal or Business Account BEFORE entering Home Page -->
+  <section class="account-gate-wrap" id="accountTypeGateScreen">
+    <div class="card">
+      <span class="badge">LUMORASES • ACCOUNT TYPE</span>
+      <h2>Business Account or Personal Account?</h2>
+      <p class="muted">Select your account type to continue to the Home Page.</p>
+
+      <div class="choice-grid">
+        <div class="choice-card" onclick="enterHomeWithAccountType('Personal Account')">
+          <span class="q-pill">PERSONAL</span>
+          <h3>Personal Account</h3>
+          <p>Chats, Status, Reels, Songs, Calls & 4GB Media sharing.</p>
+        </div>
+
+        <div class="choice-card" onclick="enterHomeWithAccountType('Business Account')">
+          <span class="q-pill">BUSINESS • ₹299/MO</span>
+          <h3>Business Account</h3>
+          <p>24/7 Shop Promotion Ads (₹299/month for first 3 months) + full platform.</p>
+        </div>
+      </div>
+
+      <div class="status-box" id="accountGateStatus">Choose Personal Account or Business Account to open Home Page.</div>
+    </div>
+  </section>
+
+  <!-- MAIN APP (Shown ONLY after selecting Personal or Business Account) -->
+  <div class="app main-shell" id="mainAppShell">
     <header class="card topbar">
       <div class="brand" id="brandTrigger" onclick="handleBrandTap()">
         <h1>LUMORASES</h1>
         <p id="homeSubTitle">lumorosas.in • Chats & Status</p>
       </div>
       <div class="top-actions">
+        <span class="q-pill" id="headerAccountBadge" style="margin:0;">Personal Account</span>
         <div class="lang-group">
           <button type="button" id="btnTa" onclick="setUiLang('ta')">தமிழ்</button>
           <button type="button" id="btnEn" class="active" onclick="setUiLang('en')">EN</button>
@@ -794,7 +865,7 @@
       <div class="status-box verified" id="adminLogBox">Private admin place unlocked.</div>
     </section>
 
-    <!-- TAB 1: CHATS + STATUS -->
+    <!-- TAB 1: HOME PAGE (CHATS + STATUS) -->
     <main class="tab-page active-page" id="tab-chats">
       <section class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -959,7 +1030,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: SONGS (Auto New Song Release List) -->
+    <!-- TAB 3: SONGS -->
     <section class="tab-page" id="tab-songs">
       <div class="card">
         <span class="badge">SONGS CATALOG • NEW RELEASES AUTO-ADD</span>
@@ -1108,6 +1179,17 @@
     <!-- TAB 7: YOU -->
     <section class="tab-page" id="tab-you">
       <div class="card">
+        <span class="badge">ACCOUNT TYPE</span>
+        <h2>Personal or Business Account</h2>
+        <p class="muted">Current mode: <strong id="youAccountTypeText">Personal Account</strong>. Switch anytime.</p>
+        <div class="row">
+          <button type="button" id="btnSwitchPersonal" class="active" onclick="selectAccountType('Personal Account', false)">Personal Account</button>
+          <button type="button" id="btnSwitchBusiness" onclick="selectAccountType('Business Account', false)">Business Account</button>
+          <button type="button" onclick="reopenAccountTypeGate()">Show Account Picker</button>
+        </div>
+      </div>
+
+      <div class="card">
         <span class="badge" id="locBadge">MANDATORY LIVE LOCATION GATE</span>
         <h2 id="locTitle">Live Location Verification Required</h2>
         <p class="muted" id="locDesc">Verify your live GPS location to unlock instant random video calls and media sharing.</p>
@@ -1157,7 +1239,7 @@
   </div>
 
   <!-- Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="Main Navigation">
+  <nav class="bottom-nav" id="mainBottomNav" style="display:none;" aria-label="Main Navigation">
     <button type="button" class="nav-btn active-tab" id="nav-chats" onclick="switchTab('chats')">
       <span class="ico">💬</span>
       <span>Chats</span>
@@ -1204,6 +1286,7 @@
       { title: "Oorum Blood", artist: "Sai Abhyankkar, Paal Dabba", isNew: false }
     ];
 
+    let selectedAccountType = "";
     let songsCatalog = [];
     let uiLang = "en";
     let loggedInAccount = "";
@@ -1325,4 +1408,167 @@
     ];
 
     const captionLines = {
-      en: ["Hey there! Welcome to LUMORASES.", "Can you hear me
+      en: ["Hey there! Welcome to LUMORASES.", "Can you hear me clearly on this instant guest call?", "Live captions make chatting across languages super easy."],
+      ta: ["வணக்கம்! LUMORASES-க்கு உங்களை வரவேற்கிறோம்.", "இந்த உடனடி அழைப்பில் என் குரல் தெளிவாகக் கேட்கிறதா?", "நேரலை கேப்ஷன்கள் மூலம் மொழி வித்தியாசமின்றி எளிதாகப் பேசலாம்."],
+      hi: ["नमस्ते! LUMORASES में आपका स्वागत है।", "क्या आपको मेरी आवाज़ साफ़ सुनाई दे रही है?", "लाइव कैप्शन से बातचीत करना और भी आसान हो जाता है।"],
+      es: ["¡Hola! Bienvenido a LUMORASES.", "¿Me escuchas claramente?", "Los subtítulos en vivo facilitan hablar."],
+      fr: ["Bonjour ! Bienvenue sur LUMORASES.", "M'entendez-vous clairement ?", "Les sous-titres en direct aident beaucoup."],
+      ar: ["مرحبًا بك في LUMORASES.", "هل تسمع صوتي بوضوح؟", "الترجمة الفورية تجعل التواصل أسهل."],
+      ja: ["こんにちは！LUMORASESへようこそ。", "音声ははっきり聞こえますか？", "ライブ字幕があると話しやすいです。"]
+    };
+
+    const langNames = { en: "ENGLISH CC", ta: "தமிழ் CC", hi: "हिन्दी CC", es: "ESPAÑOL CC", fr: "FRANÇAIS CC", ar: "العربية CC", ja: "日本語 CC" };
+
+    function selectAccountType(typeName, goHome) {
+      selectedAccountType = typeName;
+      document.getElementById("headerAccountBadge").textContent = typeName;
+      document.getElementById("youAccountTypeText").textContent = typeName;
+      document.getElementById("btnSwitchPersonal").classList.toggle("active", typeName === "Personal Account");
+      document.getElementById("btnSwitchBusiness").classList.toggle("active", typeName === "Business Account");
+
+      if (goHome) {
+        document.getElementById("accountTypeGateScreen").style.display = "none";
+        document.getElementById("mainAppShell").style.display = "flex";
+        document.getElementById("mainBottomNav").style.display = "flex";
+        switchTab(typeName === "Business Account" ? "shops" : "chats");
+      }
+    }
+
+    function enterHomeWithAccountType(typeName) {
+      selectAccountType(typeName, true);
+    }
+
+    function reopenAccountTypeGate() {
+      document.getElementById("mainAppShell").style.display = "none";
+      document.getElementById("mainBottomNav").style.display = "none";
+      document.getElementById("accountTypeGateScreen").style.display = "block";
+      document.getElementById("accountGateStatus").textContent = "Select Personal Account or Business Account to continue to Home Page.";
+    }
+
+    function loadSongsCatalog() {
+      try {
+        const raw = localStorage.getItem(SONGS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            songsCatalog = parsed;
+            return;
+          }
+        }
+      } catch (_) {}
+      songsCatalog = defaultSongs.slice();
+    }
+
+    function saveSongsCatalog() {
+      try {
+        localStorage.setItem(SONGS_STORAGE_KEY, JSON.stringify(songsCatalog));
+      } catch (_) {}
+    }
+
+    function syncSongDropdowns() {
+      const reelSel = document.getElementById("reelSongSelect");
+      const statusSel = document.getElementById("statusSongSelect");
+      const prevReel = reelSel.value;
+      const prevStatus = statusSel.value;
+
+      reelSel.innerHTML = "";
+      statusSel.innerHTML = "";
+
+      songsCatalog.forEach((s) => {
+        const label = `${s.title} — ${s.artist}`;
+        const opt1 = document.createElement("option");
+        opt1.value = label;
+        opt1.textContent = `🎵 ${s.title}${s.isNew ? " (New)" : ""}`;
+        reelSel.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = label;
+        opt2.textContent = `🎵 ${s.title}${s.isNew ? " (New)" : ""}`;
+        statusSel.appendChild(opt2);
+      });
+
+      if (prevReel) reelSel.value = prevReel;
+      if (prevStatus) statusSel.value = prevStatus;
+      document.getElementById("chatSongsBadge").textContent = `${songsCatalog.length} Songs`;
+    }
+
+    function renderSongsList() {
+      const q = (document.getElementById("songSearchInput").value || "").trim().toLowerCase();
+      const listEl = document.getElementById("songsCatalogList");
+      listEl.innerHTML = "";
+
+      const filtered = songsCatalog.filter((s) =>
+        !q || `${s.title} ${s.artist}`.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="muted" style="text-align:center; padding:10px;">No matching songs found.</p>`;
+        return;
+      }
+
+      filtered.forEach((s) => {
+        const row = document.createElement("div");
+        row.className = "song-row";
+        row.innerHTML = `
+          <div>
+            <div class="song-title">🎵 ${s.title} ${s.isNew ? '<span class="q-pill" style="margin-left:6px;">NEW RELEASE</span>' : ""}</div>
+            <div class="song-sub">${s.artist}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="dl-btn" onclick="selectSongForReel('${s.title.replace(/'/g, "\\'")}', '${s.artist.replace(/'/g, "\\'")}')">Use in Reel</button>
+            <button type="button" onclick="playToneForSong('${s.title.replace(/'/g, "\\'")} — ${s.artist.replace(/'/g, "\\'")}')">▶</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+      refreshAdminStats();
+    }
+
+    function addNewlyReleasedSong() {
+      const title = document.getElementById("newSongTitleInput").value.trim();
+      const artist = document.getElementById("newSongArtistInput").value.trim() || "New Release • LUMORASES";
+      if (!title) return;
+
+      songsCatalog.unshift({ title, artist, isNew: true });
+      saveSongsCatalog();
+      syncSongDropdowns();
+      renderSongsList();
+      document.getElementById("newSongTitleInput").value = "";
+      document.getElementById("newSongArtistInput").value = "";
+      document.getElementById("songCatalogStatus").textContent = `New release added to Songs list, Reels & Status: ${title} — ${artist}`;
+    }
+
+    function selectSongForReel(title, artist) {
+      const full = `${title} — ${artist}`;
+      document.getElementById("reelSongSelect").value = full;
+      if (reelsData[currentReelIdx % reelsData.length]) {
+        reelsData[currentReelIdx % reelsData.length].song = full;
+      }
+      renderReel();
+      switchTab("reels");
+      document.getElementById("reelAudioStatus").textContent = `Selected song for Reel: ${full}`;
+    }
+
+    function playToneForSong(label) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) {
+          if (!audioCtx) audioCtx = new Ctx();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(352, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.45);
+        }
+      } catch (_) {}
+      document.getElementById("songCatalogStatus").textContent = `Playing preview: ${label}`;
+      document.getElementById("reelAudioStatus").textContent = `Playing song: ${label}`;
+    }
+
+    function playCurrentReelSong() {
+      const label = document.getElementById("reelSongSelect").value || (reelsData[currentReelIdx % reelsData.length] && reelsData[currentReelIdx % reelsData.length].song) ||
