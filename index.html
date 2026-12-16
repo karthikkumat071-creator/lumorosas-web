@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="LUMORASES (lumorosas.in) — Classic royal messages, friends & instant match for Viluppuram (Vpm)." />
-  <title>LUMORASES — lumorosas.in (Vpm Classic Royal)</title>
+  <meta name="description" content="LUMORASES (lumorosas.in) — Classic Royal Edition. Free, simple messages, friends & instant match for Viluppuram (Vpm)." />
+  <title>LUMORASES — Royal Edition (lumorosas.in • Vpm)</title>
   <style>
     :root {
-      --bg-royal: #06030e;
-      --bg-card: #120924;
-      --bg-row: #190e33;
-      --border-royal: rgba(243, 210, 133, 0.28);
+      --bg-royal: #06030d;
+      --bg-card: #110822;
+      --bg-row: #180d30;
+      --border-gold: rgba(243, 210, 133, 0.36);
+      --border-soft: rgba(216, 180, 254, 0.2);
       --gold-royal: #f3d285;
-      --gold-deep: #c9a24d;
+      --gold-deep: #d4a84f;
       --purple-royal: #7e22ce;
-      --purple-soft: #c084fc;
-      --text-main: #fbf8ff;
-      --text-muted: #c4b5e0;
+      --purple-glow: #a855f7;
+      --text-main: #fcf9ff;
+      --text-muted: #c4b6dc;
     }
 
     * {
@@ -26,139 +27,185 @@
     }
 
     body {
-      font-family: Georgia, "Times New Roman", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at top center, rgba(126, 34, 206, 0.34) 0%, transparent 52%),
-        linear-gradient(180deg, #0d071c 0%, var(--bg-royal) 100%);
+        radial-gradient(circle at top center, rgba(126, 34, 206, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at bottom center, rgba(212, 168, 79, 0.12) 0%, transparent 55%),
+        var(--bg-royal);
       color: var(--text-main);
       min-height: 100vh;
       padding: 0 0 84px;
     }
 
-    .ui-sans {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    /* CLASSIC ROYAL HOME GATE */
+    /* CLASSIC ROYAL HOME PAGE */
     .gate-wrap {
       max-width: 430px;
-      margin: 26px auto;
+      margin: 24px auto;
       padding: 0 14px;
     }
 
-    .royal-frame {
-      background: linear-gradient(175deg, rgba(26, 14, 52, 0.97), rgba(11, 6, 23, 0.99));
-      border: 1px solid rgba(243, 210, 133, 0.45);
-      border-radius: 26px;
-      padding: 24px 20px;
-      box-shadow:
-        0 20px 44px rgba(0, 0, 0, 0.72),
-        inset 0 0 0 1px rgba(192, 132, 252, 0.16);
+    .royal-frame-outer {
+      padding: 5px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(243, 210, 133, 0.45), rgba(147, 51, 234, 0.28), rgba(243, 210, 133, 0.35));
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);
     }
 
-    .crest-header {
-      display: flex;
+    .gate-card {
+      background: linear-gradient(180deg, #160b2c 0%, #0c0618 65%, #080412 100%);
+      border: 1px solid rgba(243, 210, 133, 0.28);
+      border-radius: 24px;
+      padding: 26px 20px 22px;
+      text-align: center;
+      position: relative;
+    }
+
+    .royal-crest-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(243, 210, 133, 0.22);
-      margin-bottom: 16px;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(243, 210, 133, 0.1);
+      border: 1px solid rgba(243, 210, 133, 0.4);
+      color: var(--gold-royal);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
 
-    .crest-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, rgba(126, 34, 206, 0.35), rgba(201, 162, 77, 0.18));
-      border: 1px solid rgba(243, 210, 133, 0.65);
+    .royal-emblem-circle {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(168, 85, 247, 0.45), rgba(20, 10, 40, 0.95));
+      border: 1.5px solid var(--gold-royal);
+      box-shadow: 0 0 24px rgba(243, 210, 133, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
     }
 
-    .royal-kicker {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.72rem;
+    .royal-brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      font-weight: 700;
       letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold-royal);
-      font-weight: 700;
-    }
-
-    .royal-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 1.24;
       color: #ffffff;
-      margin-top: 6px;
+      text-shadow: 0 2px 14px rgba(243, 210, 133, 0.28);
     }
 
-    .royal-sub {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.48;
-      margin-top: 8px;
-    }
-
-    .link-share-box {
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 16px;
-      background: rgba(7, 4, 15, 0.9);
-      border: 1px solid rgba(243, 210, 133, 0.32);
-    }
-
-    .link-url-line {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
+    .royal-domain-tag {
+      font-size: 0.78rem;
       color: var(--gold-royal);
-      word-break: break-all;
-      margin-top: 5px;
+      letter-spacing: 0.06em;
+      margin-top: 3px;
     }
 
-    .link-actions-row {
+    .gold-ornament-line {
       display: flex;
-      gap: 8px;
-      margin-top: 10px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 15px auto;
+      width: 82%;
     }
 
-    .link-mini-btn {
+    .gold-ornament-line span {
       flex: 1;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      border-radius: 11px;
-      border: 1px solid rgba(243, 210, 133, 0.38);
-      background: #1b0f38;
-      color: #ffffff;
-      padding: 8px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(243, 210, 133, 0.65), transparent);
     }
 
-    .royal-enter-btn {
-      width: 100%;
-      margin-top: 16px;
-      padding: 13px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(243, 210, 133, 0.72);
-      background: linear-gradient(135deg, #9333ea, #581c87);
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(126, 34, 206, 0.42);
+    .gold-ornament-line i {
+      font-style: normal;
+      color: var(--gold-royal);
+      font-size: 0.85rem;
+    }
+
+    .classic-headline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.24rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #faf7ff;
     }
 
     .muted {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text-muted);
-      font-size: 0.82rem;
-      line-height: 1.4;
+      font-size: 0.84rem;
+      line-height: 1.48;
+    }
+
+    .royal-highlights-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .royal-mini-box {
+      padding: 10px 6px;
+      border-radius: 14px;
+      background: rgba(24, 13, 48, 0.75);
+      border: 1px solid rgba(243, 210, 133, 0.24);
+    }
+
+    .royal-mini-box strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--gold-royal);
+      margin-top: 3px;
+    }
+
+    .royal-mini-box small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .enter-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-royal);
+      background: linear-gradient(135deg, #9333ea 0%, #581c87 100%);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(126, 34, 206, 0.45);
+    }
+
+    .live-link-strip {
+      margin-top: 14px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(9, 5, 20, 0.82);
+      border: 1px dashed rgba(243, 210, 133, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--gold-royal);
+    }
+
+    .copy-link-btn {
+      background: rgba(243, 210, 133, 0.14);
+      border: 1px solid rgba(243, 210, 133, 0.42);
+      color: var(--gold-royal);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* MAIN MESSAGES / FRIENDS / MATCH SHELL */
@@ -166,10 +213,9 @@
       max-width: 440px;
       margin: 0 auto;
       min-height: 100vh;
-      background: linear-gradient(180deg, #160b2e 0%, #0b0618 32%, #070410 100%);
+      background: linear-gradient(180deg, #160b2e 0%, #0b0618 32%, #06030d 100%);
       display: none;
       flex-direction: column;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     .top-subtabs-bar {
@@ -219,8 +265,8 @@
       height: 32px;
       border-radius: 50%;
       background: rgba(147, 51, 234, 0.18);
-      border: 1px solid rgba(243, 210, 133, 0.28);
-      color: var(--text-main);
+      border: 1px solid rgba(243, 210, 133, 0.3);
+      color: var(--gold-royal);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -233,7 +279,7 @@
       padding: 12px 14px;
       border-radius: 18px;
       background: linear-gradient(90deg, rgba(147, 51, 234, 0.22), rgba(24, 14, 48, 0.92));
-      border: 1px solid rgba(243, 210, 133, 0.24);
+      border: 1px solid rgba(243, 210, 133, 0.26);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -268,7 +314,7 @@
 
     .filter-pill-btn {
       background: rgba(24, 14, 48, 0.85);
-      border: 1px solid rgba(216, 180, 254, 0.18);
+      border: 1px solid rgba(216, 180, 254, 0.16);
       border-radius: 999px;
       padding: 6px 15px;
       font-size: 0.84rem;
@@ -280,10 +326,10 @@
     }
 
     .filter-pill-btn.active {
-      background: #ffffff;
-      color: #160b2e;
-      border-color: #ffffff;
-      font-weight: 700;
+      background: linear-gradient(135deg, #f3d285, #e5ba5c);
+      color: #140926;
+      border-color: #f3d285;
+      font-weight: 800;
     }
 
     .unread-count-pill {
@@ -331,7 +377,7 @@
       height: 50px;
       border-radius: 50%;
       background: linear-gradient(135deg, #9333ea, #4c1d95);
-      border: 1px solid rgba(243, 210, 133, 0.38);
+      border: 1px solid rgba(243, 210, 133, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -343,7 +389,7 @@
     }
 
     .avatar-wrap.official {
-      background: linear-gradient(135deg, #a855f7, #6b21a8);
+      background: linear-gradient(135deg, #a855f7, #581c87);
       font-size: 1.2rem;
     }
 
@@ -405,7 +451,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #fb923c;
+      background: #f3d285;
     }
 
     .subview-panel {
@@ -414,7 +460,7 @@
       padding: 16px;
       border-radius: 18px;
       background: rgba(24, 14, 48, 0.9);
-      border: 1px solid rgba(243, 210, 133, 0.25);
+      border: 1px solid var(--border-gold);
     }
 
     .chat-view-panel {
@@ -422,7 +468,7 @@
       margin: 10px 14px;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(243, 210, 133, 0.35);
+      border: 1px solid var(--border-gold);
       background: #120a24;
     }
 
@@ -469,13 +515,13 @@
       gap: 8px;
       padding: 10px;
       background: #160c2e;
-      border-top: 1px solid rgba(243, 210, 133, 0.2);
+      border-top: 1px solid var(--border-soft);
     }
 
     input[type="text"] {
       flex: 1;
       border-radius: 999px;
-      border: 1px solid rgba(243, 210, 133, 0.28);
+      border: 1px solid var(--border-soft);
       background: #0b0618;
       color: #ffffff;
       padding: 9px 14px;
@@ -485,8 +531,367 @@
 
     button.send-btn {
       border-radius: 999px;
-      border: 1px solid rgba(243, 210, 133, 0.48);
+      border: 1px solid rgba(243, 210, 133, 0.5);
       background: linear-gradient(135deg, #a855f7, #7e22ce);
       color: #ffffff;
       font-weight: 700;
-      padding:
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 440px;
+      margin: 0 auto;
+      background: rgba(16, 9, 34, 0.97);
+      border-top: 1px solid rgba(243, 210, 133, 0.28);
+      display: none;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 12px;
+      z-index: 40;
+    }
+
+    .bar-icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      padding: 6px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .bar-icon-btn.active {
+      color: var(--gold-royal);
+      background: rgba(147, 51, 234, 0.24);
+    }
+  </style>
+</head>
+<body>
+  <!-- CLASSIC ROYAL HOME PAGE -->
+  <section class="gate-wrap" id="startGate">
+    <div class="royal-frame-outer">
+      <div class="gate-card">
+        <div class="royal-crest-badge">👑 Viluppuram • Royal Edition</div>
+
+        <div class="royal-emblem-circle">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 25L9 12L18 18L27 12L30 25H6Z" fill="#f3d285" stroke="#ffffff" stroke-width="1.2"/>
+            <circle cx="9" cy="10" r="2" fill="#f3d285"/>
+            <circle cx="18" cy="8" r="2.3" fill="#f3d285"/>
+            <circle cx="27" cy="10" r="2" fill="#f3d285"/>
+          </svg>
+        </div>
+
+        <h1 class="royal-brand-title">LUMORASES</h1>
+        <div class="royal-domain-tag">lumorosas.in • Vpm</div>
+
+        <div class="gold-ornament-line">
+          <span></span>
+          <i>✦</i>
+          <span></span>
+        </div>
+
+        <div class="classic-headline">Classic Connections & Instant Chat</div>
+        <p class="muted" style="margin-top:6px;">
+          Simple, free forever, and crafted with a timeless royal touch for mobile browsers.
+        </p>
+
+        <div class="royal-highlights-row">
+          <div class="royal-mini-box">
+            <span>👑</span>
+            <strong>100% Free</strong>
+            <small>No Sign-Up</small>
+          </div>
+          <div class="royal-mini-box">
+            <span>🛡️</span>
+            <strong>24/7 Safe</strong>
+            <small>AI + Human</small>
+          </div>
+          <div class="royal-mini-box">
+            <span>📱</span>
+            <strong>Instant</strong>
+            <small>Phone Ready</small>
+          </div>
+        </div>
+
+        <button type="button" class="enter-btn" onclick="openInboxShell()">Enter Royal Messages</button>
+
+        <div class="live-link-strip">
+          <span id="siteUrlLabel">https://lumorosas.in</span>
+          <button type="button" class="copy-link-btn" id="copyUrlBtn" onclick="copySiteLink()">Copy Link</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN MESSAGES / FRIENDS / MATCH SCREEN -->
+  <div class="inbox-shell" id="inboxShell">
+    <div class="top-subtabs-bar">
+      <div class="subtabs-left">
+        <button type="button" class="subtab-btn active" id="subtab-Messages" onclick="selectTopSubtab('Messages')">Messages</button>
+        <button type="button" class="subtab-btn" id="subtab-Friends" onclick="selectTopSubtab('Friends')">Friends</button>
+        <button type="button" class="subtab-btn" id="subtab-Match" onclick="selectTopSubtab('Match')">Match</button>
+      </div>
+      <button type="button" class="top-refresh-btn" onclick="refreshThreads()" title="Refresh">↻</button>
+    </div>
+
+    <!-- MESSAGES VIEW -->
+    <div id="messagesMainView">
+      <div class="friend-requests-banner" onclick="toggleFriendRequestsNote()">
+        <div class="fr-left">
+          <div class="fr-icon-circle">👤+</div>
+          <strong style="font-size:0.94rem;">Friend Requests</strong>
+        </div>
+        <span style="color:var(--gold-royal); font-size:1.1rem;">›</span>
+      </div>
+
+      <div class="muted" id="frNoteText" style="display:none; padding:0 16px 8px; color:#f3d285;">
+        2 new Vpm friend requests waiting.
+      </div>
+
+      <div class="filter-pills-row">
+        <button type="button" class="filter-pill-btn active" id="pill-All" onclick="setFilter('All')">All</button>
+        <button type="button" class="filter-pill-btn" id="pill-Unread" onclick="setFilter('Unread')">
+          Unread<span class="unread-count-pill" id="unreadBadge">3</span>
+        </button>
+        <button type="button" class="filter-pill-btn" id="pill-Online" onclick="setFilter('Online')">Online</button>
+        <button type="button" class="filter-pill-btn" id="pill-Favorites" onclick="setFilter('Favorites')">Favorites</button>
+      </div>
+
+      <div class="thread-list" id="threadList">
+        <div class="thread-item" data-unread="0" data-online="1" data-fav="1" onclick="openChat('Official', 'LUMORASES • Vpm')">
+          <div class="thread-left">
+            <div class="avatar-wrap official">👑</div>
+            <div class="thread-text">
+              <div class="thread-name">Official</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="thread-item" data-unread="1" data-online="1" data-fav="1" onclick="openChat('Anjali', 'Online • Vpm')">
+          <div class="thread-left">
+            <div class="avatar-wrap">A<span class="status-dot online"></span></div>
+            <div class="thread-text">
+              <div class="thread-name">Anjali</div>
+              <div class="thread-preview">Vpm-la chat start pannalama?</div>
+            </div>
+          </div>
+          <div class="thread-right">
+            <span class="thread-time">12:53</span>
+            <span class="orange-dot"></span>
+          </div>
+        </div>
+
+        <div class="thread-item" data-unread="0" data-online="0" data-fav="1" onclick="openChat('Chahat', 'Vpm')">
+          <div class="thread-left">
+            <div class="avatar-wrap">C<span class="status-dot offline"></span></div>
+            <div class="thread-text">
+              <div class="thread-name">Chahat</div>
+              <div class="thread-preview">You're now friends with Chahat! Say hi...</div>
+            </div>
+          </div>
+          <div class="thread-right">
+            <span class="thread-time">12:52</span>
+          </div>
+        </div>
+
+        <div class="thread-item" data-unread="1" data-online="0" data-fav="0" onclick="openChat('Sagun', 'Vpm')">
+          <div class="thread-left">
+            <div class="avatar-wrap">S<span class="status-dot offline"></span></div>
+            <div class="thread-text">
+              <div class="thread-name">Sagun</div>
+              <div class="thread-preview">You're now friends with Sagun! Say hi...</div>
+            </div>
+          </div>
+          <div class="thread-right">
+            <span class="thread-time">12:52</span>
+            <span class="orange-dot"></span>
+          </div>
+        </div>
+
+        <div class="thread-item" data-unread="1" data-online="0" data-fav="0" onclick="openChat('Ragini', 'Vpm')">
+          <div class="thread-left">
+            <div class="avatar-wrap">R<span class="status-dot offline"></span></div>
+            <div class="thread-text">
+              <div class="thread-name">Ragini</div>
+              <div class="thread-preview">You're now friends with Ragini! Say hi...</div>
+            </div>
+          </div>
+          <div class="thread-right">
+            <span class="thread-time">12:52</span>
+            <span class="orange-dot"></span>
+          </div>
+        </div>
+
+        <div class="thread-item" data-unread="0" data-online="0" data-fav="0" onclick="openChat('Nisha', 'Vpm')">
+          <div class="thread-left">
+            <div class="avatar-wrap">N<span class="status-dot offline"></span></div>
+            <div class="thread-text">
+              <div class="thread-name">Nisha</div>
+              <div class="thread-preview">You're now friends with Nisha! Say hi...</div>
+            </div>
+          </div>
+          <div class="thread-right">
+            <span class="thread-time">12:52</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRIENDS TAB VIEW -->
+    <div class="subview-panel" id="friendsSubView">
+      <strong style="font-size:1rem;">Friends (Vpm)</strong>
+      <p class="muted" style="margin-top:6px;">Tap any friend to open chat directly.</p>
+      <div style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="send-btn" onclick="openChat('Anjali', 'Online • Vpm')">Chat with Anjali</button>
+        <button type="button" class="send-btn" onclick="openChat('Chahat', 'Vpm')">Chat with Chahat</button>
+      </div>
+    </div>
+
+    <!-- MATCH TAB VIEW -->
+    <div class="subview-panel" id="matchSubView">
+      <strong style="font-size:1rem;">Quick Match</strong>
+      <p class="muted" style="margin-top:6px;" id="quickMatchLabel">Tap next to pick a new chat partner.</p>
+      <div style="margin-top:12px; display:flex; gap:8px;">
+        <button type="button" class="send-btn" onclick="cycleQuickMatch()">Next Match</button>
+        <button type="button" class="send-btn" onclick="openChat('New Match • Vpm', 'Online')">Start Chat</button>
+      </div>
+    </div>
+
+    <!-- ACTIVE CHAT BOX -->
+    <div class="chat-view-panel" id="activeChatBox">
+      <div class="chat-top">
+        <div>
+          <strong style="font-size:0.94rem;" id="chatPeerTitle">Anjali</strong>
+          <div style="font-size:0.72rem; color:#f3d285;" id="chatPeerSub">Online • Vpm</div>
+        </div>
+        <button type="button" class="send-btn" style="padding:5px 11px; font-size:0.76rem;" onclick="closeChatBox()">← Back</button>
+      </div>
+      <div class="chat-messages" id="chatMessagesList">
+        <div class="bubble in">Vanakkam! LUMORASES chat ready.</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatMsgInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendChatMsg()" />
+        <button type="button" class="send-btn" onclick="sendChatMsg()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <nav class="bottom-bar" id="bottomBar">
+    <button type="button" class="bar-icon-btn" onclick="openStartGate()" title="Home">👑</button>
+    <button type="button" class="bar-icon-btn" onclick="selectTopSubtab('Match')" title="Match">💜</button>
+    <button type="button" class="bar-icon-btn" onclick="selectTopSubtab('Friends')" title="Friends">👥</button>
+    <button type="button" class="bar-icon-btn active" onclick="selectTopSubtab('Messages')" title="Messages">💬</button>
+  </nav>
+
+  <script>
+    let currentFilter = "All";
+    let matchCounter = 1;
+
+    function copySiteLink() {
+      const url = "https://lumorosas.in";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      const btn = document.getElementById("copyUrlBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => {
+        btn.textContent = "Copy Link";
+      }, 1500);
+    }
+
+    function openInboxShell() {
+      document.getElementById("startGate").style.display = "none";
+      document.getElementById("inboxShell").style.display = "flex";
+      document.getElementById("bottomBar").style.display = "flex";
+      selectTopSubtab("Messages");
+    }
+
+    function openStartGate() {
+      document.getElementById("inboxShell").style.display = "none";
+      document.getElementById("bottomBar").style.display = "none";
+      document.getElementById("startGate").style.display = "block";
+    }
+
+    function selectTopSubtab(tabName) {
+      ["Messages", "Friends", "Match"].forEach((t) => {
+        document.getElementById(`subtab-${t}`).classList.toggle("active", t === tabName);
+      });
+      closeChatBox();
+      document.getElementById("messagesMainView").style.display = tabName === "Messages" ? "block" : "none";
+      document.getElementById("friendsSubView").style.display = tabName === "Friends" ? "block" : "none";
+      document.getElementById("matchSubView").style.display = tabName === "Match" ? "block" : "none";
+    }
+
+    function setFilter(filterName) {
+      currentFilter = filterName;
+      ["All", "Unread", "Online", "Favorites"].forEach((f) => {
+        document.getElementById(`pill-${f}`).classList.toggle("active", f === filterName);
+      });
+
+      document.querySelectorAll(".thread-item").forEach((item) => {
+        const isUnread = item.getAttribute("data-unread") === "1";
+        const isOnline = item.getAttribute("data-online") === "1";
+        const isFav = item.getAttribute("data-fav") === "1";
+
+        let show = true;
+        if (filterName === "Unread") show = isUnread;
+        else if (filterName === "Online") show = isOnline;
+        else if (filterName === "Favorites") show = isFav;
+
+        item.style.display = show ? "flex" : "none";
+      });
+    }
+
+    function toggleFriendRequestsNote() {
+      const el = document.getElementById("frNoteText");
+      el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+
+    function refreshThreads() {
+      setFilter(currentFilter);
+    }
+
+    function cycleQuickMatch() {
+      matchCounter += 1;
+      document.getElementById("quickMatchLabel").textContent = `Match #${matchCounter} ready in Vpm • Tap Start Chat.`;
+    }
+
+    function openChat(name, sub) {
+      document.getElementById("messagesMainView").style.display = "none";
+      document.getElementById("friendsSubView").style.display = "none";
+      document.getElementById("matchSubView").style.display = "none";
+      document.getElementById("activeChatBox").style.display = "block";
+      document.getElementById("chatPeerTitle").textContent = name;
+      document.getElementById("chatPeerSub").textContent = sub;
+      document.getElementById("chatMessagesList").innerHTML = `<div class="bubble in">Vanakkam! Chatting with ${name}.</div>`;
+    }
+
+    function closeChatBox() {
+      document.getElementById("activeChatBox").style.display = "none";
+      if (document.getElementById("subtab-Messages").classList.contains("active")) {
+        document.getElementById("messagesMainView").style.display = "block";
+      }
+    }
+
+    function sendChatMsg() {
+      const inp = document.getElementById("chatMsgInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      const list = document.getElementById("chatMessagesList");
+      const b = document.createElement("div");
+      b.className = "bubble out";
+      b.textContent = text;
+      list.appendChild(b);
+      list.scrollTop = list.scrollHeight;
+      inp.value = "";
+    }
+  </script>
+</body>
+</html>
