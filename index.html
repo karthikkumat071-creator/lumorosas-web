@@ -28,7 +28,7 @@
       background: radial-gradient(circle at top center, #26104a 0%, #0d071c 45%, var(--bg-royal) 100%);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 0 0 128px;
+      padding: 0 0 110px;
     }
 
     /* FRONT LOGIN SCREEN */
@@ -231,82 +231,275 @@
       cursor: pointer;
     }
 
-    /* ROYAL MAIN SHELL (SCREENSHOT GROUPED MENU STYLE) */
+    /* MAIN APP SHELL (SCREENSHOT SOCIAL + DM + ROYAL STYLE) */
     .app {
-      max-width: 540px;
+      max-width: 500px;
       margin: 0 auto;
       display: none;
       flex-direction: column;
-      gap: 12px;
-      padding: 10px 14px 0;
+      gap: 10px;
+      padding: 8px 10px 0;
     }
 
-    .royal-top-nav {
+    .tab-page {
+      display: none;
+    }
+
+    .tab-page.active-page {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* TAB 1: FEED / FOR YOU + STORIES + REEL STAGE (SCREENSHOT 1) */
+    .feed-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 6px 2px;
+      padding: 6px 6px 2px;
     }
 
-    .royal-circle-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: rgba(24, 14, 48, 0.92);
-      border: 1px solid var(--border-royal);
+    .feed-tabs-center {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .feed-mode-btn {
+      background: transparent !important;
+      border: none !important;
+      padding: 4px 2px !important;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .feed-mode-btn.active {
       color: #ffffff;
+      font-weight: 800;
+      border-bottom: 2px solid var(--gold-royal) !important;
+      border-radius: 0 !important;
+    }
+
+    .icon-ghost-btn {
+      background: transparent !important;
+      border: none !important;
+      color: #ffffff !important;
+      font-size: 1.2rem;
+      padding: 4px 6px !important;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .notif-dot-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    .stories-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 6px 4px 8px;
+      scrollbar-width: none;
+    }
+
+    .stories-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .story-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      width: 68px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .story-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #f3d285, #c084fc, #9333ea);
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
-      cursor: pointer;
-      flex-shrink: 0;
     }
 
-    .royal-header-center {
-      flex: 1;
-      text-align: center;
-      min-width: 0;
+    .story-ring.own-story {
+      background: rgba(216, 180, 254, 0.35);
     }
 
-    .royal-header-name {
-      font-size: 1.02rem;
+    .story-inner-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #180e30;
+      border: 2px solid #090612;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 700;
+      font-size: 0.95rem;
       color: #ffffff;
+      overflow: hidden;
+    }
+
+    .story-plus-badge {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #090612;
+      font-weight: 900;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #090612;
+    }
+
+    .story-handle {
+      font-size: 0.7rem;
+      color: var(--text-main);
+      max-width: 66px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-align: center;
     }
 
-    .royal-header-sub {
-      font-size: 0.72rem;
-      color: var(--gold-royal);
-    }
-
-    .royal-pill-cluster {
+    .reel-viewport-card {
+      position: relative;
+      height: 495px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 25%, #3b1373 0%, #140928 55%, #05030a 100%);
+      border: 1px solid rgba(243, 210, 133, 0.28);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
       display: flex;
-      align-items: center;
-      background: rgba(24, 14, 48, 0.92);
-      border: 1px solid var(--border-royal);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
     }
 
-    .royal-pill-btn {
-      border: none;
-      background: transparent;
+    .reel-top-chips {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .reel-center-visual {
+      text-align: center;
+      padding: 0 46px 0 12px;
+      z-index: 2;
+    }
+
+    .reel-right-rail {
+      position: absolute;
+      right: 10px;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      z-index: 3;
+    }
+
+    .reel-rail-btn {
+      background: transparent !important;
+      border: none !important;
+      padding: 2px !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
       color: #ffffff;
-      border-radius: 999px;
-      padding: 6px 9px;
-      font-size: 0.82rem;
       cursor: pointer;
     }
 
-    .royal-search-input {
+    .reel-rail-btn span {
+      font-size: 1.32rem;
+      line-height: 1;
+    }
+
+    .reel-rail-btn small {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #f3e8ff;
+    }
+
+    .reel-bottom-meta {
+      padding-right: 48px;
+      z-index: 2;
+    }
+
+    .reel-creator-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .reel-mini-dp {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #9333ea, #f3d285);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: #090612;
+    }
+
+    .reel-follow-btn {
+      background: rgba(255, 255, 255, 0.14) !important;
+      border: 1px solid rgba(255, 255, 255, 0.45) !important;
+      border-radius: 8px !important;
+      padding: 3px 10px !important;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* TAB 2: MESSAGES / DM INBOX + NOTES + LIVE CALL (SCREENSHOT 2) */
+    .dm-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px;
+    }
+
+    .dm-username-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dm-search-pill {
       width: 100%;
-      background: rgba(24, 14, 48, 0.88);
+      background: rgba(24, 14, 48, 0.92);
       border: 1px solid var(--border-royal);
       border-radius: 14px;
       padding: 9px 13px;
@@ -315,107 +508,150 @@
       outline: none;
     }
 
-    .royal-group-card {
-      background: linear-gradient(180deg, rgba(25, 14, 50, 0.95), rgba(16, 9, 34, 0.98));
-      border: 1px solid var(--border-royal);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    .notes-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 14px 4px 6px;
+      scrollbar-width: none;
     }
 
-    .royal-menu-row {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid rgba(216, 180, 254, 0.12);
-      padding: 13px 15px;
+    .notes-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .note-card-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 72px;
+      flex-shrink: 0;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .note-bubble-top {
+      background: #221442;
+      border: 1px solid rgba(243, 210, 133, 0.35);
+      color: #faf7ff;
+      font-size: 0.65rem;
+      padding: 4px 7px;
+      border-radius: 11px;
+      margin-bottom: -8px;
+      z-index: 2;
+      max-width: 70px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .note-avatar-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4c1d95, #1e1b4b);
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .note-user-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      max-width: 70px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .dm-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+    }
+
+    .dm-chip {
+      background: rgba(24, 14, 48, 0.9);
+      border: 1px solid var(--border-royal);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .dm-chip.active {
+      background: linear-gradient(135deg, #9333ea, #6b21a8);
+      border-color: var(--gold-royal);
+      color: #ffffff;
+    }
+
+    .dm-thread-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dm-thread-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      color: #ffffff;
-      text-align: left;
+      gap: 10px;
+      padding: 9px 8px;
+      border-radius: 14px;
       cursor: pointer;
     }
 
-    .royal-menu-row:last-child {
-      border-bottom: none;
-    }
-
-    .royal-menu-row:hover {
+    .dm-thread-row:hover {
       background: rgba(147, 51, 234, 0.16);
     }
 
-    .royal-row-left {
+    .dm-thread-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6b21a8, #31105e);
+      border: 1px solid rgba(243, 210, 133, 0.32);
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .royal-row-icon {
-      width: 24px;
-      text-align: center;
-      font-size: 1rem;
-      color: var(--gold-royal);
-      flex-shrink: 0;
-    }
-
-    .royal-row-title {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #ffffff;
-    }
-
-    .royal-row-desc {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 1px;
-    }
-
-    .royal-chevron {
-      color: var(--text-muted);
+      justify-content: center;
+      font-weight: 700;
       font-size: 0.95rem;
+      position: relative;
       flex-shrink: 0;
     }
 
-    .royal-panel-box {
-      background: linear-gradient(180deg, rgba(25, 14, 50, 0.96), rgba(15, 9, 31, 0.99));
-      border: 1px solid rgba(243, 210, 133, 0.34);
-      border-radius: 20px;
-      padding: 15px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    .online-green-dot {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #090612;
     }
 
-    .royal-also-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding: 12px 14px 14px;
+    .unread-blue-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #a855f7;
+      flex-shrink: 0;
     }
 
-    .royal-mini-tile {
-      background: rgba(9, 5, 20, 0.85);
-      border: 1px solid rgba(216, 180, 254, 0.22);
-      border-radius: 14px;
-      padding: 10px 6px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .royal-mini-tile span {
-      display: block;
-      font-size: 1.15rem;
-      margin-bottom: 4px;
-    }
-
-    .royal-mini-tile small {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* MESSENGER + CALL SCREEN */
+    /* ACTIVE CHAT + CALL CONVERSATION VIEW */
     .messenger-phone-shell {
       border-radius: 18px;
       overflow: hidden;
@@ -465,19 +701,6 @@
       flex-shrink: 0;
     }
 
-    .messenger-peer-name {
-      font-size: 0.92rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .messenger-peer-sub {
-      font-size: 0.7rem;
-      color: #f3d285;
-    }
-
     .messenger-call-actions {
       display: flex;
       align-items: center;
@@ -509,7 +732,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 290px;
+      max-height: 270px;
       overflow-y: auto;
       background: #efeae2;
     }
@@ -522,7 +745,6 @@
       border-radius: 10px 10px 10px 2px;
       max-width: 82%;
       font-size: 0.82rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
     }
 
     .chat-bubble-out {
@@ -533,14 +755,6 @@
       border-radius: 10px 10px 2px 10px;
       max-width: 82%;
       font-size: 0.82rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-    }
-
-    .voice-note-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
     }
 
     .messenger-compose-bar {
@@ -578,14 +792,52 @@
       cursor: pointer;
     }
 
-    .tab-page {
-      display: none;
+    /* ROYAL CARDS & GROUPED SETTINGS */
+    .royal-panel-box {
+      background: linear-gradient(180deg, rgba(25, 14, 50, 0.96), rgba(15, 9, 31, 0.99));
+      border: 1px solid rgba(243, 210, 133, 0.34);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
     }
 
-    .tab-page.active-page {
+    .royal-group-card {
+      background: linear-gradient(180deg, rgba(25, 14, 50, 0.95), rgba(16, 9, 34, 0.98));
+      border: 1px solid var(--border-royal);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .royal-menu-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(216, 180, 254, 0.12);
+      padding: 13px 15px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
+      color: #ffffff;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .royal-menu-row:last-child {
+      border-bottom: none;
+    }
+
+    .royal-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .royal-row-icon {
+      width: 24px;
+      text-align: center;
+      font-size: 1rem;
+      color: var(--gold-royal);
     }
 
     button, select, input[type="text"], input[type="password"] {
@@ -628,15 +880,15 @@
     }
 
     h2 {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       margin-bottom: 4px;
       color: #ffffff;
     }
 
     .muted {
       color: var(--text-muted);
-      font-size: 0.84rem;
-      line-height: 1.45;
+      font-size: 0.83rem;
+      line-height: 1.42;
     }
 
     .row {
@@ -712,7 +964,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 300px;
+      max-height: 280px;
       overflow-y: auto;
     }
 
@@ -743,39 +995,62 @@
       border: 1px solid rgba(243, 210, 133, 0.34);
     }
 
-    .bottom-nav {
+    /* FLOATING 4-ICON PILL BOTTOM NAV (MATCHING SCREENSHOT) */
+    .bottom-nav-wrap {
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 0;
-      background: rgba(16, 9, 34, 0.97);
-      border-top: 1px solid rgba(243, 210, 133, 0.28);
-      backdrop-filter: blur(12px);
+      bottom: 12px;
       display: none;
-      justify-content: space-around;
-      padding: 8px 4px 10px;
-      z-index: 50;
+      justify-content: center;
+      padding: 0 14px;
+      z-index: 60;
     }
 
-    .nav-btn {
+    .bottom-nav-pill {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(24, 14, 48, 0.96);
+      border: 1px solid rgba(243, 210, 133, 0.35);
+      border-radius: 999px;
+      backdrop-filter: blur(14px);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .nav-pill-icon {
       flex: 1;
-      max-width: 112px;
+      max-width: 84px;
+      height: 40px;
       background: transparent;
       border: none;
-      border-radius: 12px;
-      padding: 6px 2px;
+      border-radius: 999px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2px;
-      font-size: 0.7rem;
+      justify-content: center;
+      font-size: 1.18rem;
       color: var(--text-muted);
+      position: relative;
+      cursor: pointer;
     }
 
-    .nav-btn.active-tab {
-      background: rgba(147, 51, 234, 0.28);
+    .nav-pill-icon.active-tab {
+      background: rgba(147, 51, 234, 0.35);
       color: var(--gold-royal);
-      font-weight: 700;
+      border: 1px solid rgba(243, 210, 133, 0.42);
+    }
+
+    .nav-red-dot {
+      position: absolute;
+      right: 22px;
+      bottom: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ef4444;
     }
   </style>
 </head>
@@ -863,242 +1138,284 @@
     </div>
   </section>
 
-  <!-- ROYAL POST-LOGIN INTERFACE -->
+  <!-- MAIN APP (SCREENSHOT 1 + SCREENSHOT 2 + ROYAL PROFILE) -->
   <div class="app" id="mainAppShell">
-    <div class="royal-top-nav">
-      <button type="button" class="royal-circle-icon" onclick="toggleRoyalSearch()" title="Search">🔍</button>
-      <div class="royal-header-center">
-        <div class="royal-header-name" id="royalHeaderName">Karthik</div>
-        <div class="royal-header-sub" id="royalHeaderSub">Personal Account • lumorosas.in</div>
-      </div>
-      <div class="royal-pill-cluster">
-        <button type="button" class="royal-pill-btn" onclick="openRoyalDetail('qr')" title="QR Pass">▦</button>
-        <button type="button" class="royal-pill-btn" onclick="openRoyalDetail('account')" title="Edit Profile">✎</button>
-      </div>
-    </div>
 
-    <input type="text" class="royal-search-input" id="royalSearchBox" placeholder="Search Account, Privacy, Chats, Songs, Shops..." style="display:none;" oninput="filterRoyalMenu()" />
-
-    <!-- TAB 1: ROYAL GROUPED MENU (SCREENSHOT CLEAN LAYOUT) -->
-    <main class="tab-page active-page" id="tab-home">
-      <div class="royal-group-card" id="royalMenuGroup1">
-        <button type="button" class="royal-menu-row" data-keywords="account profile personal business" onclick="openRoyalDetail('account')">
-          <div class="royal-row-left">
-            <span class="royal-row-icon">🔑</span>
-            <div>
-              <div class="royal-row-title">Account</div>
-              <div class="royal-row-desc" id="royalAccountDesc">Personal Account • Profile & details</div>
-            </div>
-          </div>
-          <span class="royal-chevron">›</span>
-        </button>
-
-        <button type="button" class="royal-menu-row" data-keywords="privacy security lock" onclick="openRoyalDetail('privacy')">
-          <div class="royal-row-left">
-            <span class="royal-row-icon">🔒</span>
-            <div>
-              <div class="royal-row-title">Privacy</div>
-              <div class="royal-row-desc">Profile visibility & login gate</div>
-            </div>
-          </div>
-          <span class="royal-chevron">›</span>
-        </button>
-
-        <button type="button" class="royal-menu-row" data-keywords="chats messages video voice call" onclick="switchTab('calls')">
-          <div class="royal-row-left">
-            <span class="royal-row-icon">💬</span>
-            <div>
-              <div class="royal-row-title">Chats & Calls</div>
-              <div class="royal-row-desc">Instant messages, voice note, video & voice call</div>
-            </div>
-          </div>
-          <span class="royal-chevron">›</span>
-        </button>
-
-        <button type="button" class="royal-menu-row" data-keywords="appearance royal theme tamil english logo" onclick="openRoyalDetail('appearance')">
-          <div class="royal-row-left">
-            <span class="royal-row-icon">🎨</span>
-            <div>
-              <div class="royal-row-title">Appearance</div>
-              <div class="royal-row-desc">Royal Black & Gold • EN / தமிழ்</div>
-            </div>
-          </div>
-          <span class="royal-chevron">›</span>
-        </button>
-
-        <button type="button" class="royal-menu-row" data-keywords="notifications alerts" onclick="openRoyalDetail('notifications')">
-          <div class="royal-row-left">
-            <span class="royal-row-icon">🔔</span>
-            <div>
-              <div class="royal-row-title">Notifications</div>
-              <div class="royal-row-desc">Call rings, song updates & shop alerts</div>
-            </div>
-          </div>
-          <span class="royal-chevron">›</span>
-        </button>
-
-        <button type="button" class="royal-menu-row" data-keywords="storage data media" onclick="openRoyalDetail('storage')">
-          <div class="royal-row-left">
-            <span class="royal-row-icon">⇅</span>
-            <div>
-              <div class="royal-row-title">Storage and data</div>
-              <div class="royal-row-desc">Media saving & network preferences</div>
-            </div>
-          </div>
-          <span class="royal-chevron">›</span>
-        </button>
-
-        <button type="button" class="royal-menu-row" data-keywords="parental controls safety" onclick="openRoyalDetail('parental')">
-          <div class="royal-row-left">
-            <span class="royal-row-icon">🛡️</span>
-            <div>
-              <div class="royal-row-title">Parental controls</div>
-              <div class="royal-row-desc">Screen & content safety preferences</div>
-            </div>
-          </div>
-          <span class="royal-chevron">›</span>
-        </button>
+    <!-- TAB 1: HOME FEED / FOR YOU + STORIES + REELS STAGE (SCREENSHOT 1) -->
+    <section class="tab-page active-page" id="tab-home">
+      <div class="feed-top-bar">
+        <button type="button" class="icon-ghost-btn" onclick="switchTab('explore')" title="Add Song / Shop">+</button>
+        <div class="feed-tabs-center">
+          <button type="button" class="feed-mode-btn" id="btnModeFeed" onclick="setFeedMode('Feed')">Feed</button>
+          <button type="button" class="feed-mode-btn active" id="btnModeForYou" onclick="setFeedMode('For you')">For you</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" class="icon-ghost-btn" onclick="nextReelItem()" title="Next Reel">⇅</button>
+          <button type="button" class="icon-ghost-btn" onclick="toggleReelLike()" title="Activity">
+            ♡<span class="notif-dot-badge" id="topHeartBadge">1</span>
+          </button>
+        </div>
       </div>
 
-      <div class="royal-group-card">
-        <button type="button" class="royal-menu-row" data-keywords="help feedback support" onclick="openRoyalDetail('help')">
-          <div class="royal-row-left">
-            <span class="royal-row-icon">❓</span>
-            <div>
-              <div class="royal-row-title">Help and feedback</div>
-              <div class="royal-row-desc">lumorosas.in guide & support</div>
-            </div>
+      <!-- Stories Row -->
+      <div class="stories-strip">
+        <div class="story-item" onclick="addStoryNote()">
+          <div class="story-ring own-story">
+            <div class="story-inner-avatar" id="ownStoryAvatar">K</div>
+            <span class="story-plus-badge">+</span>
           </div>
-          <span class="royal-chevron">›</span>
-        </button>
+          <span class="story-handle">Your story</span>
+        </div>
 
-        <button type="button" class="royal-menu-row" data-keywords="invite friend share" onclick="openRoyalDetail('invite')">
-          <div class="royal-row-left">
-            <span class="royal-row-icon">♡</span>
-            <div>
-              <div class="royal-row-title">Invite a friend</div>
-              <div class="royal-row-desc">Share lumorosas.in link</div>
-            </div>
-          </div>
-          <span class="royal-chevron">›</span>
-        </button>
+        <div class="story-item" onclick="openDmConversation('rowdy__girl____', 'Active now')">
+          <div class="story-ring"><div class="story-inner-avatar">RG</div></div>
+          <span class="story-handle">rowdy__girl____</span>
+        </div>
+
+        <div class="story-item" onclick="openDmConversation('solo_king_mast...', 'Online')">
+          <div class="story-ring"><div class="story-inner-avatar">SK</div></div>
+          <span class="story-handle">solo_king_mast...</span>
+        </div>
+
+        <div class="story-item" onclick="openDmConversation('vishnuvk_999', 'Last seen today')">
+          <div class="story-ring"><div class="story-inner-avatar">VK</div></div>
+          <span class="story-handle">vishnuvk_999</span>
+        </div>
+
+        <div class="story-item" onclick="openDmConversation('anitha_offl', 'Online')">
+          <div class="story-ring"><div class="story-inner-avatar">AN</div></div>
+          <span class="story-handle">anitha_offl</span>
+        </div>
       </div>
 
-      <div class="royal-group-card">
-        <button type="button" class="royal-menu-row" onclick="switchTab('shops')">
-          <div class="royal-row-left">
-            <span class="royal-row-icon">👑</span>
-            <div>
-              <div class="royal-row-title">LUMORASES Business Centre</div>
-              <div class="royal-row-desc">24/7 Shop Promotion • ₹299/month (first 3 months)</div>
-            </div>
-          </div>
-          <span class="royal-chevron">›</span>
-        </button>
-      </div>
+      <!-- Vertical Reel / Feed Stage -->
+      <div class="reel-viewport-card" id="reelStageCard">
+        <div class="reel-top-chips">
+          <span class="q-pill" id="reelModeTag">For you • LUMORASES</span>
+          <button type="button" style="padding:4px 10px; font-size:0.74rem;" onclick="nextReelItem()">Next ›</button>
+        </div>
 
-      <div class="royal-group-card">
-        <div style="padding:12px 15px 4px; font-size:0.78rem; color:var(--text-muted); font-weight:600;">Also from LUMORASES</div>
-        <div class="royal-also-grid">
-          <div class="royal-mini-tile" onclick="switchTab('calls')">
-            <span>📹</span>
-            <small>Video Call</small>
+        <div class="reel-center-visual">
+          <div style="font-size:2.4rem; margin-bottom:8px;" id="reelVisualEmoji">🎬</div>
+          <div style="font-weight:800; font-size:1.1rem;" id="reelVisualHeadline">Part 1 - Chatpati Family 🌷</div>
+          <div class="muted" style="margin-top:4px;" id="reelVisualSub">Tap Next or swipe through creators & music reels on lumorosas.in</div>
+        </div>
+
+        <!-- Right Side Engagement Rail -->
+        <div class="reel-right-rail">
+          <button type="button" class="reel-rail-btn" onclick="toggleReelLike()">
+            <span id="reelLikeIcon">♡</span>
+            <small id="reelLikeCount">Likes</small>
+          </button>
+          <button type="button" class="reel-rail-btn" onclick="openDmConversation('soul_.stories9', 'Creator')">
+            <span>💬</span>
+            <small id="reelCommentCount">37</small>
+          </button>
+          <button type="button" class="reel-rail-btn" onclick="bumpReelRepost()">
+            <span>🔁</span>
+            <small id="reelRepostCount">969</small>
+          </button>
+          <button type="button" class="reel-rail-btn" onclick="switchTab('calls')">
+            <span>➤</span>
+            <small>Share</small>
+          </button>
+          <button type="button" class="reel-rail-btn" onclick="bumpReelSave()">
+            <span>🔖</span>
+            <small id="reelSaveCount">6,678</small>
+          </button>
+        </div>
+
+        <!-- Bottom Creator + Music + Follow -->
+        <div class="reel-bottom-meta">
+          <div class="reel-creator-line">
+            <div class="reel-mini-dp" id="reelCreatorInitials">SS</div>
+            <strong style="font-size:0.88rem;" id="reelCreatorHandle">soul_.stories9</strong>
+            <button type="button" class="reel-follow-btn" id="btnReelFollow" onclick="toggleFollowCreator()">Follow</button>
           </div>
-          <div class="royal-mini-tile" onclick="switchTab('songs')">
-            <span>🎵</span>
-            <small>Songs</small>
+          <div style="font-size:0.78rem; color:#f3d285; margin-bottom:4px;" id="reelAudioTitle">♫ Radhimaa • Sai Abhyankkar</div>
+          <div style="font-size:0.82rem; color:#faf7ff;" id="reelCaptionLine">Part 1 - Chatpati Family 🌷 ...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MESSAGES / DM INBOX + NOTES + CALL VIEW (SCREENSHOT 2 + CALL SCREEN) -->
+    <section class="tab-page" id="tab-calls">
+      <!-- DM INBOX VIEW -->
+      <div id="dmInboxView" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="dm-header-bar">
+          <div class="dm-username-title">
+            <span id="dmTopUsername">karthik3_offl</span>
+            <span style="font-size:0.75rem; color:var(--gold-royal);">▾</span>
+            <span style="width:7px; height:7px; border-radius:50%; background:#ef4444; display:inline-block;"></span>
           </div>
-          <div class="royal-mini-tile" onclick="switchTab('shops')">
-            <span>🏪</span>
-            <small>₹299 Shops</small>
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="icon-ghost-btn" onclick="openDmConversation('Lorem Ipsum', 'last seen today at 09:06')" title="New Call">📹</button>
+            <button type="button" class="icon-ghost-btn" onclick="openDmConversation('karthik3offl', 'Online')" title="Compose">✎</button>
           </div>
-          <div class="royal-mini-tile" onclick="reopenAccountTypeGate()">
-            <span>🔒</span>
-            <small>Login</small>
+        </div>
+
+        <input type="text" class="dm-search-pill" id="dmSearchInput" placeholder="🔍 Search or ask LUMORASES AI" oninput="filterDmThreads()" />
+
+        <!-- Notes Strip (Matching Screenshot 2) -->
+        <div class="notes-strip">
+          <div class="note-card-item" onclick="editYourNote()">
+            <div class="note-bubble-top" id="yourNoteBubble">Note...</div>
+            <div class="note-avatar-circle" id="dmNoteOwnAvatar">K</div>
+            <div class="note-user-label">Your note</div>
+          </div>
+
+          <div class="note-card-item" onclick="openDmConversation('Ishaan Dev', 'Listening to Pavazha Malli')">
+            <div class="note-bubble-top">♫ Pavazha Mulli</div>
+            <div class="note-avatar-circle">ID</div>
+            <div class="note-user-label">Ishaan Dev</div>
+          </div>
+
+          <div class="note-card-item" onclick="openDmConversation('Karthik Sk', 'Listening to Unna Vida')">
+            <div class="note-bubble-top">♫ Unna Vida</div>
+            <div class="note-avatar-circle">KS</div>
+            <div class="note-user-label">Kárthìk Sk</div>
+          </div>
+
+          <div class="note-card-item" onclick="openDmConversation('Live Map Friends', 'Tiruvannamalai')">
+            <div class="note-bubble-top">📍 Live</div>
+            <div class="note-avatar-circle">🗺️</div>
+            <div class="note-user-label">Map</div>
+          </div>
+        </div>
+
+        <!-- Primary / Requests / General Filter Chips -->
+        <div class="dm-filter-row">
+          <button type="button" class="dm-chip active" id="chip-Primary" onclick="selectDmFilter('Primary')">Primary (9)</button>
+          <button type="button" class="dm-chip" id="chip-Requests" onclick="selectDmFilter('Requests')">Requests</button>
+          <button type="button" class="dm-chip" id="chip-General" onclick="selectDmFilter('General')">General</button>
+        </div>
+
+        <!-- Threads List -->
+        <div class="dm-thread-list" id="dmThreadListContainer">
+          <div class="dm-thread-row" data-cat="Primary" onclick="openDmConversation('karthik3offl', 'Online')">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <div class="dm-thread-avatar">K</div>
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:0.9rem;">karthik3offl 📌</div>
+                <div class="muted" style="font-size:0.78rem;">Sent</div>
+              </div>
+            </div>
+            <span style="color:var(--text-muted);">📷</span>
+          </div>
+
+          <div class="dm-thread-row" data-cat="Primary" onclick="openDmConversation('kalaikutty_papa', 'Active now')">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <div class="dm-thread-avatar">KP<span class="online-green-dot"></span></div>
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:0.9rem;">kalaikutty_papa</div>
+                <div class="muted" style="font-size:0.78rem;">Mentioned you in their story · 2d</div>
+              </div>
+            </div>
+            <span class="unread-blue-dot"></span>
+          </div>
+
+          <div class="dm-thread-row" data-cat="Primary" onclick="openDmConversation('Govinthan', 'last seen today at 09:06')">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <div class="dm-thread-avatar">GV</div>
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:0.9rem;">Govinthan</div>
+                <div style="font-size:0.78rem; color:#ffffff; font-weight:600;">4+ new messages · 4d</div>
+              </div>
+            </div>
+            <span class="unread-blue-dot"></span>
+          </div>
+
+          <div class="dm-thread-row" data-cat="Primary" onclick="openDmConversation('Jubaidha Jubaidha', 'Online')">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <div class="dm-thread-avatar">JJ</div>
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:0.9rem;">Jubaidha Jubaidha</div>
+                <div class="muted" style="font-size:0.78rem;">Sent a reel by animation.karthi.555 · 1w</div>
+              </div>
+            </div>
+            <span style="color:var(--text-muted);">📷</span>
+          </div>
+
+          <div class="dm-thread-row" data-cat="General" onclick="openDmConversation('Bala Ajith', 'last seen yesterday')">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <div class="dm-thread-avatar">BA</div>
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:0.9rem;">Bala Ajith</div>
+                <div class="muted" style="font-size:0.78rem;">Sent a reel · 1w</div>
+              </div>
+            </div>
+            <span class="unread-blue-dot"></span>
+          </div>
+
+          <div class="dm-thread-row" data-cat="Requests" onclick="openDmConversation('Ram Ram', 'Message request')">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <div class="dm-thread-avatar">RR</div>
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:0.9rem;">Ram Ram</div>
+                <div class="muted" style="font-size:0.78rem;">Added to a collection: Mr_karthik_3 · 2w</div>
+              </div>
+            </div>
+            <span class="unread-blue-dot"></span>
           </div>
         </div>
       </div>
 
-      <!-- Dedicated Panel Shown Only When a Menu Row Is Tapped -->
-      <div class="royal-panel-box" id="royalDetailPanel" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong id="royalDetailTitle" style="font-size:0.98rem;">Account</strong>
-          <button type="button" style="padding:4px 10px; font-size:0.76rem;" onclick="document.getElementById('royalDetailPanel').style.display='none'">Close</button>
-        </div>
-        <div id="royalDetailBody" style="margin-top:10px;"></div>
-      </div>
-    </main>
+      <!-- ACTIVE CHAT + VIDEO/VOICE CALL VIEW (OPENS WHEN A THREAD IS TAPPED) -->
+      <div id="dmActiveChatView" style="display:none;">
+        <div class="messenger-phone-shell">
+          <div class="messenger-top-bar">
+            <div class="messenger-peer-info">
+              <button type="button" class="messenger-back-btn" onclick="backToDmInbox()" title="Back to Messages">←</button>
+              <div class="messenger-avatar" id="chatPeerInitials">LI</div>
+              <div style="min-width:0;">
+                <div style="font-size:0.92rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="callContactName">Lorem Ipsum</div>
+                <div style="font-size:0.7rem; color:#f3d285;" id="callContactSub">last seen today at 09:06</div>
+              </div>
+            </div>
+            <div class="messenger-call-actions">
+              <button type="button" class="messenger-call-btn" onclick="triggerPostLoginCall('Video')" title="Start Video Call">📹</button>
+              <button type="button" class="messenger-call-btn" onclick="triggerPostLoginCall('Voice')" title="Start Voice Call">📞</button>
+            </div>
+          </div>
 
-    <!-- TAB 2: SONGS -->
-    <section class="tab-page" id="tab-songs">
+          <div class="messenger-live-call-banner" id="postLoginCallBanner">
+            <div style="font-weight:700; font-size:0.9rem;" id="postLoginCallTitle">Video Call Connected</div>
+            <div style="font-size:0.78rem; color:#f3d285; margin-top:2px;" id="postLoginCallTimer">00:00 • Captions ON</div>
+            <video id="postLoginLocalVideo" autoplay muted playsinline style="display:none; width:100%; max-height:150px; border-radius:10px; margin-top:8px; object-fit:cover;"></video>
+            <button type="button" style="margin-top:8px; padding:6px 14px; font-size:0.78rem; background:#dc2626; border:none; color:#fff;" onclick="endPostLoginCall()">End Call</button>
+          </div>
+
+          <div class="messenger-chat-area" id="messengerChatFeed">
+            <div class="chat-bubble-in">Hello! Ready for Video or Voice call on LUMORASES ✓✓</div>
+            <div class="chat-bubble-out">Yes, tap the video or phone icon at the top right anytime ✓✓</div>
+          </div>
+
+          <input type="file" id="chatAttachFileInput" accept="image/*,video/*" style="display:none;" onchange="handleChatFileAttached(event)" />
+
+          <div class="messenger-compose-bar">
+            <button type="button" style="background:transparent; border:none; color:#54656f; padding:4px;" onclick="insertSampleEmoji()" title="Emoji">☺</button>
+            <input type="text" class="messenger-msg-input" id="messengerInput" placeholder="Message" onkeydown="if(event.key==='Enter') sendMessengerText()" />
+            <button type="button" style="background:transparent; border:none; color:#54656f; padding:4px;" onclick="document.getElementById('chatAttachFileInput').click()" title="Attach Photo/Video">📎</button>
+            <button type="button" style="background:transparent; border:none; color:#54656f; padding:4px;" onclick="triggerPostLoginCall('Video')" title="Camera Call">📷</button>
+            <button type="button" class="messenger-send-circle" onclick="sendMessengerText()" title="Send">➤</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXPLORE (SONGS CATALOG + 24/7 SHOP PROMOTION ₹299/MO) -->
+    <section class="tab-page" id="tab-explore">
       <div class="royal-panel-box">
-        <span class="badge">ROYAL SONGS CATALOG</span>
+        <span class="badge">SONGS CATALOG • AUTO NEW RELEASES</span>
         <h2>Songs List</h2>
-        <p class="muted">Add newly released songs anytime so they appear right away in the list.</p>
         <div class="row">
           <input type="text" id="newSongTitleInput" placeholder="New song title..." />
           <input type="text" id="newSongArtistInput" placeholder="Artist / Movie..." />
-          <button type="button" class="primary" onclick="addNewlyReleasedSong()">+ Add Song</button>
+          <button type="button" class="primary" onclick="addNewlyReleasedSong()">+ Add</button>
         </div>
         <div class="song-list" id="songsCatalogList"></div>
       </div>
-    </section>
 
-    <!-- TAB 3: POST-LOGIN CALL & CHAT SCREEN -->
-    <section class="tab-page" id="tab-calls">
-      <div class="messenger-phone-shell">
-        <div class="messenger-top-bar">
-          <div class="messenger-peer-info">
-            <button type="button" class="messenger-back-btn" onclick="switchTab('home')" title="Back">←</button>
-            <div class="messenger-avatar">LI</div>
-            <div style="min-width:0;">
-              <div class="messenger-peer-name" id="callContactName">Lorem Ipsum</div>
-              <div class="messenger-peer-sub" id="callContactSub">last seen today at 09:06</div>
-            </div>
-          </div>
-          <div class="messenger-call-actions">
-            <button type="button" class="messenger-call-btn" onclick="triggerPostLoginCall('Video')" title="Start Video Call">📹</button>
-            <button type="button" class="messenger-call-btn" onclick="triggerPostLoginCall('Voice')" title="Start Voice Call">📞</button>
-            <button type="button" class="messenger-call-btn" onclick="cycleCallContact()" title="Switch Contact">⋮</button>
-          </div>
-        </div>
-
-        <div class="messenger-live-call-banner" id="postLoginCallBanner">
-          <div style="font-weight:700; font-size:0.9rem;" id="postLoginCallTitle">Video Call Connected</div>
-          <div style="font-size:0.78rem; color:#f3d285; margin-top:2px;" id="postLoginCallTimer">00:08 • Captions ON</div>
-          <video id="postLoginLocalVideo" autoplay muted playsinline style="display:none; width:100%; max-height:150px; border-radius:10px; margin-top:8px; object-fit:cover;"></video>
-          <button type="button" style="margin-top:8px; padding:6px 14px; font-size:0.78rem; background:#dc2626; border:none; color:#fff;" onclick="endPostLoginCall()">End Call</button>
-        </div>
-
-        <div class="messenger-chat-area" id="messengerChatFeed">
-          <div class="chat-bubble-in">Lorem ipsum dolor sit amet ✓✓</div>
-          <div class="chat-bubble-out">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ✓✓</div>
-          <div class="chat-bubble-out">adipiscing elit ✓✓</div>
-          <div class="chat-bubble-in">Lorem ipsum ✓✓</div>
-          <div class="chat-bubble-in">
-            <div class="voice-note-pill">▶ ● •••••••• 0:18 ✓✓</div>
-          </div>
-          <div class="chat-bubble-out">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do ✓✓</div>
-          <div class="chat-bubble-out">Ok ✓✓</div>
-          <div class="chat-bubble-out">ut labore et dolore ✓✓</div>
-          <div class="chat-bubble-in">Yes ✓✓</div>
-          <div class="chat-bubble-in">Lorem ipsum dolor sit amet, consectetur ✓✓</div>
-        </div>
-
-        <input type="file" id="chatAttachFileInput" accept="image/*,video/*" style="display:none;" onchange="handleChatFileAttached(event)" />
-
-        <div class="messenger-compose-bar">
-          <button type="button" style="background:transparent; border:none; color:#54656f; padding:4px;" onclick="insertSampleEmoji()" title="Emoji">☺</button>
-          <input type="text" class="messenger-msg-input" id="messengerInput" placeholder="Message" onkeydown="if(event.key==='Enter') sendMessengerText()" />
-          <button type="button" style="background:transparent; border:none; color:#54656f; padding:4px;" onclick="document.getElementById('chatAttachFileInput').click()" title="Attach Photo/Video">📎</button>
-          <button type="button" style="background:transparent; border:none; color:#54656f; padding:4px;" onclick="triggerPostLoginCall('Video')" title="Camera Call">📷</button>
-          <button type="button" class="messenger-send-circle" onclick="sendMessengerText()" title="Send / Voice">🎤</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: 24/7 SHOP PROMOTION -->
-    <section class="tab-page" id="tab-shops">
       <div class="royal-panel-box">
         <span class="badge">24/7 SHOP PROMOTION • ₹299/MONTH (FIRST 3 MONTHS)</span>
         <h2>Shop Promotion Ads</h2>
@@ -1117,27 +1434,83 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 4: PROFILE & ROYAL SETTINGS MENU -->
+    <section class="tab-page" id="tab-profile">
+      <div class="royal-panel-box" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="story-ring" style="width:58px; height:58px;">
+            <div class="story-inner-avatar" id="profileTabAvatar">K</div>
+          </div>
+          <div>
+            <strong style="font-size:1.05rem;" id="profileTabName">Karthik</strong>
+            <div class="muted" id="profileTabTier">Personal Account • lumorosas.in</div>
+          </div>
+        </div>
+        <button type="button" onclick="reopenAccountTypeGate()" style="padding:6px 11px; font-size:0.78rem;">🔒 Login</button>
+      </div>
+
+      <div class="royal-group-card">
+        <button type="button" class="royal-menu-row" onclick="toggleProfileAccountSwitch()">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">🔑</span>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">Account Type</div>
+              <div class="muted" style="font-size:0.75rem;" id="profileAccountDesc">Personal Account (Tap to switch)</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted);">›</span>
+        </button>
+
+        <button type="button" class="royal-menu-row" onclick="switchTab('calls')">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">💬</span>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">Chats & Video Calls</div>
+              <div class="muted" style="font-size:0.75rem;">DM inbox, notes, voice & video calls</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted);">›</span>
+        </button>
+
+        <button type="button" class="royal-menu-row" onclick="switchTab('explore')">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">👑</span>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">24/7 Shop Promotion</div>
+              <div class="muted" style="font-size:0.75rem;">₹299/month for first 3 months</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted);">›</span>
+        </button>
+
+        <button type="button" class="royal-menu-row" onclick="reopenAccountTypeGate()">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">🛡️</span>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">Admin & Logo Settings</div>
+              <div class="muted" style="font-size:0.75rem;">Manage website logo on login screen</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted);">›</span>
+        </button>
+      </div>
+    </section>
   </div>
 
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav" id="mainBottomNav">
-    <button type="button" class="nav-btn active-tab" id="nav-home" onclick="switchTab('home')">
-      <span>👑</span>
-      <span>Menu</span>
-    </button>
-    <button type="button" class="nav-btn" id="nav-calls" onclick="switchTab('calls')">
-      <span>📹</span>
-      <span>Chat & Call</span>
-    </button>
-    <button type="button" class="nav-btn" id="nav-songs" onclick="switchTab('songs')">
-      <span>🎵</span>
-      <span>Songs</span>
-    </button>
-    <button type="button" class="nav-btn" id="nav-shops" onclick="switchTab('shops')">
-      <span>🏪</span>
-      <span>Shops</span>
-    </button>
-  </nav>
+  <!-- FLOATING 4-ICON PILL BOTTOM NAV (MATCHING BOTH SCREENSHOTS) -->
+  <div class="bottom-nav-wrap" id="mainBottomNav">
+    <nav class="bottom-nav-pill">
+      <button type="button" class="nav-pill-icon active-tab" id="nav-home" onclick="switchTab('home')" title="Home Feed">⌂</button>
+      <button type="button" class="nav-pill-icon" id="nav-calls" onclick="switchTab('calls')" title="Messages & Calls">
+        ➤<span class="nav-red-dot"></span>
+      </button>
+      <button type="button" class="nav-pill-icon" id="nav-explore" onclick="switchTab('explore')" title="Songs & Shops">🔍</button>
+      <button type="button" class="nav-pill-icon" id="nav-profile" onclick="switchTab('profile')" title="Profile & Settings">
+        👤<span class="nav-red-dot"></span>
+      </button>
+    </nav>
+  </div>
 
   <script>
     const ADMIN_ACCOUNT_KEY = "lumorases_admin_only_account_v1";
@@ -1154,12 +1527,46 @@
     let callSecondsTimer = null;
     let callSeconds = 0;
 
-    const callContacts = [
-      { name: "Lorem Ipsum", sub: "last seen today at 09:06" },
-      { name: "Karthik Studio", sub: "online" },
-      { name: "Lumoroses Support", sub: "last seen today at 08:45" }
+    const reelsFeed = [
+      {
+        emoji: "🎬",
+        headline: "Part 1 - Chatpati Family 🌷",
+        sub: "Swipe / tap Next for more creators on lumorosas.in",
+        creator: "soul_.stories9",
+        initials: "SS",
+        audio: "♫ Radhimaa • Sai Abhyankkar",
+        caption: "Part 1 - Chatpati Family 🌷 ...",
+        comments: "37",
+        reposts: "969",
+        saves: "6,678"
+      },
+      {
+        emoji: "🎵",
+        headline: "Ala Bolelo — Studio Session",
+        sub: "New Tamil & Indie tracks streaming live on LUMORASES",
+        creator: "karthik3_offl",
+        initials: "K3",
+        audio: "♫ Ala Bolelo • Anirudh Ravichander",
+        caption: "Late night studio vibes ✨ #lumorosas",
+        comments: "84",
+        reposts: "1.2K",
+        saves: "9,140"
+      },
+      {
+        emoji: "🏪",
+        headline: "24/7 Local Shop Spotlight",
+        sub: "Promote your shop 24/7 at ₹299/month for first 3 months",
+        creator: "lumoroses.shop",
+        initials: "LS",
+        audio: "♫ Original Audio • LUMORASES",
+        caption: "Business Account 24/7 promo live now!",
+        comments: "19",
+        reposts: "412",
+        saves: "2,310"
+      }
     ];
-    let contactIdx = 0;
+    let currentReelIdx = 0;
+    let reelLiked = false;
 
     let songsCatalog = [
       { title: "Radhimaa", artist: "Sai Abhyankkar • New Release" },
@@ -1298,7 +1705,12 @@
 
       stopDemoStreamIfAny();
       profileDisplayName = userVal.split("@")[0];
-      document.getElementById("royalHeaderName").textContent = profileDisplayName;
+      const initChar = profileDisplayName.charAt(0).toUpperCase();
+      document.getElementById("ownStoryAvatar").textContent = initChar;
+      document.getElementById("dmNoteOwnAvatar").textContent = initChar;
+      document.getElementById("profileTabAvatar").textContent = initChar;
+      document.getElementById("profileTabName").textContent = profileDisplayName;
+      document.getElementById("dmTopUsername").textContent = profileDisplayName;
       document.getElementById("loginPassInput").value = "";
       selectAccountType(selectedAccountType, true);
     }
@@ -1369,16 +1781,21 @@
       const isBiz = typeName === "Business Account";
       document.getElementById("pillPersonalAccount").classList.toggle("active", !isBiz);
       document.getElementById("pillBusinessAccount").classList.toggle("active", isBiz);
-      document.getElementById("royalHeaderSub").textContent = `${typeName} • lumorosas.in`;
-      document.getElementById("royalAccountDesc").textContent = `${typeName} • Profile & details`;
+      document.getElementById("profileTabTier").textContent = `${typeName} • lumorosas.in`;
+      document.getElementById("profileAccountDesc").textContent = `${typeName} (Tap to switch)`;
       document.getElementById("loginCardStatus").textContent = `Selected: ${typeName} • Enter Email/username & Password to Log In.`;
 
       if (goMain) {
         document.getElementById("accountTypeGateScreen").style.display = "none";
         document.getElementById("mainAppShell").style.display = "flex";
         document.getElementById("mainBottomNav").style.display = "flex";
-        switchTab(isBiz ? "shops" : "calls");
+        switchTab("home");
       }
+    }
+
+    function toggleProfileAccountSwitch() {
+      const next = selectedAccountType === "Personal Account" ? "Business Account" : "Personal Account";
+      selectAccountType(next, false);
     }
 
     function reopenAccountTypeGate() {
@@ -1391,96 +1808,107 @@
 
     function switchTab(tab) {
       document.querySelectorAll(".tab-page").forEach((p) => p.classList.remove("active-page"));
-      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active-tab"));
+      document.querySelectorAll(".nav-pill-icon").forEach((b) => b.classList.remove("active-tab"));
       const el = document.getElementById(`tab-${tab}`);
       const nav = document.getElementById(`nav-${tab}`);
       if (el) el.classList.add("active-page");
       if (nav) nav.classList.add("active-tab");
     }
 
-    function toggleRoyalSearch() {
-      const box = document.getElementById("royalSearchBox");
-      const show = box.style.display === "none";
-      box.style.display = show ? "block" : "none";
-      if (show) box.focus();
-      else {
-        box.value = "";
-        filterRoyalMenu();
+    /* FEED / REELS INTERACTIONS */
+    function setFeedMode(mode) {
+      document.getElementById("btnModeFeed").classList.toggle("active", mode === "Feed");
+      document.getElementById("btnModeForYou").classList.toggle("active", mode === "For you");
+      document.getElementById("reelModeTag").textContent = `${mode} • LUMORASES`;
+    }
+
+    function renderCurrentReel() {
+      const r = reelsFeed[currentReelIdx];
+      reelLiked = false;
+      document.getElementById("reelVisualEmoji").textContent = r.emoji;
+      document.getElementById("reelVisualHeadline").textContent = r.headline;
+      document.getElementById("reelVisualSub").textContent = r.sub;
+      document.getElementById("reelCreatorHandle").textContent = r.creator;
+      document.getElementById("reelCreatorInitials").textContent = r.initials;
+      document.getElementById("reelAudioTitle").textContent = r.audio;
+      document.getElementById("reelCaptionLine").textContent = r.caption;
+      document.getElementById("reelLikeIcon").textContent = "♡";
+      document.getElementById("reelLikeCount").textContent = "Likes";
+      document.getElementById("reelCommentCount").textContent = r.comments;
+      document.getElementById("reelRepostCount").textContent = r.reposts;
+      document.getElementById("reelSaveCount").textContent = r.saves;
+      document.getElementById("btnReelFollow").textContent = "Follow";
+    }
+
+    function nextReelItem() {
+      currentReelIdx = (currentReelIdx + 1) % reelsFeed.length;
+      renderCurrentReel();
+    }
+
+    function toggleReelLike() {
+      reelLiked = !reelLiked;
+      document.getElementById("reelLikeIcon").textContent = reelLiked ? "❤️" : "♡";
+      document.getElementById("reelLikeCount").textContent = reelLiked ? "1,204" : "Likes";
+    }
+
+    function toggleFollowCreator() {
+      const btn = document.getElementById("btnReelFollow");
+      btn.textContent = btn.textContent === "Follow" ? "Following" : "Follow";
+    }
+
+    function bumpReelRepost() {
+      document.getElementById("reelRepostCount").textContent = "970";
+    }
+
+    function bumpReelSave() {
+      document.getElementById("reelSaveCount").textContent = "Saved";
+    }
+
+    function addStoryNote() {
+      const txt = prompt("Add quick story status:", "Live on lumorosas.in ✨");
+      if (txt && txt.trim()) {
+        document.getElementById("reelVisualHeadline").textContent = txt.trim();
       }
     }
 
-    function filterRoyalMenu() {
-      const q = document.getElementById("royalSearchBox").value.trim().toLowerCase();
-      document.querySelectorAll(".royal-menu-row[data-keywords]").forEach((row) => {
-        const kw = row.getAttribute("data-keywords") || "";
-        const txt = row.textContent.toLowerCase();
-        row.style.display = !q || kw.includes(q) || txt.includes(q) ? "flex" : "none";
-      });
-    }
-
-    function openRoyalDetail(sectionKey) {
-      switchTab("home");
-      const panel = document.getElementById("royalDetailPanel");
-      const title = document.getElementById("royalDetailTitle");
-      const body = document.getElementById("royalDetailBody");
-      panel.style.display = "block";
-
-      if (sectionKey === "account") {
-        title.textContent = "Account Type & Profile";
-        body.innerHTML = `
-          <p class="muted">Active: <strong>${selectedAccountType}</strong> (${profileDisplayName})</p>
-          <div class="row">
-            <button type="button" class="${selectedAccountType === "Personal Account" ? "active" : ""}" onclick="selectAccountType('Personal Account', false); openRoyalDetail('account')">Personal Account</button>
-            <button type="button" class="${selectedAccountType === "Business Account" ? "active" : ""}" onclick="selectAccountType('Business Account', false); openRoyalDetail('account')">Business Account</button>
-          </div>
-        `;
-      } else if (sectionKey === "appearance") {
-        title.textContent = "Appearance & Language";
-        body.innerHTML = `
-          <p class="muted">Royal Black & Gold theme active on lumorosas.in.</p>
-          <div class="row">
-            <button type="button" class="primary" onclick="document.getElementById('royalHeaderSub').textContent='Royal • தமிழ்'">தமிழ்</button>
-            <button type="button" onclick="document.getElementById('royalHeaderSub').textContent='${selectedAccountType} • lumorosas.in'">English</button>
-          </div>
-        `;
-      } else if (sectionKey === "qr") {
-        title.textContent = "LUMORASES Royal Pass";
-        body.innerHTML = `<p class="muted">Domain: <strong>lumorosas.in</strong> • User: <strong>${profileDisplayName}</strong> • Tier: <strong>${selectedAccountType}</strong></p>`;
-      } else if (sectionKey === "invite") {
-        title.textContent = "Invite a Friend";
-        body.innerHTML = `<p class="muted">Share <strong>https://lumorosas.in</strong> with friends and shop owners.</p>`;
-      } else {
-        title.textContent = sectionKey.charAt(0).toUpperCase() + sectionKey.slice(1);
-        body.innerHTML = `<p class="muted">Royal ${sectionKey} settings configured for <strong>${selectedAccountType}</strong>.</p>`;
+    /* DM INBOX + CALL INTERACTIONS */
+    function editYourNote() {
+      const note = prompt("Share a quick note:", document.getElementById("yourNoteBubble").textContent);
+      if (note && note.trim()) {
+        document.getElementById("yourNoteBubble").textContent = note.trim();
       }
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function renderSongsList() {
-      const list = document.getElementById("songsCatalogList");
-      list.innerHTML = "";
-      songsCatalog.forEach((s) => {
-        const row = document.createElement("div");
-        row.className = "song-row";
-        row.innerHTML = `<div><strong>🎵 ${s.title}</strong><div class="muted">${s.artist}</div></div><span class="q-pill">Song</span>`;
-        list.appendChild(row);
+    function selectDmFilter(cat) {
+      ["Primary", "Requests", "General"].forEach((c) => {
+        document.getElementById(`chip-${c}`).classList.toggle("active", c === cat);
+      });
+      document.querySelectorAll(".dm-thread-row").forEach((row) => {
+        const rowCat = row.getAttribute("data-cat");
+        row.style.display = cat === "Primary" || rowCat === cat ? "flex" : "none";
       });
     }
 
-    function addNewlyReleasedSong() {
-      const title = document.getElementById("newSongTitleInput").value.trim();
-      const artist = document.getElementById("newSongArtistInput").value.trim() || "New Release";
-      if (!title) return;
-      songsCatalog.unshift({ title, artist });
-      renderSongsList();
-      document.getElementById("newSongTitleInput").value = "";
-      document.getElementById("newSongArtistInput").value = "";
+    function filterDmThreads() {
+      const q = document.getElementById("dmSearchInput").value.trim().toLowerCase();
+      document.querySelectorAll(".dm-thread-row").forEach((row) => {
+        row.style.display = !q || row.textContent.toLowerCase().includes(q) ? "flex" : "none";
+      });
     }
 
-    function cycleCallContact() {
-      contactIdx = (contactIdx + 1) % callContacts.length;
-      document.getElementById("callContactName").textContent = callContacts[contactIdx].name;
-      document.getElementById("callContactSub").textContent = callContacts[contactIdx].sub;
+    function openDmConversation(peerName, peerSub) {
+      switchTab("calls");
+      document.getElementById("dmInboxView").style.display = "none";
+      document.getElementById("dmActiveChatView").style.display = "block";
+      document.getElementById("callContactName").textContent = peerName;
+      document.getElementById("callContactSub").textContent = peerSub;
+      document.getElementById("chatPeerInitials").textContent = peerName.slice(0, 2).toUpperCase();
+    }
+
+    function backToDmInbox() {
+      endPostLoginCall();
+      document.getElementById("dmActiveChatView").style.display = "none";
+      document.getElementById("dmInboxView").style.display = "flex";
     }
 
     async function triggerPostLoginCall(kind) {
@@ -1551,6 +1979,28 @@
       e.target.value = "";
     }
 
+    /* SONGS & SHOPS */
+    function renderSongsList() {
+      const list = document.getElementById("songsCatalogList");
+      list.innerHTML = "";
+      songsCatalog.forEach((s) => {
+        const row = document.createElement("div");
+        row.className = "song-row";
+        row.innerHTML = `<div><strong>🎵 ${s.title}</strong><div class="muted">${s.artist}</div></div><span class="q-pill">Song</span>`;
+        list.appendChild(row);
+      });
+    }
+
+    function addNewlyReleasedSong() {
+      const title = document.getElementById("newSongTitleInput").value.trim();
+      const artist = document.getElementById("newSongArtistInput").value.trim() || "New Release";
+      if (!title) return;
+      songsCatalog.unshift({ title, artist });
+      renderSongsList();
+      document.getElementById("newSongTitleInput").value = "";
+      document.getElementById("newSongArtistInput").value = "";
+    }
+
     function addShopPromo() {
       const name = document.getElementById("shopNameInput").value.trim();
       const offer = document.getElementById("shopOfferInput").value.trim();
@@ -1565,6 +2015,7 @@
 
     loadSavedLogo();
     syncAdminLogoUI();
+    renderCurrentReel();
     renderSongsList();
   </script>
 </body>
