@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUMORASES — lumorosas.in</title>
+  <title>LUMORASES — lumorosas.in (Vpm)</title>
   <style>
     :root {
       --bg-royal: #070410;
@@ -28,7 +28,7 @@
       background: radial-gradient(circle at top center, #26104a 0%, #0d071c 45%, var(--bg-royal) 100%);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 0 0 110px;
+      padding: 0 0 112px;
     }
 
     /* FRONT LOGIN SCREEN */
@@ -231,7 +231,7 @@
       cursor: pointer;
     }
 
-    /* MAIN APP SHELL (SCREENSHOT SOCIAL + DM + ROYAL STYLE) */
+    /* MAIN APP SHELL */
     .app {
       max-width: 500px;
       margin: 0 auto;
@@ -251,7 +251,7 @@
       gap: 10px;
     }
 
-    /* TAB 1: FEED / FOR YOU + STORIES + REEL STAGE (SCREENSHOT 1) */
+    /* TAB 1: FEED / FOR YOU + STORIES + REEL STAGE */
     .feed-top-bar {
       display: flex;
       align-items: center;
@@ -480,7 +480,7 @@
       color: #ffffff;
     }
 
-    /* TAB 2: MESSAGES / DM INBOX + NOTES + LIVE CALL (SCREENSHOT 2) */
+    /* TAB 2: MESSAGES / DM INBOX + NOTES + CALL VIEW */
     .dm-header-bar {
       display: flex;
       align-items: center;
@@ -995,7 +995,7 @@
       border: 1px solid rgba(243, 210, 133, 0.34);
     }
 
-    /* FLOATING 4-ICON PILL BOTTOM NAV (MATCHING SCREENSHOT) */
+    /* FLOATING 4-ICON PILL BOTTOM NAV */
     .bottom-nav-wrap {
       position: fixed;
       left: 0;
@@ -1064,7 +1064,7 @@
         <div class="site-logo-box" id="gateLogoBox"></div>
         <div>
           <strong style="font-size:1.08rem; letter-spacing:0.04em;">LUMORASES</strong>
-          <div class="muted" style="font-size:0.74rem; color:#f3d285;">lumorosas.in • Royal Edition</div>
+          <div class="muted" style="font-size:0.74rem; color:#f3d285;">lumorosas.in • Vpm Royal Edition</div>
         </div>
       </div>
 
@@ -1096,7 +1096,7 @@
           <button type="button" style="padding:5px 10px; font-size:0.76rem;" onclick="toggleDemoCallPreview()">Demo Video Call</button>
         </div>
         <div class="demo-video-frame" id="loginDemoVideoFrame">
-          <div style="font-weight:700; font-size:0.88rem;">Royal Demo Video Call</div>
+          <div style="font-weight:700; font-size:0.88rem;">Vpm Royal Demo Video Call</div>
           <div class="muted" style="font-size:0.76rem; margin-top:4px;" id="demoCallStatusText">Tap "Demo Video Call" to test live camera preview before login.</div>
           <video id="demoCallVideo" autoplay muted playsinline style="display:none; width:100%; max-height:145px; border-radius:10px; margin-top:8px; object-fit:cover;"></video>
         </div>
@@ -1113,7 +1113,7 @@
         Still not a user? <button type="button" class="signup-link-btn" onclick="toggleSignupMode()">Sign Up</button>
       </div>
 
-      <div class="status-box" id="loginCardStatus">Selected: Personal Account • Enter Email/username & Password to Log In.</div>
+      <div class="status-box" id="loginCardStatus">Selected: Personal Account • Vpm • Enter Email/username & Password to Log In.</div>
 
       <!-- Admin Logo Permission Panel (Shown ONLY when Admin signs in) -->
       <div id="adminLogoPermissionSection" style="display:none; margin-top:12px;">
@@ -1138,10 +1138,10 @@
     </div>
   </section>
 
-  <!-- MAIN APP (SCREENSHOT 1 + SCREENSHOT 2 + ROYAL PROFILE) -->
+  <!-- MAIN APP -->
   <div class="app" id="mainAppShell">
 
-    <!-- TAB 1: HOME FEED / FOR YOU + STORIES + REELS STAGE (SCREENSHOT 1) -->
+    <!-- TAB 1: HOME FEED / FOR YOU + STORIES + REELS STAGE -->
     <section class="tab-page active-page" id="tab-home">
       <div class="feed-top-bar">
         <button type="button" class="icon-ghost-btn" onclick="switchTab('explore')" title="Add Song / Shop">+</button>
@@ -1167,38 +1167,38 @@
           <span class="story-handle">Your story</span>
         </div>
 
-        <div class="story-item" onclick="openDmConversation('rowdy__girl____', 'Active now')">
-          <div class="story-ring"><div class="story-inner-avatar">RG</div></div>
-          <span class="story-handle">rowdy__girl____</span>
+        <div class="story-item" onclick="openDmConversation('vpm_vibes_09', 'Active in Vpm')">
+          <div class="story-ring"><div class="story-inner-avatar">VV</div></div>
+          <span class="story-handle">vpm_vibes_09</span>
         </div>
 
-        <div class="story-item" onclick="openDmConversation('solo_king_mast...', 'Online')">
-          <div class="story-ring"><div class="story-inner-avatar">SK</div></div>
-          <span class="story-handle">solo_king_mast...</span>
+        <div class="story-item" onclick="openDmConversation('viluppuram_hub', 'Online')">
+          <div class="story-ring"><div class="story-inner-avatar">VH</div></div>
+          <span class="story-handle">viluppuram_hub</span>
         </div>
 
-        <div class="story-item" onclick="openDmConversation('vishnuvk_999', 'Last seen today')">
-          <div class="story-ring"><div class="story-inner-avatar">VK</div></div>
-          <span class="story-handle">vishnuvk_999</span>
+        <div class="story-item" onclick="openDmConversation('karthik3_offl', 'Last seen today')">
+          <div class="story-ring"><div class="story-inner-avatar">K3</div></div>
+          <span class="story-handle">karthik3_offl</span>
         </div>
 
-        <div class="story-item" onclick="openDmConversation('anitha_offl', 'Online')">
-          <div class="story-ring"><div class="story-inner-avatar">AN</div></div>
-          <span class="story-handle">anitha_offl</span>
+        <div class="story-item" onclick="openDmConversation('lumorosas_vpm', 'Online')">
+          <div class="story-ring"><div class="story-inner-avatar">LV</div></div>
+          <span class="story-handle">lumorosas_vpm</span>
         </div>
       </div>
 
       <!-- Vertical Reel / Feed Stage -->
       <div class="reel-viewport-card" id="reelStageCard">
         <div class="reel-top-chips">
-          <span class="q-pill" id="reelModeTag">For you • LUMORASES</span>
+          <span class="q-pill" id="reelModeTag">For you • Vpm Royal</span>
           <button type="button" style="padding:4px 10px; font-size:0.74rem;" onclick="nextReelItem()">Next ›</button>
         </div>
 
         <div class="reel-center-visual">
           <div style="font-size:2.4rem; margin-bottom:8px;" id="reelVisualEmoji">🎬</div>
-          <div style="font-weight:800; font-size:1.1rem;" id="reelVisualHeadline">Part 1 - Chatpati Family 🌷</div>
-          <div class="muted" style="margin-top:4px;" id="reelVisualSub">Tap Next or swipe through creators & music reels on lumorosas.in</div>
+          <div style="font-weight:800; font-size:1.1rem;" id="reelVisualHeadline">Viluppuram Royal Spotlight 👑</div>
+          <div class="muted" style="margin-top:4px;" id="reelVisualSub">Step-by-step reels, songs & calls ready on lumorosas.in</div>
         </div>
 
         <!-- Right Side Engagement Rail -->
@@ -1207,7 +1207,7 @@
             <span id="reelLikeIcon">♡</span>
             <small id="reelLikeCount">Likes</small>
           </button>
-          <button type="button" class="reel-rail-btn" onclick="openDmConversation('soul_.stories9', 'Creator')">
+          <button type="button" class="reel-rail-btn" onclick="openDmConversation('vpm_vibes_09', 'Creator • Vpm')">
             <span>💬</span>
             <small id="reelCommentCount">37</small>
           </button>
@@ -1228,17 +1228,17 @@
         <!-- Bottom Creator + Music + Follow -->
         <div class="reel-bottom-meta">
           <div class="reel-creator-line">
-            <div class="reel-mini-dp" id="reelCreatorInitials">SS</div>
-            <strong style="font-size:0.88rem;" id="reelCreatorHandle">soul_.stories9</strong>
+            <div class="reel-mini-dp" id="reelCreatorInitials">VV</div>
+            <strong style="font-size:0.88rem;" id="reelCreatorHandle">vpm_vibes_09</strong>
             <button type="button" class="reel-follow-btn" id="btnReelFollow" onclick="toggleFollowCreator()">Follow</button>
           </div>
           <div style="font-size:0.78rem; color:#f3d285; margin-bottom:4px;" id="reelAudioTitle">♫ Radhimaa • Sai Abhyankkar</div>
-          <div style="font-size:0.82rem; color:#faf7ff;" id="reelCaptionLine">Part 1 - Chatpati Family 🌷 ...</div>
+          <div style="font-size:0.82rem; color:#faf7ff;" id="reelCaptionLine">Viluppuram (Vpm) edition live ✨</div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: MESSAGES / DM INBOX + NOTES + CALL VIEW (SCREENSHOT 2 + CALL SCREEN) -->
+    <!-- TAB 2: MESSAGES / DM INBOX + NOTES + CALL VIEW -->
     <section class="tab-page" id="tab-calls">
       <!-- DM INBOX VIEW -->
       <div id="dmInboxView" style="display:flex; flex-direction:column; gap:10px;">
@@ -1249,37 +1249,37 @@
             <span style="width:7px; height:7px; border-radius:50%; background:#ef4444; display:inline-block;"></span>
           </div>
           <div style="display:flex; gap:10px;">
-            <button type="button" class="icon-ghost-btn" onclick="openDmConversation('Lorem Ipsum', 'last seen today at 09:06')" title="New Call">📹</button>
-            <button type="button" class="icon-ghost-btn" onclick="openDmConversation('karthik3offl', 'Online')" title="Compose">✎</button>
+            <button type="button" class="icon-ghost-btn" onclick="openDmConversation('Vpm Call Desk', 'last seen today at 09:38')" title="New Call">📹</button>
+            <button type="button" class="icon-ghost-btn" onclick="openDmConversation('Viluppuram Connect', 'Online')" title="Compose">✎</button>
           </div>
         </div>
 
-        <input type="text" class="dm-search-pill" id="dmSearchInput" placeholder="🔍 Search or ask LUMORASES AI" oninput="filterDmThreads()" />
+        <input type="text" class="dm-search-pill" id="dmSearchInput" placeholder="🔍 Search Vpm chats or ask LUMORASES AI" oninput="filterDmThreads()" />
 
-        <!-- Notes Strip (Matching Screenshot 2) -->
+        <!-- Notes Strip -->
         <div class="notes-strip">
           <div class="note-card-item" onclick="editYourNote()">
-            <div class="note-bubble-top" id="yourNoteBubble">Note...</div>
+            <div class="note-bubble-top" id="yourNoteBubble">Vpm Note...</div>
             <div class="note-avatar-circle" id="dmNoteOwnAvatar">K</div>
             <div class="note-user-label">Your note</div>
           </div>
 
-          <div class="note-card-item" onclick="openDmConversation('Ishaan Dev', 'Listening to Pavazha Malli')">
+          <div class="note-card-item" onclick="openDmConversation('Vpm Music Room', 'Playing Pavazha Malli')">
             <div class="note-bubble-top">♫ Pavazha Mulli</div>
-            <div class="note-avatar-circle">ID</div>
-            <div class="note-user-label">Ishaan Dev</div>
+            <div class="note-avatar-circle">VM</div>
+            <div class="note-user-label">Vpm Music</div>
           </div>
 
-          <div class="note-card-item" onclick="openDmConversation('Karthik Sk', 'Listening to Unna Vida')">
-            <div class="note-bubble-top">♫ Unna Vida</div>
-            <div class="note-avatar-circle">KS</div>
-            <div class="note-user-label">Kárthìk Sk</div>
+          <div class="note-card-item" onclick="openDmConversation('Karthik Vpm', 'Online')">
+            <div class="note-bubble-top">♫ Ala Bolelo</div>
+            <div class="note-avatar-circle">KV</div>
+            <div class="note-user-label">Karthik Vpm</div>
           </div>
 
-          <div class="note-card-item" onclick="openDmConversation('Live Map Friends', 'Tiruvannamalai')">
-            <div class="note-bubble-top">📍 Live</div>
+          <div class="note-card-item" onclick="openDmConversation('Viluppuram Map', 'Viluppuram, TN')">
+            <div class="note-bubble-top">📍 Vpm</div>
             <div class="note-avatar-circle">🗺️</div>
-            <div class="note-user-label">Map</div>
+            <div class="note-user-label">Vpm Map</div>
           </div>
         </div>
 
@@ -1292,67 +1292,56 @@
 
         <!-- Threads List -->
         <div class="dm-thread-list" id="dmThreadListContainer">
-          <div class="dm-thread-row" data-cat="Primary" onclick="openDmConversation('karthik3offl', 'Online')">
+          <div class="dm-thread-row" data-cat="Primary" onclick="openDmConversation('Viluppuram Connect', 'Online • Vpm')">
             <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-              <div class="dm-thread-avatar">K</div>
+              <div class="dm-thread-avatar">VC</div>
               <div style="min-width:0;">
-                <div style="font-weight:700; font-size:0.9rem;">karthik3offl 📌</div>
-                <div class="muted" style="font-size:0.78rem;">Sent</div>
+                <div style="font-weight:700; font-size:0.9rem;">Viluppuram Connect 📌</div>
+                <div class="muted" style="font-size:0.78rem;">Ready for voice & video call</div>
               </div>
             </div>
-            <span style="color:var(--text-muted);">📷</span>
+            <span style="color:var(--text-muted);">📹</span>
           </div>
 
-          <div class="dm-thread-row" data-cat="Primary" onclick="openDmConversation('kalaikutty_papa', 'Active now')">
+          <div class="dm-thread-row" data-cat="Primary" onclick="openDmConversation('vpm_shop_promo', 'Active now • Vpm')">
             <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-              <div class="dm-thread-avatar">KP<span class="online-green-dot"></span></div>
+              <div class="dm-thread-avatar">VS<span class="online-green-dot"></span></div>
               <div style="min-width:0;">
-                <div style="font-weight:700; font-size:0.9rem;">kalaikutty_papa</div>
-                <div class="muted" style="font-size:0.78rem;">Mentioned you in their story · 2d</div>
-              </div>
-            </div>
-            <span class="unread-blue-dot"></span>
-          </div>
-
-          <div class="dm-thread-row" data-cat="Primary" onclick="openDmConversation('Govinthan', 'last seen today at 09:06')">
-            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-              <div class="dm-thread-avatar">GV</div>
-              <div style="min-width:0;">
-                <div style="font-weight:700; font-size:0.9rem;">Govinthan</div>
-                <div style="font-size:0.78rem; color:#ffffff; font-weight:600;">4+ new messages · 4d</div>
+                <div style="font-weight:700; font-size:0.9rem;">vpm_shop_promo</div>
+                <div class="muted" style="font-size:0.78rem;">24/7 Shop Offer • ₹299/mo · Today</div>
               </div>
             </div>
             <span class="unread-blue-dot"></span>
           </div>
 
-          <div class="dm-thread-row" data-cat="Primary" onclick="openDmConversation('Jubaidha Jubaidha', 'Online')">
+          <div class="dm-thread-row" data-cat="Primary" onclick="openDmConversation('Karthik Vpm', 'last seen today at 09:30')">
             <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-              <div class="dm-thread-avatar">JJ</div>
+              <div class="dm-thread-avatar">KV</div>
               <div style="min-width:0;">
-                <div style="font-weight:700; font-size:0.9rem;">Jubaidha Jubaidha</div>
-                <div class="muted" style="font-size:0.78rem;">Sent a reel by animation.karthi.555 · 1w</div>
-              </div>
-            </div>
-            <span style="color:var(--text-muted);">📷</span>
-          </div>
-
-          <div class="dm-thread-row" data-cat="General" onclick="openDmConversation('Bala Ajith', 'last seen yesterday')">
-            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-              <div class="dm-thread-avatar">BA</div>
-              <div style="min-width:0;">
-                <div style="font-weight:700; font-size:0.9rem;">Bala Ajith</div>
-                <div class="muted" style="font-size:0.78rem;">Sent a reel · 1w</div>
+                <div style="font-weight:700; font-size:0.9rem;">Karthik Vpm</div>
+                <div style="font-size:0.78rem; color:#ffffff; font-weight:600;">4+ new messages · Vpm</div>
               </div>
             </div>
             <span class="unread-blue-dot"></span>
           </div>
 
-          <div class="dm-thread-row" data-cat="Requests" onclick="openDmConversation('Ram Ram', 'Message request')">
+          <div class="dm-thread-row" data-cat="General" onclick="openDmConversation('Vpm Reels Club', 'Online')">
             <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-              <div class="dm-thread-avatar">RR</div>
+              <div class="dm-thread-avatar">VR</div>
               <div style="min-width:0;">
-                <div style="font-weight:700; font-size:0.9rem;">Ram Ram</div>
-                <div class="muted" style="font-size:0.78rem;">Added to a collection: Mr_karthik_3 · 2w</div>
+                <div style="font-weight:700; font-size:0.9rem;">Vpm Reels Club</div>
+                <div class="muted" style="font-size:0.78rem;">Shared a new reel · 1d</div>
+              </div>
+            </div>
+            <span class="unread-blue-dot"></span>
+          </div>
+
+          <div class="dm-thread-row" data-cat="Requests" onclick="openDmConversation('Local Partner Vpm', 'Message request')">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <div class="dm-thread-avatar">LP</div>
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:0.9rem;">Local Partner Vpm</div>
+                <div class="muted" style="font-size:0.78rem;">24/7 promotion inquiry · 2d</div>
               </div>
             </div>
             <span class="unread-blue-dot"></span>
@@ -1360,16 +1349,16 @@
         </div>
       </div>
 
-      <!-- ACTIVE CHAT + VIDEO/VOICE CALL VIEW (OPENS WHEN A THREAD IS TAPPED) -->
+      <!-- ACTIVE CHAT + VIDEO/VOICE CALL VIEW -->
       <div id="dmActiveChatView" style="display:none;">
         <div class="messenger-phone-shell">
           <div class="messenger-top-bar">
             <div class="messenger-peer-info">
               <button type="button" class="messenger-back-btn" onclick="backToDmInbox()" title="Back to Messages">←</button>
-              <div class="messenger-avatar" id="chatPeerInitials">LI</div>
+              <div class="messenger-avatar" id="chatPeerInitials">VC</div>
               <div style="min-width:0;">
-                <div style="font-size:0.92rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="callContactName">Lorem Ipsum</div>
-                <div style="font-size:0.7rem; color:#f3d285;" id="callContactSub">last seen today at 09:06</div>
+                <div style="font-size:0.92rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="callContactName">Viluppuram Connect</div>
+                <div style="font-size:0.7rem; color:#f3d285;" id="callContactSub">Online • Vpm</div>
               </div>
             </div>
             <div class="messenger-call-actions">
@@ -1380,14 +1369,14 @@
 
           <div class="messenger-live-call-banner" id="postLoginCallBanner">
             <div style="font-weight:700; font-size:0.9rem;" id="postLoginCallTitle">Video Call Connected</div>
-            <div style="font-size:0.78rem; color:#f3d285; margin-top:2px;" id="postLoginCallTimer">00:00 • Captions ON</div>
+            <div style="font-size:0.78rem; color:#f3d285; margin-top:2px;" id="postLoginCallTimer">00:00 • Vpm Line</div>
             <video id="postLoginLocalVideo" autoplay muted playsinline style="display:none; width:100%; max-height:150px; border-radius:10px; margin-top:8px; object-fit:cover;"></video>
             <button type="button" style="margin-top:8px; padding:6px 14px; font-size:0.78rem; background:#dc2626; border:none; color:#fff;" onclick="endPostLoginCall()">End Call</button>
           </div>
 
           <div class="messenger-chat-area" id="messengerChatFeed">
-            <div class="chat-bubble-in">Hello! Ready for Video or Voice call on LUMORASES ✓✓</div>
-            <div class="chat-bubble-out">Yes, tap the video or phone icon at the top right anytime ✓✓</div>
+            <div class="chat-bubble-in">Vanakkam from Viluppuram (Vpm)! Tap Video or Voice call anytime ✓✓</div>
+            <div class="chat-bubble-out">Super, LUMORASES Vpm chat & call ready ✓✓</div>
           </div>
 
           <input type="file" id="chatAttachFileInput" accept="image/*,video/*" style="display:none;" onchange="handleChatFileAttached(event)" />
@@ -1403,7 +1392,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: EXPLORE (SONGS CATALOG + 24/7 SHOP PROMOTION ₹299/MO) -->
+    <!-- TAB 3: EXPLORE (SONGS CATALOG + 24/7 SHOP PROMOTION ₹299/MO IN VPM) -->
     <section class="tab-page" id="tab-explore">
       <div class="royal-panel-box">
         <span class="badge">SONGS CATALOG • AUTO NEW RELEASES</span>
@@ -1417,19 +1406,19 @@
       </div>
 
       <div class="royal-panel-box">
-        <span class="badge">24/7 SHOP PROMOTION • ₹299/MONTH (FIRST 3 MONTHS)</span>
+        <span class="badge">VPM 24/7 SHOP PROMOTION • ₹299/MONTH (FIRST 3 MONTHS)</span>
         <h2>Shop Promotion Ads</h2>
-        <p class="muted">24/7 promotion at ₹299/month for the first 3 months on LUMORASES.</p>
+        <p class="muted">24/7 shop promotion in Viluppuram (Vpm) at ₹299/month for the first 3 months on LUMORASES.</p>
         <div class="row">
-          <input type="text" id="shopNameInput" placeholder="Shop name..." />
+          <input type="text" id="shopNameInput" placeholder="Shop name (Vpm)..." />
           <input type="text" id="shopOfferInput" placeholder="24/7 offer details..." />
           <button type="button" class="primary" onclick="addShopPromo()">Add Promo</button>
         </div>
         <div id="shopPromoList">
           <div class="promo-card">
-            <span class="q-pill">24/7 ACTIVE • ₹299/MO (FIRST 3 MONTHS)</span>
-            <div style="font-weight:700; margin-top:6px;">Lumoroses Royal Mart</div>
-            <div class="muted">24/7 shop spotlight offer active.</div>
+            <span class="q-pill">VPM • 24/7 ACTIVE • ₹299/MO (FIRST 3 MONTHS)</span>
+            <div style="font-weight:700; margin-top:6px;">Lumoroses Royal Mart — Viluppuram</div>
+            <div class="muted">24/7 Vpm shop spotlight offer active.</div>
           </div>
         </div>
       </div>
@@ -1444,7 +1433,7 @@
           </div>
           <div>
             <strong style="font-size:1.05rem;" id="profileTabName">Karthik</strong>
-            <div class="muted" id="profileTabTier">Personal Account • lumorosas.in</div>
+            <div class="muted" id="profileTabTier">Personal Account • Vpm • lumorosas.in</div>
           </div>
         </div>
         <button type="button" onclick="reopenAccountTypeGate()" style="padding:6px 11px; font-size:0.78rem;">🔒 Login</button>
@@ -1477,7 +1466,7 @@
           <div class="royal-row-left">
             <span class="royal-row-icon">👑</span>
             <div>
-              <div style="font-weight:600; font-size:0.9rem;">24/7 Shop Promotion</div>
+              <div style="font-weight:600; font-size:0.9rem;">Vpm 24/7 Shop Promotion</div>
               <div class="muted" style="font-size:0.75rem;">₹299/month for first 3 months</div>
             </div>
           </div>
@@ -1498,14 +1487,14 @@
     </section>
   </div>
 
-  <!-- FLOATING 4-ICON PILL BOTTOM NAV (MATCHING BOTH SCREENSHOTS) -->
+  <!-- FLOATING 4-ICON PILL BOTTOM NAV -->
   <div class="bottom-nav-wrap" id="mainBottomNav">
     <nav class="bottom-nav-pill">
       <button type="button" class="nav-pill-icon active-tab" id="nav-home" onclick="switchTab('home')" title="Home Feed">⌂</button>
       <button type="button" class="nav-pill-icon" id="nav-calls" onclick="switchTab('calls')" title="Messages & Calls">
         ➤<span class="nav-red-dot"></span>
       </button>
-      <button type="button" class="nav-pill-icon" id="nav-explore" onclick="switchTab('explore')" title="Songs & Shops">🔍</button>
+      <button type="button" class="nav-pill-icon" id="nav-explore" onclick="switchTab('explore')" title="Songs & Vpm Shops">🔍</button>
       <button type="button" class="nav-pill-icon" id="nav-profile" onclick="switchTab('profile')" title="Profile & Settings">
         👤<span class="nav-red-dot"></span>
       </button>
@@ -1530,36 +1519,36 @@
     const reelsFeed = [
       {
         emoji: "🎬",
-        headline: "Part 1 - Chatpati Family 🌷",
-        sub: "Swipe / tap Next for more creators on lumorosas.in",
-        creator: "soul_.stories9",
-        initials: "SS",
+        headline: "Viluppuram Royal Spotlight 👑",
+        sub: "Step-by-step reels, songs & calls ready on lumorosas.in",
+        creator: "vpm_vibes_09",
+        initials: "VV",
         audio: "♫ Radhimaa • Sai Abhyankkar",
-        caption: "Part 1 - Chatpati Family 🌷 ...",
+        caption: "Viluppuram (Vpm) edition live ✨",
         comments: "37",
         reposts: "969",
         saves: "6,678"
       },
       {
         emoji: "🎵",
-        headline: "Ala Bolelo — Studio Session",
+        headline: "Ala Bolelo — Vpm Studio Mix",
         sub: "New Tamil & Indie tracks streaming live on LUMORASES",
         creator: "karthik3_offl",
         initials: "K3",
         audio: "♫ Ala Bolelo • Anirudh Ravichander",
-        caption: "Late night studio vibes ✨ #lumorosas",
+        caption: "Vpm evening beats 🎶 #lumorosas",
         comments: "84",
         reposts: "1.2K",
         saves: "9,140"
       },
       {
         emoji: "🏪",
-        headline: "24/7 Local Shop Spotlight",
-        sub: "Promote your shop 24/7 at ₹299/month for first 3 months",
-        creator: "lumoroses.shop",
-        initials: "LS",
+        headline: "Vpm 24/7 Local Shop Spotlight",
+        sub: "Promote your shop in Viluppuram 24/7 at ₹299/mo for first 3 months",
+        creator: "lumorosas_vpm",
+        initials: "LV",
         audio: "♫ Original Audio • LUMORASES",
-        caption: "Business Account 24/7 promo live now!",
+        caption: "Business Account 24/7 promo live in Vpm!",
         comments: "19",
         reposts: "412",
         saves: "2,310"
@@ -1725,7 +1714,7 @@
       logoChangePermissionGranted = false;
       syncAdminLogoUI();
       document.getElementById("loginCardStatus").className = "status-box";
-      document.getElementById("loginCardStatus").textContent = `Selected: ${selectedAccountType} • Admin signed out.`;
+      document.getElementById("loginCardStatus").textContent = `Selected: ${selectedAccountType} • Vpm • Admin signed out.`;
     }
 
     function setLogoChangePermission(allow) {
@@ -1781,9 +1770,9 @@
       const isBiz = typeName === "Business Account";
       document.getElementById("pillPersonalAccount").classList.toggle("active", !isBiz);
       document.getElementById("pillBusinessAccount").classList.toggle("active", isBiz);
-      document.getElementById("profileTabTier").textContent = `${typeName} • lumorosas.in`;
+      document.getElementById("profileTabTier").textContent = `${typeName} • Vpm • lumorosas.in`;
       document.getElementById("profileAccountDesc").textContent = `${typeName} (Tap to switch)`;
-      document.getElementById("loginCardStatus").textContent = `Selected: ${typeName} • Enter Email/username & Password to Log In.`;
+      document.getElementById("loginCardStatus").textContent = `Selected: ${typeName} • Vpm • Enter Email/username & Password to Log In.`;
 
       if (goMain) {
         document.getElementById("accountTypeGateScreen").style.display = "none";
@@ -1815,11 +1804,10 @@
       if (nav) nav.classList.add("active-tab");
     }
 
-    /* FEED / REELS INTERACTIONS */
     function setFeedMode(mode) {
       document.getElementById("btnModeFeed").classList.toggle("active", mode === "Feed");
       document.getElementById("btnModeForYou").classList.toggle("active", mode === "For you");
-      document.getElementById("reelModeTag").textContent = `${mode} • LUMORASES`;
+      document.getElementById("reelModeTag").textContent = `${mode} • Vpm Royal`;
     }
 
     function renderCurrentReel() {
@@ -1865,15 +1853,14 @@
     }
 
     function addStoryNote() {
-      const txt = prompt("Add quick story status:", "Live on lumorosas.in ✨");
+      const txt = prompt("Add Vpm story status:", "Live from Vpm • lumorosas.in ✨");
       if (txt && txt.trim()) {
         document.getElementById("reelVisualHeadline").textContent = txt.trim();
       }
     }
 
-    /* DM INBOX + CALL INTERACTIONS */
     function editYourNote() {
-      const note = prompt("Share a quick note:", document.getElementById("yourNoteBubble").textContent);
+      const note = prompt("Share a quick Vpm note:", document.getElementById("yourNoteBubble").textContent);
       if (note && note.trim()) {
         document.getElementById("yourNoteBubble").textContent = note.trim();
       }
@@ -1917,7 +1904,7 @@
       document.getElementById("postLoginCallBanner").style.display = "block";
       document.getElementById("postLoginCallTitle").textContent = `${kind} Call with ${peerName}`;
       callSeconds = 0;
-      document.getElementById("postLoginCallTimer").textContent = "00:00 • Calling...";
+      document.getElementById("postLoginCallTimer").textContent = "00:00 • Vpm Line";
 
       if (kind === "Video" && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
         try {
@@ -1979,7 +1966,6 @@
       e.target.value = "";
     }
 
-    /* SONGS & SHOPS */
     function renderSongsList() {
       const list = document.getElementById("songsCatalogList");
       list.innerHTML = "";
@@ -2007,7 +1993,7 @@
       if (!name) return;
       const card = document.createElement("div");
       card.className = "promo-card";
-      card.innerHTML = `<span class="q-pill">24/7 ACTIVE • ₹299/MO (FIRST 3 MONTHS)</span><div style="font-weight:700; margin-top:6px;">${name}</div><div class="muted">${offer || "24/7 shop offer"}</div>`;
+      card.innerHTML = `<span class="q-pill">VPM • 24/7 ACTIVE • ₹299/MO (FIRST 3 MONTHS)</span><div style="font-weight:700; margin-top:6px;">${name}</div><div class="muted">${offer || "24/7 Vpm shop offer"}</div>`;
       document.getElementById("shopPromoList").prepend(card);
       document.getElementById("shopNameInput").value = "";
       document.getElementById("shopOfferInput").value = "";
