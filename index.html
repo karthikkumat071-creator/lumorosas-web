@@ -31,12 +31,158 @@
     }
 
     .account-gate-wrap {
-      max-width: 560px;
-      margin: 20px auto;
+      max-width: 440px;
+      margin: 24px auto;
       padding: 0 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    .login-card-box {
+      background: linear-gradient(180deg, rgba(26, 17, 48, 0.96), rgba(16, 11, 31, 0.99));
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+    }
+
+    .top-account-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(9, 6, 18, 0.85);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid rgba(192, 132, 252, 0.24);
+      margin-bottom: 14px;
+    }
+
+    .acct-pill-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: transparent;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .acct-pill-btn.active {
+      background: linear-gradient(135deg, var(--purple), #7e22ce);
+      color: #ffffff;
+    }
+
+    .login-heading {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .line-field-group {
+      margin-bottom: 14px;
+    }
+
+    .line-input {
+      width: 100%;
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1.5px solid rgba(192, 132, 252, 0.42) !important;
+      border-radius: 0 !important;
+      padding: 10px 36px 8px 2px !important;
+      font-size: 0.94rem;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .line-input:focus {
+      border-bottom-color: var(--purple-light) !important;
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .eye-toggle-btn {
+      position: absolute;
+      right: 2px;
+      bottom: 6px;
+      background: transparent !important;
+      border: none !important;
+      padding: 4px 6px !important;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .login-submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #a855f7, #7e22ce);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(147, 51, 234, 0.35);
+    }
+
+    .or-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 12px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .or-divider::before,
+    .or-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(192, 132, 252, 0.22);
+    }
+
+    .social-quick-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .social-sq-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      background: rgba(9, 6, 18, 0.85);
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .signup-footer-text {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .signup-link-btn {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 2px !important;
+      color: var(--purple-light) !important;
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 0.84rem;
     }
 
     .app {
@@ -53,41 +199,6 @@
       border-radius: 18px;
       padding: 16px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    .choice-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .choice-card {
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(9, 6, 18, 0.82);
-      border: 1px solid rgba(192, 132, 252, 0.32);
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .choice-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--purple-light);
-      background: rgba(147, 51, 234, 0.18);
-    }
-
-    .choice-card h3 {
-      font-size: 1.05rem;
-      color: #ffffff;
-      margin-top: 6px;
-    }
-
-    .choice-card p {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.4;
     }
 
     .profile-shell {
@@ -467,7 +578,6 @@
       align-items: center;
     }
 
-    /* Clean single-line action bar for Admin & Logo controls */
     .one-line-bar {
       display: flex;
       gap: 8px;
@@ -514,7 +624,7 @@
       border-radius: 12px;
       background: rgba(9, 6, 18, 0.72);
       border: 1px dashed rgba(192, 132, 252, 0.3);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--text-main);
     }
 
@@ -684,60 +794,60 @@
 <body>
   <input type="file" id="logoUploadInput" accept="image/*" style="display:none;" onchange="handleLogoFileUpload(event)" />
 
-  <!-- FRONT SCREEN: Account Type + Front Admin Login -->
+  <!-- FRONT SCREEN: Personal / Business Account + Clean Log In Card -->
   <section class="account-gate-wrap" id="accountTypeGateScreen">
-    <div class="card">
-      <div class="brand-row" style="margin-bottom:10px;">
+    <div class="login-card-box">
+      <div class="brand-row" style="justify-content:center; margin-bottom:12px;">
         <div class="site-logo-box" id="gateLogoBox"></div>
         <div>
-          <strong style="font-size:1.1rem;">LUMORASES</strong>
-          <div class="muted" style="font-size:0.78rem;">lumorosas.in</div>
+          <strong style="font-size:1.05rem;">LUMORASES</strong>
+          <div class="muted" style="font-size:0.74rem;">lumorosas.in</div>
         </div>
       </div>
 
-      <span class="badge">LUMORASES • ACCOUNT TYPE</span>
-      <h2>Business Account or Personal Account?</h2>
-      <p class="muted">Select your account type to open the Home Page.</p>
+      <!-- MELA: Personal Account or Business Account -->
+      <div class="top-account-switcher" role="tablist" aria-label="Account Type">
+        <button type="button" class="acct-pill-btn active" id="pillPersonalAccount" onclick="selectAccountType('Personal Account', false)">Personal Account</button>
+        <button type="button" class="acct-pill-btn" id="pillBusinessAccount" onclick="selectAccountType('Business Account', false)">Business Account</button>
+      </div>
 
-      <div class="choice-grid">
-        <div class="choice-card" onclick="enterHomeWithAccountType('Personal Account')">
-          <span class="q-pill">PERSONAL</span>
-          <h3>Personal Account</h3>
-          <p>Personal profile layout, Reels, Songs, Calls + CC & 4GB Media.</p>
-        </div>
+      <h1 class="login-heading" id="loginCardTitle">Log in</h1>
 
-        <div class="choice-card" onclick="enterHomeWithAccountType('Business Account')">
-          <span class="q-pill">BUSINESS • ₹299/MO</span>
-          <h3>Business Account</h3>
-          <p>Business profile layout + 24/7 Shop Promotion (₹299/mo first 3 months).</p>
+      <div class="line-field-group">
+        <input type="text" class="line-input" id="loginUserInput" placeholder="Email Address or username" autocomplete="username" />
+      </div>
+
+      <div class="line-field-group">
+        <div class="pass-wrap">
+          <input type="password" class="line-input" id="loginPassInput" placeholder="Password" autocomplete="current-password" />
+          <button type="button" class="eye-toggle-btn" id="btnTogglePass" onclick="toggleLoginPasswordVisibility()" title="Show / Hide Password">👁</button>
         </div>
       </div>
 
-      <div class="status-box" id="accountGateStatus">Choose Personal Account or Business Account to continue.</div>
-    </div>
+      <button type="button" class="login-submit-btn" id="btnMainLoginSubmit" onclick="handleMainLoginSubmit()">Log In</button>
 
-    <!-- FRONT ADMIN LOGIN CARD (For Admin Only • No device permissions required) -->
-    <div class="card" id="frontAdminCard">
-      <span class="badge">ADMIN ONLY • FRONT LOGIN</span>
-      <h2>Admin Login</h2>
-      <p class="muted">Admin account login right on the front screen. Grant Logo Permission to change the website logo anytime.</p>
+      <div class="or-divider">or Log In with</div>
 
-      <div id="frontAdminForm">
-        <div class="row">
-          <input type="text" id="frontAdminUser" placeholder="Admin Username..." />
-          <input type="password" id="frontAdminPass" placeholder="Admin Password (min 4 chars)..." />
-          <button type="button" class="primary" onclick="signInFrontAdmin()">Admin Login</button>
-        </div>
+      <div class="social-quick-row">
+        <button type="button" class="social-sq-btn" style="color:#60a5fa;" onclick="quickSocialEnter('Facebook')" title="Continue with Facebook">f</button>
+        <button type="button" class="social-sq-btn" style="color:#f472b6;" onclick="quickSocialEnter('Google')" title="Continue with Google">G</button>
       </div>
 
-      <div id="frontAdminLoggedIn" style="display:none;">
+      <div class="signup-footer-text" id="signupFooterText">
+        Still not a user? <button type="button" class="signup-link-btn" onclick="toggleSignupMode()">Sign Up</button>
+      </div>
+
+      <div class="status-box" id="loginCardStatus">Selected: Personal Account • Enter Email/username & Password to Log In.</div>
+
+      <!-- Admin Logo Permission Panel (Shown ONLY when Admin signs in) -->
+      <div id="adminLogoPermissionSection" style="display:none; margin-top:12px;">
         <div class="one-line-bar">
-          <span class="q-pill" id="frontAdminBadge" style="padding:7px 10px;">Admin Signed In</span>
+          <span class="q-pill" id="frontAdminBadge" style="padding:7px 10px;">Admin</span>
           <button type="button" onclick="signOutAdmin()">Admin Logout</button>
         </div>
 
         <div class="logo-perm-box">
-          <div style="font-weight:700; font-size:0.92rem;">Website Logo Change Permission</div>
+          <div style="font-weight:700; font-size:0.9rem;">Website Logo Change Permission</div>
           <p class="muted" id="frontLogoPermText">Permission is NOT granted yet. Tap "Grant Logo Permission" to change the logo.</p>
           <div class="one-line-bar">
             <button type="button" class="primary" id="btnFrontGrantLogo" onclick="setLogoChangePermission(true)">Grant Logo Permission</button>
@@ -749,8 +859,6 @@
           </div>
         </div>
       </div>
-
-      <div class="status-box" id="frontAdminStatus">Admin sign-in required for logo changes.</div>
     </div>
   </section>
 
@@ -768,7 +876,7 @@
         <span class="q-pill" id="headerAccountBadge" style="margin:0;">Personal Account</span>
         <button type="button" id="btnTa" onclick="setUiLang('ta')" style="padding:5px 9px; font-size:0.78rem;">தமிழ்</button>
         <button type="button" id="btnEn" class="active" onclick="setUiLang('en')" style="padding:5px 9px; font-size:0.78rem;">EN</button>
-        <button type="button" onclick="reopenAccountTypeGate()" title="Front & Admin Login" style="padding:5px 9px; font-size:0.78rem;">🔒</button>
+        <button type="button" onclick="reopenAccountTypeGate()" title="Login Screen" style="padding:5px 9px; font-size:0.78rem;">🔒</button>
       </div>
     </div>
 
@@ -949,7 +1057,7 @@
         <div class="row">
           <button type="button" id="btnSwitchPersonal" class="active" onclick="selectAccountType('Personal Account', false)">Personal Account</button>
           <button type="button" id="btnSwitchBusiness" onclick="selectAccountType('Business Account', false)">Business Account</button>
-          <button type="button" onclick="reopenAccountTypeGate()">Front & Admin Login</button>
+          <button type="button" onclick="reopenAccountTypeGate()">Login Screen</button>
         </div>
       </div>
     </section>
@@ -982,6 +1090,7 @@
     const DEFAULT_LOGO_SVG = `<svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="5" width="14" height="14" rx="4" fill="#c084fc" fill-opacity="0.9"/><rect x="18" y="9" width="14" height="14" rx="5" fill="#9333ea" fill-opacity="0.95"/><rect x="10" y="18" width="14" height="14" rx="4" fill="#7e22ce"/><polygon points="15,22 20,25 15,28" fill="#ffffff"/></svg>`;
 
     let selectedAccountType = "Personal Account";
+    let signupMode = false;
     let locationVerified = false;
     let callActive = false;
     let localStream = null;
@@ -1013,33 +1122,18 @@
       }
     }
 
-    function syncFrontAdminUI() {
-      const saved = getSavedAdminAccount();
-      const formEl = document.getElementById("frontAdminForm");
-      const loggedEl = document.getElementById("frontAdminLoggedIn");
-      const statusEl = document.getElementById("frontAdminStatus");
+    function toggleLoginPasswordVisibility() {
+      const passEl = document.getElementById("loginPassInput");
+      passEl.type = passEl.type === "password" ? "text" : "password";
+    }
 
-      if (adminLoggedIn && saved) {
-        formEl.style.display = "none";
-        loggedEl.style.display = "block";
-        document.getElementById("frontAdminBadge").textContent = `Admin: ${saved.username}`;
-        document.getElementById("btnFrontChangeLogo").disabled = !logoChangePermissionGranted;
-        document.getElementById("btnFrontResetLogo").disabled = !logoChangePermissionGranted;
-        document.getElementById("btnFrontGrantLogo").classList.toggle("active", logoChangePermissionGranted);
-        document.getElementById("btnFrontRevokeLogo").classList.toggle("active", !logoChangePermissionGranted);
-        document.getElementById("frontLogoPermText").textContent = logoChangePermissionGranted
-          ? "Logo Change Permission GRANTED. You can change or reset the website logo anytime."
-          : "Permission is NOT granted yet. Tap 'Grant Logo Permission' to change the logo.";
-        statusEl.className = "status-box verified";
-        statusEl.textContent = `Admin signed in (${saved.username}). No device permissions needed.`;
-      } else {
-        formEl.style.display = "block";
-        loggedEl.style.display = "none";
-        statusEl.className = "status-box";
-        statusEl.textContent = saved
-          ? "Enter your Admin Username & Password to log in."
-          : "First-time Admin setup: enter Admin Username & Password (min 4 chars).";
-      }
+    function toggleSignupMode() {
+      signupMode = !signupMode;
+      document.getElementById("loginCardTitle").textContent = signupMode ? "Sign up" : "Log in";
+      document.getElementById("btnMainLoginSubmit").textContent = signupMode ? "Sign Up" : "Log In";
+      document.getElementById("signupFooterText").innerHTML = signupMode
+        ? `Already a user? <button type="button" class="signup-link-btn" onclick="toggleSignupMode()">Log In</button>`
+        : `Still not a user? <button type="button" class="signup-link-btn" onclick="toggleSignupMode()">Sign Up</button>`;
     }
 
     function getSavedAdminAccount() {
@@ -1052,45 +1146,93 @@
       return null;
     }
 
-    function signInFrontAdmin() {
-      const u = document.getElementById("frontAdminUser").value.trim();
-      const p = document.getElementById("frontAdminPass").value;
-      const statusEl = document.getElementById("frontAdminStatus");
-
-      if (!u || p.length < 4) {
-        statusEl.className = "status-box locked";
-        statusEl.textContent = "Enter Admin Username and Password (min 4 characters).";
-        return;
-      }
-
+    function syncAdminLogoUI() {
+      const sec = document.getElementById("adminLogoPermissionSection");
       const saved = getSavedAdminAccount();
-      if (!saved) {
-        localStorage.setItem(ADMIN_ACCOUNT_KEY, JSON.stringify({ username: u, password: p }));
-        adminLoggedIn = true;
-      } else if (saved.username === u && saved.password === p) {
-        adminLoggedIn = true;
+      if (adminLoggedIn && saved) {
+        sec.style.display = "block";
+        document.getElementById("frontAdminBadge").textContent = `Admin: ${saved.username}`;
+        document.getElementById("btnFrontChangeLogo").disabled = !logoChangePermissionGranted;
+        document.getElementById("btnFrontResetLogo").disabled = !logoChangePermissionGranted;
+        document.getElementById("btnFrontGrantLogo").classList.toggle("active", logoChangePermissionGranted);
+        document.getElementById("btnFrontRevokeLogo").classList.toggle("active", !logoChangePermissionGranted);
+        document.getElementById("frontLogoPermText").textContent = logoChangePermissionGranted
+          ? "Logo Change Permission GRANTED. You can change or reset the website logo anytime."
+          : "Permission is NOT granted yet. Tap 'Grant Logo Permission' to change the logo.";
       } else {
+        sec.style.display = "none";
+      }
+    }
+
+    function handleMainLoginSubmit() {
+      const userVal = document.getElementById("loginUserInput").value.trim();
+      const passVal = document.getElementById("loginPassInput").value;
+      const statusEl = document.getElementById("loginCardStatus");
+
+      if (!userVal || passVal.length < 4) {
         statusEl.className = "status-box locked";
-        statusEl.textContent = "Invalid Admin Username or Password.";
+        statusEl.textContent = "Enter Email Address/username and Password (min 4 characters).";
         return;
       }
 
-      document.getElementById("frontAdminPass").value = "";
-      syncFrontAdminUI();
+      const savedAdmin = getSavedAdminAccount();
+      const lowerUser = userVal.toLowerCase();
+      if (savedAdmin && savedAdmin.username.toLowerCase() === lowerUser) {
+        if (savedAdmin.password !== passVal) {
+          statusEl.className = "status-box locked";
+          statusEl.textContent = "Incorrect Admin password.";
+          return;
+        }
+        adminLoggedIn = true;
+        document.getElementById("loginPassInput").value = "";
+        syncAdminLogoUI();
+        statusEl.className = "status-box verified";
+        statusEl.textContent = `Admin signed in (${savedAdmin.username}) • ${selectedAccountType}.`;
+        return;
+      }
+
+      if (!savedAdmin && (lowerUser === "admin" || lowerUser.startsWith("admin:"))) {
+        const cleanName = lowerUser.startsWith("admin:") ? userVal.slice(6).trim() : userVal;
+        if (cleanName) {
+          localStorage.setItem(ADMIN_ACCOUNT_KEY, JSON.stringify({ username: cleanName, password: passVal }));
+          adminLoggedIn = true;
+          document.getElementById("loginPassInput").value = "";
+          syncAdminLogoUI();
+          statusEl.className = "status-box verified";
+          statusEl.textContent = `Admin account created & signed in (${cleanName}).`;
+          return;
+        }
+      }
+
+      const cleanDisplay = userVal.split("@")[0];
+      document.getElementById("displayProfileName").textContent = cleanDisplay;
+      document.getElementById("avatarInitials").textContent = cleanDisplay.charAt(0).toUpperCase();
+      document.getElementById("loginPassInput").value = "";
+      selectAccountType(selectedAccountType, true);
+    }
+
+    function quickSocialEnter(provider) {
+      const statusEl = document.getElementById("loginCardStatus");
+      statusEl.className = "status-box verified";
+      statusEl.textContent = `Continuing with ${provider} (${selectedAccountType})...`;
+      selectAccountType(selectedAccountType, true);
     }
 
     function signOutAdmin() {
       adminLoggedIn = false;
       logoChangePermissionGranted = false;
-      syncFrontAdminUI();
+      syncAdminLogoUI();
+      document.getElementById("loginCardStatus").className = "status-box";
+      document.getElementById("loginCardStatus").textContent = `Selected: ${selectedAccountType} • Admin signed out.`;
     }
 
     function setLogoChangePermission(allow) {
       if (!adminLoggedIn) return;
       logoChangePermissionGranted = Boolean(allow);
-      syncFrontAdminUI();
-      document.getElementById("frontAdminStatus").className = logoChangePermissionGranted ? "status-box verified" : "status-box";
-      document.getElementById("frontAdminStatus").textContent = logoChangePermissionGranted
+      syncAdminLogoUI();
+      const statusEl = document.getElementById("loginCardStatus");
+      statusEl.className = logoChangePermissionGranted ? "status-box verified" : "status-box";
+      statusEl.textContent = logoChangePermissionGranted
         ? "Logo change permission granted for Admin."
         : "Logo change permission revoked.";
     }
@@ -1112,8 +1254,9 @@
             localStorage.setItem(SITE_LOGO_KEY, result);
           } catch (_) {}
           applySiteLogo(result);
-          document.getElementById("frontAdminStatus").className = "status-box verified";
-          document.getElementById("frontAdminStatus").textContent = `Website logo updated (${file.name}).`;
+          const statusEl = document.getElementById("loginCardStatus");
+          statusEl.className = "status-box verified";
+          statusEl.textContent = `Website logo updated (${file.name}).`;
         }
       };
       reader.readAsDataURL(file);
@@ -1126,22 +1269,22 @@
         localStorage.removeItem(SITE_LOGO_KEY);
       } catch (_) {}
       applySiteLogo("");
-      document.getElementById("frontAdminStatus").className = "status-box verified";
-      document.getElementById("frontAdminStatus").textContent = "Website logo reset to default emblem.";
-    }
-
-    function enterHomeWithAccountType(typeName) {
-      selectAccountType(typeName, true);
+      const statusEl = document.getElementById("loginCardStatus");
+      statusEl.className = "status-box verified";
+      statusEl.textContent = "Website logo reset to default emblem.";
     }
 
     function selectAccountType(typeName, goMain) {
       selectedAccountType = typeName;
       const isBiz = typeName === "Business Account";
+      document.getElementById("pillPersonalAccount").classList.toggle("active", !isBiz);
+      document.getElementById("pillBusinessAccount").classList.toggle("active", isBiz);
       document.getElementById("headerAccountBadge").textContent = typeName;
       document.getElementById("youAccountTypeText").textContent = typeName;
       document.getElementById("btnSwitchPersonal").classList.toggle("active", !isBiz);
       document.getElementById("btnSwitchBusiness").classList.toggle("active", isBiz);
       document.getElementById("displayProfileRole").textContent = isBiz ? "Business Account • 24/7 Shop Promo" : "Digital creator";
+      document.getElementById("loginCardStatus").textContent = `Selected: ${typeName} • Enter Email/username & Password to Log In.`;
 
       if (goMain) {
         document.getElementById("accountTypeGateScreen").style.display = "none";
@@ -1155,7 +1298,7 @@
       document.getElementById("mainAppShell").style.display = "none";
       document.getElementById("mainBottomNav").style.display = "none";
       document.getElementById("accountTypeGateScreen").style.display = "flex";
-      syncFrontAdminUI();
+      syncAdminLogoUI();
     }
 
     function switchTab(tab) {
@@ -1350,7 +1493,7 @@
     }
 
     loadSavedLogo();
-    syncFrontAdminUI();
+    syncAdminLogoUI();
     renderSongsList();
   </script>
 </body>
