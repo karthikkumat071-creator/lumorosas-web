@@ -6,14 +6,15 @@
   <title>LUMORASES — lumorosas.in</title>
   <style>
     :root {
-      --bg-main: #090612;
-      --bg-card: #120c22;
-      --bg-card-soft: #1a1130;
-      --border: rgba(192, 132, 252, 0.22);
-      --purple: #9333ea;
-      --purple-light: #c084fc;
-      --text-main: #f5f3ff;
-      --text-muted: #b8aed6;
+      --bg-royal: #070410;
+      --bg-elevated: #120a24;
+      --bg-row: #180e30;
+      --border-royal: rgba(216, 180, 254, 0.24);
+      --gold-royal: #f3d285;
+      --purple-royal: #9333ea;
+      --purple-glow: #c084fc;
+      --text-main: #faf7ff;
+      --text-muted: #c2b6dc;
     }
 
     * {
@@ -24,14 +25,15 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1d0f38 0%, var(--bg-main) 68%);
+      background: radial-gradient(circle at top center, #26104a 0%, #0d071c 45%, var(--bg-royal) 100%);
       color: var(--text-main);
       min-height: 100vh;
       padding: 0 0 128px;
     }
 
+    /* FRONT LOGIN SCREEN */
     .account-gate-wrap {
-      max-width: 440px;
+      max-width: 430px;
       margin: 22px auto;
       padding: 0 14px;
       display: flex;
@@ -40,21 +42,42 @@
     }
 
     .login-card-box {
-      background: linear-gradient(180deg, rgba(26, 17, 48, 0.96), rgba(16, 11, 31, 0.99));
-      border: 1px solid rgba(192, 132, 252, 0.28);
-      border-radius: 22px;
+      background: linear-gradient(175deg, rgba(28, 15, 54, 0.96), rgba(13, 8, 26, 0.99));
+      border: 1px solid rgba(243, 210, 133, 0.32);
+      border-radius: 24px;
       padding: 20px 18px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .royal-brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .site-logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: rgba(147, 51, 234, 0.24);
+      border: 1px solid rgba(243, 210, 133, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
     .top-account-switcher {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: rgba(9, 6, 18, 0.85);
+      gap: 6px;
+      background: rgba(7, 4, 16, 0.9);
       padding: 5px;
       border-radius: 14px;
-      border: 1px solid rgba(192, 132, 252, 0.24);
+      border: 1px solid rgba(216, 180, 254, 0.24);
       margin-bottom: 14px;
     }
 
@@ -62,16 +85,18 @@
       border: none;
       border-radius: 10px;
       padding: 8px 10px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
       background: transparent;
       color: var(--text-muted);
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .acct-pill-btn.active {
-      background: linear-gradient(135deg, var(--purple), #7e22ce);
+      background: linear-gradient(135deg, #9333ea, #6b21a8);
       color: #ffffff;
+      border: 1px solid rgba(243, 210, 133, 0.45);
     }
 
     .login-heading {
@@ -90,7 +115,7 @@
       width: 100%;
       background: transparent !important;
       border: none !important;
-      border-bottom: 1.5px solid rgba(192, 132, 252, 0.42) !important;
+      border-bottom: 1.5px solid rgba(216, 180, 254, 0.42) !important;
       border-radius: 0 !important;
       padding: 10px 36px 8px 2px !important;
       font-size: 0.94rem;
@@ -99,7 +124,7 @@
     }
 
     .line-input:focus {
-      border-bottom-color: var(--purple-light) !important;
+      border-bottom-color: var(--gold-royal) !important;
     }
 
     .pass-wrap {
@@ -117,6 +142,7 @@
       padding: 4px 6px !important;
       font-size: 0.92rem;
       color: var(--text-muted);
+      cursor: pointer;
     }
 
     .login-submit-btn {
@@ -124,29 +150,29 @@
       margin-top: 6px;
       padding: 12px 16px;
       border-radius: 999px;
-      border: none;
+      border: 1px solid rgba(243, 210, 133, 0.5);
       background: linear-gradient(135deg, #a855f7, #7e22ce);
       color: #ffffff;
       font-size: 0.98rem;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(147, 51, 234, 0.35);
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(147, 51, 234, 0.38);
     }
 
-    /* Demo Video Call Box on Login Page */
     .demo-call-box {
       margin-top: 14px;
       padding: 12px;
       border-radius: 16px;
-      background: rgba(9, 6, 18, 0.85);
-      border: 1px solid rgba(192, 132, 252, 0.34);
+      background: rgba(9, 5, 20, 0.88);
+      border: 1px solid rgba(216, 180, 254, 0.28);
     }
 
     .demo-video-frame {
       margin-top: 10px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(88, 28, 135, 0.55), rgba(18, 12, 34, 0.96));
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      padding: 14px 12px;
+      background: linear-gradient(135deg, rgba(107, 33, 168, 0.42), rgba(18, 10, 36, 0.96));
+      border: 1px solid rgba(243, 210, 133, 0.3);
+      padding: 13px 12px;
       text-align: center;
     }
 
@@ -154,7 +180,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 16px 0 11px;
+      margin: 15px 0 11px;
       color: var(--text-muted);
       font-size: 0.8rem;
     }
@@ -164,7 +190,7 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: rgba(192, 132, 252, 0.22);
+      background: rgba(216, 180, 254, 0.22);
     }
 
     .social-quick-row {
@@ -177,14 +203,15 @@
     .social-sq-btn {
       width: 44px;
       height: 44px;
-      border-radius: 10px;
-      border: 1px solid rgba(192, 132, 252, 0.32);
-      background: rgba(9, 6, 18, 0.85);
+      border-radius: 11px;
+      border: 1px solid rgba(216, 180, 254, 0.32);
+      background: rgba(9, 5, 20, 0.9);
       font-weight: 800;
       font-size: 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
     }
 
     .signup-footer-text {
@@ -197,24 +224,209 @@
       background: transparent !important;
       border: none !important;
       padding: 0 2px !important;
-      color: var(--purple-light) !important;
+      color: var(--gold-royal) !important;
       font-weight: 700;
       text-decoration: underline;
       font-size: 0.84rem;
+      cursor: pointer;
     }
 
-    /* Post-Login Messenger + Call Screen (Screenshot Style) */
+    /* ROYAL MAIN SHELL (SCREENSHOT GROUPED MENU STYLE) */
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 10px 14px 0;
+    }
+
+    .royal-top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 2px;
+    }
+
+    .royal-circle-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(24, 14, 48, 0.92);
+      border: 1px solid var(--border-royal);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .royal-header-center {
+      flex: 1;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .royal-header-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .royal-header-sub {
+      font-size: 0.72rem;
+      color: var(--gold-royal);
+    }
+
+    .royal-pill-cluster {
+      display: flex;
+      align-items: center;
+      background: rgba(24, 14, 48, 0.92);
+      border: 1px solid var(--border-royal);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .royal-pill-btn {
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .royal-search-input {
+      width: 100%;
+      background: rgba(24, 14, 48, 0.88);
+      border: 1px solid var(--border-royal);
+      border-radius: 14px;
+      padding: 9px 13px;
+      color: #ffffff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .royal-group-card {
+      background: linear-gradient(180deg, rgba(25, 14, 50, 0.95), rgba(16, 9, 34, 0.98));
+      border: 1px solid var(--border-royal);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .royal-menu-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(216, 180, 254, 0.12);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #ffffff;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .royal-menu-row:last-child {
+      border-bottom: none;
+    }
+
+    .royal-menu-row:hover {
+      background: rgba(147, 51, 234, 0.16);
+    }
+
+    .royal-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .royal-row-icon {
+      width: 24px;
+      text-align: center;
+      font-size: 1rem;
+      color: var(--gold-royal);
+      flex-shrink: 0;
+    }
+
+    .royal-row-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .royal-row-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .royal-chevron {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .royal-panel-box {
+      background: linear-gradient(180deg, rgba(25, 14, 50, 0.96), rgba(15, 9, 31, 0.99));
+      border: 1px solid rgba(243, 210, 133, 0.34);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    }
+
+    .royal-also-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 12px 14px 14px;
+    }
+
+    .royal-mini-tile {
+      background: rgba(9, 5, 20, 0.85);
+      border: 1px solid rgba(216, 180, 254, 0.22);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .royal-mini-tile span {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .royal-mini-tile small {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* MESSENGER + CALL SCREEN */
     .messenger-phone-shell {
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(192, 132, 252, 0.32);
+      border: 1px solid rgba(243, 210, 133, 0.35);
       background: #efeae2;
       color: #111b21;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
     }
 
     .messenger-top-bar {
-      background: linear-gradient(135deg, #6b21a8, #4c1d95);
+      background: linear-gradient(135deg, #581c87, #3b0764);
       color: #ffffff;
       padding: 10px 12px;
       display: flex;
@@ -236,18 +448,20 @@
       color: #ffffff !important;
       padding: 4px 6px !important;
       font-size: 1rem;
+      cursor: pointer;
     }
 
     .messenger-avatar {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(243, 210, 133, 0.24);
+      border: 1px solid rgba(243, 210, 133, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       flex-shrink: 0;
     }
 
@@ -261,7 +475,7 @@
 
     .messenger-peer-sub {
       font-size: 0.7rem;
-      opacity: 0.88;
+      color: #f3d285;
     }
 
     .messenger-call-actions {
@@ -273,19 +487,20 @@
 
     .messenger-call-btn {
       background: rgba(255, 255, 255, 0.16) !important;
-      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      border: 1px solid rgba(243, 210, 133, 0.35) !important;
       color: #ffffff !important;
       border-radius: 10px !important;
       padding: 6px 9px !important;
       font-size: 0.88rem;
+      cursor: pointer;
     }
 
     .messenger-live-call-banner {
       display: none;
-      background: #140c29;
+      background: #140b29;
       color: #ffffff;
       padding: 12px;
-      border-bottom: 1px solid rgba(192, 132, 252, 0.35);
+      border-bottom: 1px solid rgba(243, 210, 133, 0.35);
       text-align: center;
     }
 
@@ -360,369 +575,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-    }
-
-    .app {
-      max-width: 680px;
-      margin: 0 auto;
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .card {
-      background: linear-gradient(180deg, rgba(26, 17, 48, 0.95), rgba(18, 12, 34, 0.99));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    .profile-shell {
-      background: linear-gradient(180deg, rgba(26, 17, 48, 0.96), rgba(14, 9, 28, 0.99));
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
-    }
-
-    .top-bar-overlay {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 14px;
-      background: rgba(9, 6, 18, 0.78);
-      border-bottom: 1px solid rgba(192, 132, 252, 0.16);
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .site-logo-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(147, 51, 234, 0.22);
-      border: 1px solid rgba(192, 132, 252, 0.48);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .brand-mini strong {
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-    }
-
-    .brand-mini span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--purple-light);
-    }
-
-    .top-bar-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .cover-wrap {
-      position: relative;
-      width: 100%;
-      height: 225px;
-      background: linear-gradient(135deg, #2e1065, #581c87, #1e1b4b);
-      overflow: hidden;
-    }
-
-    .cover-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cover-edit-btn {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(18, 12, 34, 0.88);
-      border: 1px solid rgba(192, 132, 252, 0.5);
-      color: #ffffff;
-      font-size: 0.95rem;
-    }
-
-    .avatar-center-block {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: -68px;
-      padding: 0 16px;
-      text-align: center;
-    }
-
-    .thought-bubble {
-      background: rgba(24, 15, 44, 0.96);
-      color: #f5f3ff;
-      border: 1px solid rgba(192, 132, 252, 0.55);
-      border-radius: 16px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      margin-bottom: 8px;
       cursor: pointer;
-      max-width: 260px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .avatar-ring-wrap {
-      position: relative;
-      width: 128px;
-      height: 128px;
-    }
-
-    .avatar-circle {
-      width: 128px;
-      height: 128px;
-      border-radius: 50%;
-      border: 4px solid var(--bg-card);
-      background: linear-gradient(135deg, var(--purple), #4c1d95);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      font-weight: 700;
-      color: #ffffff;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
-    }
-
-    .avatar-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .avatar-cam-btn {
-      position: absolute;
-      right: 2px;
-      bottom: 2px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #241642;
-      border: 2px solid var(--bg-card);
-      color: #ffffff;
-      font-size: 0.9rem;
-    }
-
-    .profile-name {
-      margin-top: 10px;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .profile-role {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .profile-stats {
-      margin-top: 6px;
-      font-size: 0.9rem;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .profile-stats span {
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    .profile-link {
-      margin-top: 6px;
-      font-size: 0.86rem;
-      color: var(--purple-light);
-      word-break: break-all;
-      cursor: pointer;
-    }
-
-    .action-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 14px 16px 4px;
-    }
-
-    .btn-dashboard {
-      background: linear-gradient(135deg, var(--purple), #7e22ce);
-      color: #ffffff;
-      border: 1px solid rgba(192, 132, 252, 0.55);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .btn-create {
-      background: var(--bg-card-soft);
-      color: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .subfilter-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 10px 16px 2px;
-    }
-
-    .subfilter-chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .subfilter-chip.active {
-      background: rgba(147, 51, 234, 0.25);
-      border-color: rgba(192, 132, 252, 0.45);
-      color: #ffffff;
-    }
-
-    button, select, input[type="text"], input[type="password"] {
-      font-family: inherit;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      padding: 9px 13px;
-      font-size: 0.9rem;
-      color: var(--text-main);
-      background: var(--bg-card-soft);
-    }
-
-    button, select {
-      cursor: pointer;
-    }
-
-    input[type="text"], input[type="password"] {
-      flex: 1;
-      min-width: 140px;
-      outline: none;
-    }
-
-    input[type="text"]:focus, input[type="password"]:focus {
-      border-color: var(--purple-light);
-    }
-
-    button.primary {
-      background: linear-gradient(135deg, var(--purple), #7e22ce);
-      border-color: rgba(192, 132, 252, 0.55);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    button.active {
-      background: var(--purple);
-      border-color: var(--purple-light);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    button:disabled, input:disabled, select:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .glance-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      margin-top: 10px;
-    }
-
-    .glance-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--text-main);
-    }
-
-    .glance-ico {
-      width: 24px;
-      text-align: center;
-      color: var(--purple-light);
-      font-size: 1rem;
-    }
-
-    .friends-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .friend-tile {
-      border-radius: 12px;
-      background: rgba(9, 6, 18, 0.82);
-      border: 1px solid rgba(192, 132, 252, 0.22);
-      padding: 8px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .friend-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      margin: 0 auto 6px;
-      background: linear-gradient(135deg, var(--purple), #4c1d95);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .friend-name {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .tab-page {
@@ -733,23 +586,62 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding: 0 12px;
+    }
+
+    button, select, input[type="text"], input[type="password"] {
+      font-family: inherit;
+      border-radius: 12px;
+      border: 1px solid var(--border-royal);
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      background: var(--bg-row);
+    }
+
+    button, select {
+      cursor: pointer;
+    }
+
+    input[type="text"], input[type="password"] {
+      flex: 1;
+      min-width: 130px;
+      outline: none;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #9333ea, #6b21a8);
+      border-color: rgba(243, 210, 133, 0.45);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    button.active {
+      background: #7e22ce;
+      border-color: var(--gold-royal);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     h2 {
-      font-size: 1.12rem;
-      margin-bottom: 5px;
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+      color: #ffffff;
     }
 
     .muted {
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       line-height: 1.45;
     }
 
     .row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-top: 10px;
       align-items: center;
@@ -775,11 +667,11 @@
       display: inline-block;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      background: rgba(147, 51, 234, 0.22);
-      border: 1px solid rgba(192, 132, 252, 0.4);
-      color: var(--purple-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(147, 51, 234, 0.24);
+      border: 1px solid rgba(243, 210, 133, 0.42);
+      color: var(--gold-royal);
       margin-bottom: 8px;
     }
 
@@ -789,9 +681,9 @@
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
-      background: rgba(147, 51, 234, 0.28);
-      border: 1px solid rgba(192, 132, 252, 0.45);
-      color: #f3e8ff;
+      background: rgba(147, 51, 234, 0.3);
+      border: 1px solid rgba(243, 210, 133, 0.42);
+      color: #faf7ff;
       width: fit-content;
     }
 
@@ -799,19 +691,19 @@
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 12px;
-      background: rgba(9, 6, 18, 0.72);
-      border: 1px dashed rgba(192, 132, 252, 0.3);
-      font-size: 0.84rem;
+      background: rgba(9, 5, 20, 0.78);
+      border: 1px dashed rgba(216, 180, 254, 0.3);
+      font-size: 0.82rem;
       color: var(--text-main);
     }
 
     .status-box.locked {
-      border-color: rgba(251, 191, 36, 0.5);
+      border-color: rgba(251, 191, 36, 0.55);
       color: #fde68a;
     }
 
     .status-box.verified {
-      border-color: rgba(52, 211, 153, 0.5);
+      border-color: rgba(52, 211, 153, 0.55);
       color: #a7f3d0;
     }
 
@@ -820,7 +712,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 340px;
+      max-height: 300px;
       overflow-y: auto;
     }
 
@@ -831,15 +723,15 @@
       gap: 10px;
       padding: 10px 12px;
       border-radius: 12px;
-      background: rgba(9, 6, 18, 0.78);
-      border: 1px solid rgba(192, 132, 252, 0.22);
+      background: rgba(9, 5, 20, 0.82);
+      border: 1px solid rgba(216, 180, 254, 0.2);
     }
 
     .promo-card {
       padding: 12px;
       border-radius: 12px;
-      background: rgba(9, 6, 18, 0.78);
-      border: 1px solid rgba(192, 132, 252, 0.3);
+      background: rgba(9, 5, 20, 0.82);
+      border: 1px solid rgba(243, 210, 133, 0.32);
       margin-top: 10px;
     }
 
@@ -847,8 +739,8 @@
       margin-top: 12px;
       padding: 12px;
       border-radius: 12px;
-      background: rgba(9, 6, 18, 0.82);
-      border: 1px solid rgba(192, 132, 252, 0.32);
+      background: rgba(9, 5, 20, 0.86);
+      border: 1px solid rgba(243, 210, 133, 0.34);
     }
 
     .bottom-nav {
@@ -856,9 +748,9 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(18, 12, 34, 0.97);
-      border-top: 1px solid rgba(192, 132, 252, 0.25);
-      backdrop-filter: blur(10px);
+      background: rgba(16, 9, 34, 0.97);
+      border-top: 1px solid rgba(243, 210, 133, 0.28);
+      backdrop-filter: blur(12px);
       display: none;
       justify-content: space-around;
       padding: 8px 4px 10px;
@@ -867,7 +759,7 @@
 
     .nav-btn {
       flex: 1;
-      max-width: 110px;
+      max-width: 112px;
       background: transparent;
       border: none;
       border-radius: 12px;
@@ -881,8 +773,8 @@
     }
 
     .nav-btn.active-tab {
-      background: rgba(147, 51, 234, 0.25);
-      color: #ffffff;
+      background: rgba(147, 51, 234, 0.28);
+      color: var(--gold-royal);
       font-weight: 700;
     }
   </style>
@@ -890,14 +782,14 @@
 <body>
   <input type="file" id="logoUploadInput" accept="image/*" style="display:none;" onchange="handleLogoFileUpload(event)" />
 
-  <!-- FRONT SCREEN: Personal / Business Account + Clean Log In Card + Demo Video Call -->
+  <!-- FRONT SCREEN: Personal / Business Account + Royal Log In + Demo Video Call -->
   <section class="account-gate-wrap" id="accountTypeGateScreen">
     <div class="login-card-box">
-      <div class="brand-row" style="justify-content:center; margin-bottom:12px;">
+      <div class="royal-brand-header">
         <div class="site-logo-box" id="gateLogoBox"></div>
         <div>
-          <strong style="font-size:1.05rem;">LUMORASES</strong>
-          <div class="muted" style="font-size:0.74rem;">lumorosas.in</div>
+          <strong style="font-size:1.08rem; letter-spacing:0.04em;">LUMORASES</strong>
+          <div class="muted" style="font-size:0.74rem; color:#f3d285;">lumorosas.in • Royal Edition</div>
         </div>
       </div>
 
@@ -929,9 +821,9 @@
           <button type="button" style="padding:5px 10px; font-size:0.76rem;" onclick="toggleDemoCallPreview()">Demo Video Call</button>
         </div>
         <div class="demo-video-frame" id="loginDemoVideoFrame">
-          <div style="font-weight:700; font-size:0.9rem;">Demo Video Call Preview</div>
-          <div class="muted" style="font-size:0.78rem; margin-top:4px;" id="demoCallStatusText">Tap "Demo Video Call" to test live camera preview before login.</div>
-          <video id="demoCallVideo" autoplay muted playsinline style="display:none; width:100%; max-height:150px; border-radius:10px; margin-top:8px; object-fit:cover;"></video>
+          <div style="font-weight:700; font-size:0.88rem;">Royal Demo Video Call</div>
+          <div class="muted" style="font-size:0.76rem; margin-top:4px;" id="demoCallStatusText">Tap "Demo Video Call" to test live camera preview before login.</div>
+          <video id="demoCallVideo" autoplay muted playsinline style="display:none; width:100%; max-height:145px; border-radius:10px; margin-top:8px; object-fit:cover;"></video>
         </div>
       </div>
 
@@ -971,120 +863,176 @@
     </div>
   </section>
 
-  <!-- MAIN APP (AFTER LOGIN) -->
+  <!-- ROYAL POST-LOGIN INTERFACE -->
   <div class="app" id="mainAppShell">
-    <div class="top-bar-overlay">
-      <div class="brand-row">
-        <div class="site-logo-box" id="headerLogoBox"></div>
-        <div class="brand-mini">
-          <strong>LUMORASES</strong>
-          <span id="topSubStatus">lumorosas.in • Profile & Home</span>
-        </div>
+    <div class="royal-top-nav">
+      <button type="button" class="royal-circle-icon" onclick="toggleRoyalSearch()" title="Search">🔍</button>
+      <div class="royal-header-center">
+        <div class="royal-header-name" id="royalHeaderName">Karthik</div>
+        <div class="royal-header-sub" id="royalHeaderSub">Personal Account • lumorosas.in</div>
       </div>
-      <div class="top-bar-actions">
-        <span class="q-pill" id="headerAccountBadge" style="margin:0;">Personal Account</span>
-        <button type="button" id="btnTa" onclick="setUiLang('ta')" style="padding:5px 9px; font-size:0.78rem;">தமிழ்</button>
-        <button type="button" id="btnEn" class="active" onclick="setUiLang('en')" style="padding:5px 9px; font-size:0.78rem;">EN</button>
-        <button type="button" onclick="reopenAccountTypeGate()" title="Login Screen" style="padding:5px 9px; font-size:0.78rem;">🔒</button>
+      <div class="royal-pill-cluster">
+        <button type="button" class="royal-pill-btn" onclick="openRoyalDetail('qr')" title="QR Pass">▦</button>
+        <button type="button" class="royal-pill-btn" onclick="openRoyalDetail('account')" title="Edit Profile">✎</button>
       </div>
     </div>
 
-    <!-- PROFILE HEADER SECTION -->
-    <header class="profile-shell">
-      <input type="file" id="coverFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'cover')" />
-      <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'avatar')" />
+    <input type="text" class="royal-search-input" id="royalSearchBox" placeholder="Search Account, Privacy, Chats, Songs, Shops..." style="display:none;" oninput="filterRoyalMenu()" />
 
-      <div class="cover-wrap">
-        <img id="coverImgPreview" src="" alt="Cover Photo" style="display:none;" />
-        <button type="button" class="cover-edit-btn" onclick="document.getElementById('coverFileInput').click()" title="Change Cover Photo">✎</button>
-      </div>
-
-      <div class="avatar-center-block">
-        <div class="thought-bubble" id="thoughtBubbleText" onclick="editThoughtBubble()">What's on your mind?</div>
-
-        <div class="avatar-ring-wrap">
-          <div class="avatar-circle" id="avatarCircle">
-            <img id="avatarImgPreview" src="" alt="Profile Photo" style="display:none;" />
-            <span id="avatarInitials">K</span>
-          </div>
-          <button type="button" class="avatar-cam-btn" onclick="document.getElementById('avatarFileInput').click()" title="Change Profile Photo">📷</button>
-        </div>
-
-        <div class="profile-name" id="displayProfileName">Karthik</div>
-        <div class="profile-role" id="displayProfileRole">Digital creator</div>
-        <div class="profile-stats">3K <span>followers ·</span> 52 <span>following</span></div>
-        <div class="profile-link" id="displayProfileLink" onclick="switchTab('shops')">https://www.lumorosas.in/karthik</div>
-      </div>
-
-      <div class="action-btn-row">
-        <button type="button" class="btn-dashboard" onclick="switchTab('shops')">📊 Dashboard</button>
-        <button type="button" class="btn-create" onclick="switchTab('songs')">+ Create</button>
-      </div>
-
-      <div class="subfilter-bar">
-        <button type="button" class="subfilter-chip active" id="sub-all" onclick="selectSubTab('all')">All</button>
-        <button type="button" class="subfilter-chip" id="sub-reels" onclick="selectSubTab('reels')">Reels</button>
-        <button type="button" class="subfilter-chip" id="sub-photos" onclick="selectSubTab('photos')">Photos</button>
-        <button type="button" class="subfilter-chip" id="sub-memories" onclick="selectSubTab('memories')">Memories</button>
-        <button type="button" class="subfilter-chip" id="sub-events" onclick="selectSubTab('events')">Events</button>
-      </div>
-    </header>
-
-    <!-- TAB 1: HOME / PROFILE AT A GLANCE & FRIENDS -->
+    <!-- TAB 1: ROYAL GROUPED MENU (SCREENSHOT CLEAN LAYOUT) -->
     <main class="tab-page active-page" id="tab-home">
-      <section class="card">
+      <div class="royal-group-card" id="royalMenuGroup1">
+        <button type="button" class="royal-menu-row" data-keywords="account profile personal business" onclick="openRoyalDetail('account')">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">🔑</span>
+            <div>
+              <div class="royal-row-title">Account</div>
+              <div class="royal-row-desc" id="royalAccountDesc">Personal Account • Profile & details</div>
+            </div>
+          </div>
+          <span class="royal-chevron">›</span>
+        </button>
+
+        <button type="button" class="royal-menu-row" data-keywords="privacy security lock" onclick="openRoyalDetail('privacy')">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">🔒</span>
+            <div>
+              <div class="royal-row-title">Privacy</div>
+              <div class="royal-row-desc">Profile visibility & login gate</div>
+            </div>
+          </div>
+          <span class="royal-chevron">›</span>
+        </button>
+
+        <button type="button" class="royal-menu-row" data-keywords="chats messages video voice call" onclick="switchTab('calls')">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">💬</span>
+            <div>
+              <div class="royal-row-title">Chats & Calls</div>
+              <div class="royal-row-desc">Instant messages, voice note, video & voice call</div>
+            </div>
+          </div>
+          <span class="royal-chevron">›</span>
+        </button>
+
+        <button type="button" class="royal-menu-row" data-keywords="appearance royal theme tamil english logo" onclick="openRoyalDetail('appearance')">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">🎨</span>
+            <div>
+              <div class="royal-row-title">Appearance</div>
+              <div class="royal-row-desc">Royal Black & Gold • EN / தமிழ்</div>
+            </div>
+          </div>
+          <span class="royal-chevron">›</span>
+        </button>
+
+        <button type="button" class="royal-menu-row" data-keywords="notifications alerts" onclick="openRoyalDetail('notifications')">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">🔔</span>
+            <div>
+              <div class="royal-row-title">Notifications</div>
+              <div class="royal-row-desc">Call rings, song updates & shop alerts</div>
+            </div>
+          </div>
+          <span class="royal-chevron">›</span>
+        </button>
+
+        <button type="button" class="royal-menu-row" data-keywords="storage data media" onclick="openRoyalDetail('storage')">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">⇅</span>
+            <div>
+              <div class="royal-row-title">Storage and data</div>
+              <div class="royal-row-desc">Media saving & network preferences</div>
+            </div>
+          </div>
+          <span class="royal-chevron">›</span>
+        </button>
+
+        <button type="button" class="royal-menu-row" data-keywords="parental controls safety" onclick="openRoyalDetail('parental')">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">🛡️</span>
+            <div>
+              <div class="royal-row-title">Parental controls</div>
+              <div class="royal-row-desc">Screen & content safety preferences</div>
+            </div>
+          </div>
+          <span class="royal-chevron">›</span>
+        </button>
+      </div>
+
+      <div class="royal-group-card">
+        <button type="button" class="royal-menu-row" data-keywords="help feedback support" onclick="openRoyalDetail('help')">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">❓</span>
+            <div>
+              <div class="royal-row-title">Help and feedback</div>
+              <div class="royal-row-desc">lumorosas.in guide & support</div>
+            </div>
+          </div>
+          <span class="royal-chevron">›</span>
+        </button>
+
+        <button type="button" class="royal-menu-row" data-keywords="invite friend share" onclick="openRoyalDetail('invite')">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">♡</span>
+            <div>
+              <div class="royal-row-title">Invite a friend</div>
+              <div class="royal-row-desc">Share lumorosas.in link</div>
+            </div>
+          </div>
+          <span class="royal-chevron">›</span>
+        </button>
+      </div>
+
+      <div class="royal-group-card">
+        <button type="button" class="royal-menu-row" onclick="switchTab('shops')">
+          <div class="royal-row-left">
+            <span class="royal-row-icon">👑</span>
+            <div>
+              <div class="royal-row-title">LUMORASES Business Centre</div>
+              <div class="royal-row-desc">24/7 Shop Promotion • ₹299/month (first 3 months)</div>
+            </div>
+          </div>
+          <span class="royal-chevron">›</span>
+        </button>
+      </div>
+
+      <div class="royal-group-card">
+        <div style="padding:12px 15px 4px; font-size:0.78rem; color:var(--text-muted); font-weight:600;">Also from LUMORASES</div>
+        <div class="royal-also-grid">
+          <div class="royal-mini-tile" onclick="switchTab('calls')">
+            <span>📹</span>
+            <small>Video Call</small>
+          </div>
+          <div class="royal-mini-tile" onclick="switchTab('songs')">
+            <span>🎵</span>
+            <small>Songs</small>
+          </div>
+          <div class="royal-mini-tile" onclick="switchTab('shops')">
+            <span>🏪</span>
+            <small>₹299 Shops</small>
+          </div>
+          <div class="royal-mini-tile" onclick="reopenAccountTypeGate()">
+            <span>🔒</span>
+            <small>Login</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Panel Shown Only When a Menu Row Is Tapped -->
+      <div class="royal-panel-box" id="royalDetailPanel" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <h2 id="glanceHeading" style="margin:0;">At a glance</h2>
-          <button type="button" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleProfileEditor()">Edit Info</button>
+          <strong id="royalDetailTitle" style="font-size:0.98rem;">Account</strong>
+          <button type="button" style="padding:4px 10px; font-size:0.76rem;" onclick="document.getElementById('royalDetailPanel').style.display='none'">Close</button>
         </div>
-
-        <div class="glance-list">
-          <div class="glance-item"><span class="glance-ico">📍</span><span>Lives in <strong id="infoLivesIn">Tiruvannamalai</strong></span></div>
-          <div class="glance-item"><span class="glance-ico">🏠</span><span>From <strong id="infoFrom">Tiruvannamalai</strong></span></div>
-          <div class="glance-item"><span class="glance-ico">🎂</span><span>Born <strong id="infoBorn">17 August 1999</strong></span></div>
-          <div class="glance-item"><span class="glance-ico">💼</span><span id="infoWork">Digital creator • LUMORASES</span></div>
-          <div class="glance-item"><span class="glance-ico">🎓</span><span id="infoStudy">REX College & Creative Studio</span></div>
-        </div>
-
-        <div id="profileEditorBox" style="display:none; margin-top:12px;">
-          <div class="row">
-            <input type="text" id="editNameInput" placeholder="Display name..." />
-            <input type="text" id="editRoleInput" placeholder="Role / Category..." />
-          </div>
-          <div class="row">
-            <input type="text" id="editCityInput" placeholder="Lives in / From city..." />
-            <input type="text" id="editLinkInput" placeholder="Profile / Instagram / Shop link..." />
-            <button type="button" class="primary" onclick="saveProfileEdits()">Save</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h2 style="margin:0;">Friends</h2>
-          <span class="q-pill" id="gateStatusPill">Call Ready</span>
-        </div>
-        <div class="friends-grid">
-          <div class="friend-tile" onclick="switchTab('calls')">
-            <div class="friend-avatar">LI</div>
-            <div class="friend-name">Lorem Ipsum</div>
-          </div>
-          <div class="friend-tile" onclick="switchTab('calls')">
-            <div class="friend-avatar">📹</div>
-            <div class="friend-name">Video Call</div>
-          </div>
-          <div class="friend-tile" onclick="switchTab('songs')">
-            <div class="friend-avatar">🎵</div>
-            <div class="friend-name">New Songs</div>
-          </div>
-        </div>
-      </section>
+        <div id="royalDetailBody" style="margin-top:10px;"></div>
+      </div>
     </main>
 
     <!-- TAB 2: SONGS -->
     <section class="tab-page" id="tab-songs">
-      <div class="card">
-        <span class="badge">SONGS CATALOG • AUTO NEW RELEASES</span>
+      <div class="royal-panel-box">
+        <span class="badge">ROYAL SONGS CATALOG</span>
         <h2>Songs List</h2>
         <p class="muted">Add newly released songs anytime so they appear right away in the list.</p>
         <div class="row">
@@ -1096,7 +1044,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: POST-LOGIN CALL & CHAT SCREEN (MATCHING SCREENSHOT) -->
+    <!-- TAB 3: POST-LOGIN CALL & CHAT SCREEN -->
     <section class="tab-page" id="tab-calls">
       <div class="messenger-phone-shell">
         <div class="messenger-top-bar">
@@ -1117,7 +1065,7 @@
 
         <div class="messenger-live-call-banner" id="postLoginCallBanner">
           <div style="font-weight:700; font-size:0.9rem;" id="postLoginCallTitle">Video Call Connected</div>
-          <div style="font-size:0.78rem; color:#d8b4fe; margin-top:2px;" id="postLoginCallTimer">00:08 • Captions ON</div>
+          <div style="font-size:0.78rem; color:#f3d285; margin-top:2px;" id="postLoginCallTimer">00:08 • Captions ON</div>
           <video id="postLoginLocalVideo" autoplay muted playsinline style="display:none; width:100%; max-height:150px; border-radius:10px; margin-top:8px; object-fit:cover;"></video>
           <button type="button" style="margin-top:8px; padding:6px 14px; font-size:0.78rem; background:#dc2626; border:none; color:#fff;" onclick="endPostLoginCall()">End Call</button>
         </div>
@@ -1149,9 +1097,9 @@
       </div>
     </section>
 
-    <!-- TAB 4: SHOPS & ACCOUNT TYPE -->
+    <!-- TAB 4: 24/7 SHOP PROMOTION -->
     <section class="tab-page" id="tab-shops">
-      <div class="card">
+      <div class="royal-panel-box">
         <span class="badge">24/7 SHOP PROMOTION • ₹299/MONTH (FIRST 3 MONTHS)</span>
         <h2>Shop Promotion Ads</h2>
         <p class="muted">24/7 promotion at ₹299/month for the first 3 months on LUMORASES.</p>
@@ -1163,20 +1111,9 @@
         <div id="shopPromoList">
           <div class="promo-card">
             <span class="q-pill">24/7 ACTIVE • ₹299/MO (FIRST 3 MONTHS)</span>
-            <div style="font-weight:700; margin-top:6px;">Lumoroses Local Mart</div>
+            <div style="font-weight:700; margin-top:6px;">Lumoroses Royal Mart</div>
             <div class="muted">24/7 shop spotlight offer active.</div>
           </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="badge">ACCOUNT TYPE</span>
-        <h2>Personal or Business Account</h2>
-        <p class="muted">Current: <strong id="youAccountTypeText">Personal Account</strong></p>
-        <div class="row">
-          <button type="button" id="btnSwitchPersonal" class="active" onclick="selectAccountType('Personal Account', false)">Personal Account</button>
-          <button type="button" id="btnSwitchBusiness" onclick="selectAccountType('Business Account', false)">Business Account</button>
-          <button type="button" onclick="reopenAccountTypeGate()">Login Screen</button>
         </div>
       </div>
     </section>
@@ -1185,16 +1122,16 @@
   <!-- Bottom Navigation -->
   <nav class="bottom-nav" id="mainBottomNav">
     <button type="button" class="nav-btn active-tab" id="nav-home" onclick="switchTab('home')">
-      <span>👤</span>
-      <span>Profile</span>
-    </button>
-    <button type="button" class="nav-btn" id="nav-songs" onclick="switchTab('songs')">
-      <span>🎵</span>
-      <span>Songs</span>
+      <span>👑</span>
+      <span>Menu</span>
     </button>
     <button type="button" class="nav-btn" id="nav-calls" onclick="switchTab('calls')">
       <span>📹</span>
       <span>Chat & Call</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-songs" onclick="switchTab('songs')">
+      <span>🎵</span>
+      <span>Songs</span>
     </button>
     <button type="button" class="nav-btn" id="nav-shops" onclick="switchTab('shops')">
       <span>🏪</span>
@@ -1205,9 +1142,10 @@
   <script>
     const ADMIN_ACCOUNT_KEY = "lumorases_admin_only_account_v1";
     const SITE_LOGO_KEY = "lumorases_site_custom_logo_v1";
-    const DEFAULT_LOGO_SVG = `<svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="5" width="14" height="14" rx="4" fill="#c084fc" fill-opacity="0.9"/><rect x="18" y="9" width="14" height="14" rx="5" fill="#9333ea" fill-opacity="0.95"/><rect x="10" y="18" width="14" height="14" rx="4" fill="#7e22ce"/><polygon points="15,22 20,25 15,28" fill="#ffffff"/></svg>`;
+    const DEFAULT_LOGO_SVG = `<svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="5" width="14" height="14" rx="4" fill="#f3d285" fill-opacity="0.9"/><rect x="18" y="9" width="14" height="14" rx="5" fill="#9333ea" fill-opacity="0.95"/><rect x="10" y="18" width="14" height="14" rx="4" fill="#6b21a8"/><polygon points="15,22 20,25 15,28" fill="#ffffff"/></svg>`;
 
     let selectedAccountType = "Personal Account";
+    let profileDisplayName = "Karthik";
     let signupMode = false;
     let adminLoggedIn = false;
     let logoChangePermissionGranted = false;
@@ -1234,7 +1172,6 @@
       const markup = dataUrl
         ? `<img src="${dataUrl}" alt="Site Logo" style="display:block; width:100%; height:100%; object-fit:cover;" />`
         : DEFAULT_LOGO_SVG;
-      document.getElementById("headerLogoBox").innerHTML = markup;
       document.getElementById("gateLogoBox").innerHTML = markup;
     }
 
@@ -1360,9 +1297,8 @@
       }
 
       stopDemoStreamIfAny();
-      const cleanDisplay = userVal.split("@")[0];
-      document.getElementById("displayProfileName").textContent = cleanDisplay;
-      document.getElementById("avatarInitials").textContent = cleanDisplay.charAt(0).toUpperCase();
+      profileDisplayName = userVal.split("@")[0];
+      document.getElementById("royalHeaderName").textContent = profileDisplayName;
       document.getElementById("loginPassInput").value = "";
       selectAccountType(selectedAccountType, true);
     }
@@ -1433,11 +1369,8 @@
       const isBiz = typeName === "Business Account";
       document.getElementById("pillPersonalAccount").classList.toggle("active", !isBiz);
       document.getElementById("pillBusinessAccount").classList.toggle("active", isBiz);
-      document.getElementById("headerAccountBadge").textContent = typeName;
-      document.getElementById("youAccountTypeText").textContent = typeName;
-      document.getElementById("btnSwitchPersonal").classList.toggle("active", !isBiz);
-      document.getElementById("btnSwitchBusiness").classList.toggle("active", isBiz);
-      document.getElementById("displayProfileRole").textContent = isBiz ? "Business Account • 24/7 Shop Promo" : "Digital creator";
+      document.getElementById("royalHeaderSub").textContent = `${typeName} • lumorosas.in`;
+      document.getElementById("royalAccountDesc").textContent = `${typeName} • Profile & details`;
       document.getElementById("loginCardStatus").textContent = `Selected: ${typeName} • Enter Email/username & Password to Log In.`;
 
       if (goMain) {
@@ -1465,59 +1398,62 @@
       if (nav) nav.classList.add("active-tab");
     }
 
-    function selectSubTab(sub) {
-      document.querySelectorAll(".subfilter-chip").forEach((c) => c.classList.remove("active"));
-      const chip = document.getElementById(`sub-${sub}`);
-      if (chip) chip.classList.add("active");
-      if (sub === "reels") switchTab("songs");
-      else if (sub === "photos") switchTab("calls");
-      else switchTab("home");
+    function toggleRoyalSearch() {
+      const box = document.getElementById("royalSearchBox");
+      const show = box.style.display === "none";
+      box.style.display = show ? "block" : "none";
+      if (show) box.focus();
+      else {
+        box.value = "";
+        filterRoyalMenu();
+      }
     }
 
-    function handleImageUpload(e, target) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      if (target === "cover") {
-        const img = document.getElementById("coverImgPreview");
-        img.src = url;
-        img.style.display = "block";
+    function filterRoyalMenu() {
+      const q = document.getElementById("royalSearchBox").value.trim().toLowerCase();
+      document.querySelectorAll(".royal-menu-row[data-keywords]").forEach((row) => {
+        const kw = row.getAttribute("data-keywords") || "";
+        const txt = row.textContent.toLowerCase();
+        row.style.display = !q || kw.includes(q) || txt.includes(q) ? "flex" : "none";
+      });
+    }
+
+    function openRoyalDetail(sectionKey) {
+      switchTab("home");
+      const panel = document.getElementById("royalDetailPanel");
+      const title = document.getElementById("royalDetailTitle");
+      const body = document.getElementById("royalDetailBody");
+      panel.style.display = "block";
+
+      if (sectionKey === "account") {
+        title.textContent = "Account Type & Profile";
+        body.innerHTML = `
+          <p class="muted">Active: <strong>${selectedAccountType}</strong> (${profileDisplayName})</p>
+          <div class="row">
+            <button type="button" class="${selectedAccountType === "Personal Account" ? "active" : ""}" onclick="selectAccountType('Personal Account', false); openRoyalDetail('account')">Personal Account</button>
+            <button type="button" class="${selectedAccountType === "Business Account" ? "active" : ""}" onclick="selectAccountType('Business Account', false); openRoyalDetail('account')">Business Account</button>
+          </div>
+        `;
+      } else if (sectionKey === "appearance") {
+        title.textContent = "Appearance & Language";
+        body.innerHTML = `
+          <p class="muted">Royal Black & Gold theme active on lumorosas.in.</p>
+          <div class="row">
+            <button type="button" class="primary" onclick="document.getElementById('royalHeaderSub').textContent='Royal • தமிழ்'">தமிழ்</button>
+            <button type="button" onclick="document.getElementById('royalHeaderSub').textContent='${selectedAccountType} • lumorosas.in'">English</button>
+          </div>
+        `;
+      } else if (sectionKey === "qr") {
+        title.textContent = "LUMORASES Royal Pass";
+        body.innerHTML = `<p class="muted">Domain: <strong>lumorosas.in</strong> • User: <strong>${profileDisplayName}</strong> • Tier: <strong>${selectedAccountType}</strong></p>`;
+      } else if (sectionKey === "invite") {
+        title.textContent = "Invite a Friend";
+        body.innerHTML = `<p class="muted">Share <strong>https://lumorosas.in</strong> with friends and shop owners.</p>`;
       } else {
-        const img = document.getElementById("avatarImgPreview");
-        img.src = url;
-        img.style.display = "block";
-        document.getElementById("avatarInitials").style.display = "none";
+        title.textContent = sectionKey.charAt(0).toUpperCase() + sectionKey.slice(1);
+        body.innerHTML = `<p class="muted">Royal ${sectionKey} settings configured for <strong>${selectedAccountType}</strong>.</p>`;
       }
-    }
-
-    function editThoughtBubble() {
-      const next = prompt("Update status note:", document.getElementById("thoughtBubbleText").textContent);
-      if (next && next.trim()) {
-        document.getElementById("thoughtBubbleText").textContent = next.trim();
-      }
-    }
-
-    function toggleProfileEditor() {
-      const box = document.getElementById("profileEditorBox");
-      box.style.display = box.style.display === "none" ? "block" : "none";
-    }
-
-    function saveProfileEdits() {
-      const n = document.getElementById("editNameInput").value.trim();
-      const r = document.getElementById("editRoleInput").value.trim();
-      const c = document.getElementById("editCityInput").value.trim();
-      const l = document.getElementById("editLinkInput").value.trim();
-      if (n) {
-        document.getElementById("displayProfileName").textContent = n;
-        document.getElementById("avatarInitials").textContent = n.charAt(0).toUpperCase();
-      }
-      if (r) document.getElementById("displayProfileRole").textContent = r;
-      if (c) {
-        document.getElementById("infoLivesIn").textContent = c;
-        document.getElementById("infoFrom").textContent = c;
-      }
-      if (l) document.getElementById("displayProfileLink").textContent = l;
-      document.getElementById("profileEditorBox").style.display = "none";
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function renderSongsList() {
@@ -1599,7 +1535,7 @@
 
     function insertSampleEmoji() {
       const inp = document.getElementById("messengerInput");
-      inp.value += " 😊";
+      inp.value += " 👑";
       inp.focus();
     }
 
@@ -1625,12 +1561,6 @@
       document.getElementById("shopPromoList").prepend(card);
       document.getElementById("shopNameInput").value = "";
       document.getElementById("shopOfferInput").value = "";
-    }
-
-    function setUiLang(lang) {
-      document.getElementById("btnTa").classList.toggle("active", lang === "ta");
-      document.getElementById("btnEn").classList.toggle("active", lang === "en");
-      document.getElementById("glanceHeading").textContent = lang === "ta" ? "சுருக்க விவரம்" : "At a glance";
     }
 
     loadSavedLogo();
