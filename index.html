@@ -439,16 +439,16 @@
         <video id="demoCamVideo" autoplay muted playsinline style="display:none; width:100%; max-height:145px; border-radius:12px; margin-top:8px; object-fit:cover;"></video>
       </div>
 
-      <!-- OPTIONAL ADMIN / ACCOUNT TOGGLE -->
-      <button type="button" class="simple-toggle-link" onclick="toggleOptionalLogin()">Admin or Account Login</button>
+      <!-- OPTIONAL ADMIN LOGIN TOGGLE -->
+      <button type="button" class="simple-toggle-link" onclick="toggleOptionalLogin()">Admin Login</button>
 
       <div class="optional-login-box" id="optionalLoginBox">
         <div class="row" style="margin-top:0;">
-          <input type="text" id="loginUserInput" placeholder="Username or Admin ID" />
+          <input type="text" id="loginUserInput" placeholder="Admin username" />
           <input type="password" id="loginPassInput" placeholder="Password" />
         </div>
         <div class="row">
-          <button type="button" class="primary" style="flex:1;" onclick="handleOptionalLogin()">Sign In</button>
+          <button type="button" class="primary" style="flex:1;" onclick="handleOptionalLogin()">Admin Sign In</button>
           <button type="button" onclick="openAppDirectly()">Skip</button>
         </div>
         <div class="status-note" id="loginStatusBox">Public users don't need login. Tap "Start Chat Now — Free" above.</div>
@@ -535,7 +535,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: SONGS & VPM 24/7 SHOP PROMOTION -->
+    <!-- TAB 3: SONGS & VPM REACH HIGHLIGHTS -->
     <section class="tab-page" id="tab-shops">
       <div class="card">
         <span class="pill">SONGS LIST</span>
@@ -549,13 +549,13 @@
       </div>
 
       <div class="card">
-        <span class="pill">VPM 24/7 SHOP PROMO • ₹299/MONTH (FIRST 3 MONTHS)</span>
-        <h2>24/7 Shop Promotion</h2>
-        <p class="muted">Promote your shop 24/7 in Viluppuram (Vpm) at ₹299/month for the first 3 months.</p>
+        <span class="pill">VPM COMMUNITY SPOTLIGHT</span>
+        <h2>Viluppuram (Vpm) Local Vibe</h2>
+        <p class="muted">Growing our Vpm community first — share a local spotlight or event note for free while building reach.</p>
         <div class="row">
-          <input type="text" id="shopNameInput" placeholder="Shop name (Vpm)..." />
-          <input type="text" id="shopOfferInput" placeholder="Offer or timing..." />
-          <button type="button" class="primary" onclick="addShopItem()">Post Shop</button>
+          <input type="text" id="shopNameInput" placeholder="Vpm spot or group name..." />
+          <input type="text" id="shopOfferInput" placeholder="Quick highlight..." />
+          <button type="button" class="primary" onclick="addShopItem()">Post</button>
         </div>
         <div id="shopsListBox"></div>
       </div>
@@ -590,8 +590,8 @@
       <span>Feed</span>
     </button>
     <button type="button" class="nav-btn" id="nav-shops" onclick="switchTab('shops')">
-      <span>🏪</span>
-      <span>Songs & Shops</span>
+      <span>🎵</span>
+      <span>Songs & Vpm</span>
     </button>
     <button type="button" class="nav-btn" id="nav-more" onclick="switchTab('more')">
       <span>🛡️</span>
@@ -636,7 +636,7 @@
     ]);
 
     let shops = loadArray(SHOPS_KEY, [
-      { name: "Vpm Royal Stores — Viluppuram", offer: "24/7 open • ₹299/month for first 3 months" }
+      { name: "Viluppuram (Vpm) Community Board", offer: "Free reach spotlight while building Vpm audience" }
     ]);
 
     function applyLogo(dataUrl) {
@@ -889,14 +889,14 @@
       shops.forEach((sh) => {
         const el = document.createElement("div");
         el.className = "list-item";
-        el.innerHTML = `<div><strong>🏪 ${sh.name}</strong><div class="muted">${sh.offer}</div></div><span class="pill">₹299/mo</span>`;
+        el.innerHTML = `<div><strong>📍 ${sh.name}</strong><div class="muted">${sh.offer}</div></div><span class="pill">Vpm</span>`;
         box.appendChild(el);
       });
     }
 
     function addShopItem() {
       const n = document.getElementById("shopNameInput").value.trim();
-      const o = document.getElementById("shopOfferInput").value.trim() || "24/7 Vpm shop offer • ₹299/mo (first 3 months)";
+      const o = document.getElementById("shopOfferInput").value.trim() || "Free Vpm community post";
       if (!n) return;
       shops.unshift({ name: n, offer: o });
       try {
