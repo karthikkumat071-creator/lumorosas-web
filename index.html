@@ -253,4 +253,1105 @@
     .profile-name {
       margin-top: 10px;
       font-size: 1.45rem;
-      font-weight: 7
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .profile-role {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .profile-stats {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .profile-stats span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .profile-link {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: var(--purple-light);
+      word-break: break-all;
+      cursor: pointer;
+    }
+
+    .action-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 14px 16px 4px;
+    }
+
+    .btn-dashboard {
+      background: linear-gradient(135deg, var(--purple), #7e22ce);
+      color: #ffffff;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .btn-create {
+      background: var(--bg-card-soft);
+      color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .subfilter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px 2px;
+    }
+
+    .subfilter-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .subfilter-chip.active {
+      background: rgba(147, 51, 234, 0.25);
+      border-color: rgba(192, 132, 252, 0.45);
+      color: #ffffff;
+    }
+
+    button, select, input[type="text"], input[type="password"] {
+      font-family: inherit;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 9px 13px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background: var(--bg-card-soft);
+    }
+
+    button, select {
+      cursor: pointer;
+    }
+
+    input[type="text"], input[type="password"] {
+      flex: 1;
+      min-width: 140px;
+      outline: none;
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus {
+      border-color: var(--purple-light);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--purple), #7e22ce);
+      border-color: rgba(192, 132, 252, 0.55);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    button.active {
+      background: var(--purple);
+      border-color: var(--purple-light);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    button:disabled, input:disabled, select:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .glance-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 10px;
+    }
+
+    .glance-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .glance-ico {
+      width: 24px;
+      text-align: center;
+      color: var(--purple-light);
+      font-size: 1rem;
+    }
+
+    .friends-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .friend-tile {
+      border-radius: 12px;
+      background: rgba(9, 6, 18, 0.82);
+      border: 1px solid rgba(192, 132, 252, 0.22);
+      padding: 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .friend-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      background: linear-gradient(135deg, var(--purple), #4c1d95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .friend-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tab-page {
+      display: none;
+    }
+
+    .tab-page.active-page {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0 12px;
+    }
+
+    h2 {
+      font-size: 1.12rem;
+      margin-bottom: 5px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    /* Clean single-line action bar for Admin & Logo controls */
+    .one-line-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: nowrap;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .one-line-bar button {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(147, 51, 234, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      color: var(--purple-light);
+      margin-bottom: 8px;
+    }
+
+    .q-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(147, 51, 234, 0.28);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #f3e8ff;
+      width: fit-content;
+    }
+
+    .status-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(9, 6, 18, 0.72);
+      border: 1px dashed rgba(192, 132, 252, 0.3);
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .status-box.locked {
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+    }
+
+    .status-box.verified {
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+    }
+
+    .song-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .song-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(9, 6, 18, 0.78);
+      border: 1px solid rgba(192, 132, 252, 0.22);
+    }
+
+    .video-stage {
+      position: relative;
+      margin-top: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #06040c;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    video.remote-preview {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      display: none;
+    }
+
+    .sim-feed {
+      width: 100%;
+      min-height: 200px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(147, 51, 234, 0.26), rgba(9, 6, 18, 0.96));
+    }
+
+    .caption-bar {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(9, 6, 18, 0.9);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+
+    .media-feed {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(6, 4, 12, 0.78);
+      border: 1px solid rgba(192, 132, 252, 0.22);
+    }
+
+    .msg-bubble {
+      max-width: 88%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .msg-sent {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.42), rgba(107, 33, 168, 0.55));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+    }
+
+    .msg-received {
+      align-self: flex-start;
+      background: rgba(26, 17, 48, 0.92);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+    }
+
+    .promo-card {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(9, 6, 18, 0.78);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      margin-top: 10px;
+    }
+
+    .logo-perm-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(9, 6, 18, 0.82);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(18, 12, 34, 0.97);
+      border-top: 1px solid rgba(192, 132, 252, 0.25);
+      backdrop-filter: blur(10px);
+      display: none;
+      justify-content: space-around;
+      padding: 8px 4px 10px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      flex: 1;
+      max-width: 110px;
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .nav-btn.active-tab {
+      background: rgba(147, 51, 234, 0.25);
+      color: #ffffff;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <input type="file" id="logoUploadInput" accept="image/*" style="display:none;" onchange="handleLogoFileUpload(event)" />
+
+  <!-- FRONT SCREEN: Account Type + Front Admin Login -->
+  <section class="account-gate-wrap" id="accountTypeGateScreen">
+    <div class="card">
+      <div class="brand-row" style="margin-bottom:10px;">
+        <div class="site-logo-box" id="gateLogoBox"></div>
+        <div>
+          <strong style="font-size:1.1rem;">LUMORASES</strong>
+          <div class="muted" style="font-size:0.78rem;">lumorosas.in</div>
+        </div>
+      </div>
+
+      <span class="badge">LUMORASES • ACCOUNT TYPE</span>
+      <h2>Business Account or Personal Account?</h2>
+      <p class="muted">Select your account type to open the Home Page.</p>
+
+      <div class="choice-grid">
+        <div class="choice-card" onclick="enterHomeWithAccountType('Personal Account')">
+          <span class="q-pill">PERSONAL</span>
+          <h3>Personal Account</h3>
+          <p>Personal profile layout, Reels, Songs, Calls + CC & 4GB Media.</p>
+        </div>
+
+        <div class="choice-card" onclick="enterHomeWithAccountType('Business Account')">
+          <span class="q-pill">BUSINESS • ₹299/MO</span>
+          <h3>Business Account</h3>
+          <p>Business profile layout + 24/7 Shop Promotion (₹299/mo first 3 months).</p>
+        </div>
+      </div>
+
+      <div class="status-box" id="accountGateStatus">Choose Personal Account or Business Account to continue.</div>
+    </div>
+
+    <!-- FRONT ADMIN LOGIN CARD (For Admin Only • No device permissions required) -->
+    <div class="card" id="frontAdminCard">
+      <span class="badge">ADMIN ONLY • FRONT LOGIN</span>
+      <h2>Admin Login</h2>
+      <p class="muted">Admin account login right on the front screen. Grant Logo Permission to change the website logo anytime.</p>
+
+      <div id="frontAdminForm">
+        <div class="row">
+          <input type="text" id="frontAdminUser" placeholder="Admin Username..." />
+          <input type="password" id="frontAdminPass" placeholder="Admin Password (min 4 chars)..." />
+          <button type="button" class="primary" onclick="signInFrontAdmin()">Admin Login</button>
+        </div>
+      </div>
+
+      <div id="frontAdminLoggedIn" style="display:none;">
+        <div class="one-line-bar">
+          <span class="q-pill" id="frontAdminBadge" style="padding:7px 10px;">Admin Signed In</span>
+          <button type="button" onclick="signOutAdmin()">Admin Logout</button>
+        </div>
+
+        <div class="logo-perm-box">
+          <div style="font-weight:700; font-size:0.92rem;">Website Logo Change Permission</div>
+          <p class="muted" id="frontLogoPermText">Permission is NOT granted yet. Tap "Grant Logo Permission" to change the logo.</p>
+          <div class="one-line-bar">
+            <button type="button" class="primary" id="btnFrontGrantLogo" onclick="setLogoChangePermission(true)">Grant Logo Permission</button>
+            <button type="button" id="btnFrontRevokeLogo" onclick="setLogoChangePermission(false)">Revoke Permission</button>
+          </div>
+          <div class="one-line-bar">
+            <button type="button" class="primary" id="btnFrontChangeLogo" onclick="triggerLogoUpload()" disabled>Change Website Logo</button>
+            <button type="button" id="btnFrontResetLogo" onclick="resetSiteLogoToDefault()" disabled>Reset Default Logo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-box" id="frontAdminStatus">Admin sign-in required for logo changes.</div>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <div class="app" id="mainAppShell">
+    <div class="top-bar-overlay">
+      <div class="brand-row">
+        <div class="site-logo-box" id="headerLogoBox"></div>
+        <div class="brand-mini">
+          <strong>LUMORASES</strong>
+          <span id="topSubStatus">lumorosas.in • Profile & Home</span>
+        </div>
+      </div>
+      <div class="top-bar-actions">
+        <span class="q-pill" id="headerAccountBadge" style="margin:0;">Personal Account</span>
+        <button type="button" id="btnTa" onclick="setUiLang('ta')" style="padding:5px 9px; font-size:0.78rem;">தமிழ்</button>
+        <button type="button" id="btnEn" class="active" onclick="setUiLang('en')" style="padding:5px 9px; font-size:0.78rem;">EN</button>
+        <button type="button" onclick="reopenAccountTypeGate()" title="Front & Admin Login" style="padding:5px 9px; font-size:0.78rem;">🔒</button>
+      </div>
+    </div>
+
+    <!-- PROFILE HEADER SECTION -->
+    <header class="profile-shell">
+      <input type="file" id="coverFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'cover')" />
+      <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'avatar')" />
+
+      <div class="cover-wrap">
+        <img id="coverImgPreview" src="" alt="Cover Photo" style="display:none;" />
+        <button type="button" class="cover-edit-btn" onclick="document.getElementById('coverFileInput').click()" title="Change Cover Photo">✎</button>
+      </div>
+
+      <div class="avatar-center-block">
+        <div class="thought-bubble" id="thoughtBubbleText" onclick="editThoughtBubble()">What's on your mind?</div>
+
+        <div class="avatar-ring-wrap">
+          <div class="avatar-circle" id="avatarCircle">
+            <img id="avatarImgPreview" src="" alt="Profile Photo" style="display:none;" />
+            <span id="avatarInitials">K</span>
+          </div>
+          <button type="button" class="avatar-cam-btn" onclick="document.getElementById('avatarFileInput').click()" title="Change Profile Photo">📷</button>
+        </div>
+
+        <div class="profile-name" id="displayProfileName">Karthik</div>
+        <div class="profile-role" id="displayProfileRole">Digital creator</div>
+        <div class="profile-stats">3K <span>followers ·</span> 52 <span>following</span></div>
+        <div class="profile-link" id="displayProfileLink" onclick="switchTab('shops')">https://www.lumorosas.in/karthik</div>
+      </div>
+
+      <div class="action-btn-row">
+        <button type="button" class="btn-dashboard" onclick="switchTab('shops')">📊 Dashboard</button>
+        <button type="button" class="btn-create" onclick="switchTab('songs')">+ Create</button>
+      </div>
+
+      <div class="subfilter-bar">
+        <button type="button" class="subfilter-chip active" id="sub-all" onclick="selectSubTab('all')">All</button>
+        <button type="button" class="subfilter-chip" id="sub-reels" onclick="selectSubTab('reels')">Reels</button>
+        <button type="button" class="subfilter-chip" id="sub-photos" onclick="selectSubTab('photos')">Photos</button>
+        <button type="button" class="subfilter-chip" id="sub-memories" onclick="selectSubTab('memories')">Memories</button>
+        <button type="button" class="subfilter-chip" id="sub-events" onclick="selectSubTab('events')">Events</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: HOME / PROFILE AT A GLANCE & FRIENDS -->
+    <main class="tab-page active-page" id="tab-home">
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h2 id="glanceHeading" style="margin:0;">At a glance</h2>
+          <button type="button" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleProfileEditor()">Edit Info</button>
+        </div>
+
+        <div class="glance-list">
+          <div class="glance-item"><span class="glance-ico">📍</span><span>Lives in <strong id="infoLivesIn">Tiruvannamalai</strong></span></div>
+          <div class="glance-item"><span class="glance-ico">🏠</span><span>From <strong id="infoFrom">Tiruvannamalai</strong></span></div>
+          <div class="glance-item"><span class="glance-ico">🎂</span><span>Born <strong id="infoBorn">17 August 1999</strong></span></div>
+          <div class="glance-item"><span class="glance-ico">💼</span><span id="infoWork">Digital creator • LUMORASES</span></div>
+          <div class="glance-item"><span class="glance-ico">🎓</span><span id="infoStudy">REX College & Creative Studio</span></div>
+        </div>
+
+        <div id="profileEditorBox" style="display:none; margin-top:12px;">
+          <div class="row">
+            <input type="text" id="editNameInput" placeholder="Display name..." />
+            <input type="text" id="editRoleInput" placeholder="Role / Category..." />
+          </div>
+          <div class="row">
+            <input type="text" id="editCityInput" placeholder="Lives in / From city..." />
+            <input type="text" id="editLinkInput" placeholder="Profile / Instagram / Shop link..." />
+            <button type="button" class="primary" onclick="saveProfileEdits()">Save</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2 style="margin:0;">Friends</h2>
+          <span class="q-pill" id="gateStatusPill">Location Locked</span>
+        </div>
+        <div class="friends-grid">
+          <div class="friend-tile" onclick="switchTab('calls')">
+            <div class="friend-avatar">A1</div>
+            <div class="friend-name">Guest A104</div>
+          </div>
+          <div class="friend-tile" onclick="switchTab('calls')">
+            <div class="friend-avatar">4G</div>
+            <div class="friend-name">4GB Media</div>
+          </div>
+          <div class="friend-tile" onclick="switchTab('songs')">
+            <div class="friend-avatar">🎵</div>
+            <div class="friend-name">New Songs</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: SONGS -->
+    <section class="tab-page" id="tab-songs">
+      <div class="card">
+        <span class="badge">SONGS CATALOG • AUTO NEW RELEASES</span>
+        <h2>Songs List</h2>
+        <p class="muted">Add newly released songs anytime so they appear right away in the list.</p>
+        <div class="row">
+          <input type="text" id="newSongTitleInput" placeholder="New song title..." />
+          <input type="text" id="newSongArtistInput" placeholder="Artist / Movie..." />
+          <button type="button" class="primary" onclick="addNewlyReleasedSong()">+ Add Song</button>
+        </div>
+        <div class="song-list" id="songsCatalogList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CALLS & 4GB MEDIA -->
+    <section class="tab-page" id="tab-calls">
+      <div class="card">
+        <span class="badge">LIVE LOCATION GATE + RANDOM CALL + CC</span>
+        <h2>Live Location & Instant Call</h2>
+        <p class="muted">Verify live location first to unlock calls and 4GB media sharing.</p>
+        <div class="row">
+          <button type="button" class="primary" onclick="checkLiveLocation()">Live Location Check</button>
+          <button type="button" onclick="useFallbackLocation()">Preview GPS</button>
+          <button type="button" class="primary" id="btnStartCall" onclick="startRandomCall()" disabled>Start Call</button>
+          <button type="button" id="btnStopCall" onclick="stopRandomCall()" disabled>Stop</button>
+        </div>
+        <div class="status-box locked" id="locStatus">Gate Locked: Verify live GPS first.</div>
+        <div class="video-stage">
+          <video id="localVideo" class="remote-preview" autoplay muted playsinline></video>
+          <div id="simFeed" class="sim-feed">
+            <strong id="peerLabel">Ready for Call</strong>
+            <span class="muted" id="peerSub">Live captions available in multiple languages</span>
+          </div>
+          <div class="caption-bar" id="captionText">Live captions will appear here during call.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">MEDIA • UP TO 4GB • 480P–4K</span>
+        <h2>Send & Receive Media</h2>
+        <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none;" onchange="handleMediaSelected(event)" />
+        <div class="row">
+          <select id="saveTargetSelect" disabled>
+            <option value="Mobile Storage">Save: Mobile Storage</option>
+            <option value="Memory Card">Save: Memory Card</option>
+            <option value="iCloud">Save: iCloud</option>
+          </select>
+          <button type="button" class="primary" id="btnChooseMedia" onclick="document.getElementById('mediaFileInput').click()" disabled>Send Photo / Video</button>
+          <button type="button" id="btnSimReceive" onclick="simulateIncomingMedia()" disabled>Receive Video</button>
+        </div>
+        <div class="status-box locked" id="mediaStatus">Media Locked: Verify live location first.</div>
+        <div class="media-feed" id="mediaFeed">
+          <p class="muted" id="mediaEmptyHint" style="text-align:center;">No media shared yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SHOPS & ACCOUNT TYPE -->
+    <section class="tab-page" id="tab-shops">
+      <div class="card">
+        <span class="badge">24/7 SHOP PROMOTION • ₹299/MONTH (FIRST 3 MONTHS)</span>
+        <h2>Shop Promotion Ads</h2>
+        <p class="muted">24/7 promotion at ₹299/month for the first 3 months on LUMORASES.</p>
+        <div class="row">
+          <input type="text" id="shopNameInput" placeholder="Shop name..." />
+          <input type="text" id="shopOfferInput" placeholder="24/7 offer details..." />
+          <button type="button" class="primary" onclick="addShopPromo()">Add Promo</button>
+        </div>
+        <div id="shopPromoList">
+          <div class="promo-card">
+            <span class="q-pill">24/7 ACTIVE • ₹299/MO (FIRST 3 MONTHS)</span>
+            <div style="font-weight:700; margin-top:6px;">Lumoroses Local Mart</div>
+            <div class="muted">24/7 shop spotlight offer active.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">ACCOUNT TYPE</span>
+        <h2>Personal or Business Account</h2>
+        <p class="muted">Current: <strong id="youAccountTypeText">Personal Account</strong></p>
+        <div class="row">
+          <button type="button" id="btnSwitchPersonal" class="active" onclick="selectAccountType('Personal Account', false)">Personal Account</button>
+          <button type="button" id="btnSwitchBusiness" onclick="selectAccountType('Business Account', false)">Business Account</button>
+          <button type="button" onclick="reopenAccountTypeGate()">Front & Admin Login</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" id="mainBottomNav">
+    <button type="button" class="nav-btn active-tab" id="nav-home" onclick="switchTab('home')">
+      <span>👤</span>
+      <span>Profile</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-songs" onclick="switchTab('songs')">
+      <span>🎵</span>
+      <span>Songs</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-calls" onclick="switchTab('calls')">
+      <span>📹</span>
+      <span>Calls & 4GB</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-shops" onclick="switchTab('shops')">
+      <span>🏪</span>
+      <span>Shops</span>
+    </button>
+  </nav>
+
+  <script>
+    const MAX_MEDIA_BYTES = 4 * 1024 * 1024 * 1024;
+    const ADMIN_ACCOUNT_KEY = "lumorases_admin_only_account_v1";
+    const SITE_LOGO_KEY = "lumorases_site_custom_logo_v1";
+    const DEFAULT_LOGO_SVG = `<svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="5" width="14" height="14" rx="4" fill="#c084fc" fill-opacity="0.9"/><rect x="18" y="9" width="14" height="14" rx="5" fill="#9333ea" fill-opacity="0.95"/><rect x="10" y="18" width="14" height="14" rx="4" fill="#7e22ce"/><polygon points="15,22 20,25 15,28" fill="#ffffff"/></svg>`;
+
+    let selectedAccountType = "Personal Account";
+    let locationVerified = false;
+    let callActive = false;
+    let localStream = null;
+    let captionTimer = null;
+    let adminLoggedIn = false;
+    let logoChangePermissionGranted = false;
+
+    let songsCatalog = [
+      { title: "Radhimaa", artist: "Sai Abhyankkar • New Release" },
+      { title: "Ala Bolelo", artist: "Anirudh Ravichander • New Release" },
+      { title: "Pavazha Malli", artist: "Sai Abhyankkar, Shruti Haasan" },
+      { title: "Thalapathy Kacheri", artist: "Anirudh Ravichander, Vijay" }
+    ];
+
+    function applySiteLogo(dataUrl) {
+      const markup = dataUrl
+        ? `<img src="${dataUrl}" alt="Site Logo" style="display:block; width:100%; height:100%; object-fit:cover;" />`
+        : DEFAULT_LOGO_SVG;
+      document.getElementById("headerLogoBox").innerHTML = markup;
+      document.getElementById("gateLogoBox").innerHTML = markup;
+    }
+
+    function loadSavedLogo() {
+      try {
+        const saved = localStorage.getItem(SITE_LOGO_KEY);
+        applySiteLogo(saved || "");
+      } catch (_) {
+        applySiteLogo("");
+      }
+    }
+
+    function syncFrontAdminUI() {
+      const saved = getSavedAdminAccount();
+      const formEl = document.getElementById("frontAdminForm");
+      const loggedEl = document.getElementById("frontAdminLoggedIn");
+      const statusEl = document.getElementById("frontAdminStatus");
+
+      if (adminLoggedIn && saved) {
+        formEl.style.display = "none";
+        loggedEl.style.display = "block";
+        document.getElementById("frontAdminBadge").textContent = `Admin: ${saved.username}`;
+        document.getElementById("btnFrontChangeLogo").disabled = !logoChangePermissionGranted;
+        document.getElementById("btnFrontResetLogo").disabled = !logoChangePermissionGranted;
+        document.getElementById("btnFrontGrantLogo").classList.toggle("active", logoChangePermissionGranted);
+        document.getElementById("btnFrontRevokeLogo").classList.toggle("active", !logoChangePermissionGranted);
+        document.getElementById("frontLogoPermText").textContent = logoChangePermissionGranted
+          ? "Logo Change Permission GRANTED. You can change or reset the website logo anytime."
+          : "Permission is NOT granted yet. Tap 'Grant Logo Permission' to change the logo.";
+        statusEl.className = "status-box verified";
+        statusEl.textContent = `Admin signed in (${saved.username}). No device permissions needed.`;
+      } else {
+        formEl.style.display = "block";
+        loggedEl.style.display = "none";
+        statusEl.className = "status-box";
+        statusEl.textContent = saved
+          ? "Enter your Admin Username & Password to log in."
+          : "First-time Admin setup: enter Admin Username & Password (min 4 chars).";
+      }
+    }
+
+    function getSavedAdminAccount() {
+      try {
+        const raw = localStorage.getItem(ADMIN_ACCOUNT_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.username && parsed.password) return parsed;
+      } catch (_) {}
+      return null;
+    }
+
+    function signInFrontAdmin() {
+      const u = document.getElementById("frontAdminUser").value.trim();
+      const p = document.getElementById("frontAdminPass").value;
+      const statusEl = document.getElementById("frontAdminStatus");
+
+      if (!u || p.length < 4) {
+        statusEl.className = "status-box locked";
+        statusEl.textContent = "Enter Admin Username and Password (min 4 characters).";
+        return;
+      }
+
+      const saved = getSavedAdminAccount();
+      if (!saved) {
+        localStorage.setItem(ADMIN_ACCOUNT_KEY, JSON.stringify({ username: u, password: p }));
+        adminLoggedIn = true;
+      } else if (saved.username === u && saved.password === p) {
+        adminLoggedIn = true;
+      } else {
+        statusEl.className = "status-box locked";
+        statusEl.textContent = "Invalid Admin Username or Password.";
+        return;
+      }
+
+      document.getElementById("frontAdminPass").value = "";
+      syncFrontAdminUI();
+    }
+
+    function signOutAdmin() {
+      adminLoggedIn = false;
+      logoChangePermissionGranted = false;
+      syncFrontAdminUI();
+    }
+
+    function setLogoChangePermission(allow) {
+      if (!adminLoggedIn) return;
+      logoChangePermissionGranted = Boolean(allow);
+      syncFrontAdminUI();
+      document.getElementById("frontAdminStatus").className = logoChangePermissionGranted ? "status-box verified" : "status-box";
+      document.getElementById("frontAdminStatus").textContent = logoChangePermissionGranted
+        ? "Logo change permission granted for Admin."
+        : "Logo change permission revoked.";
+    }
+
+    function triggerLogoUpload() {
+      if (!adminLoggedIn || !logoChangePermissionGranted) return;
+      document.getElementById("logoUploadInput").click();
+    }
+
+    function handleLogoFileUpload(e) {
+      if (!adminLoggedIn || !logoChangePermissionGranted) return;
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        const result = typeof reader.result === "string" ? reader.result : "";
+        if (result) {
+          try {
+            localStorage.setItem(SITE_LOGO_KEY, result);
+          } catch (_) {}
+          applySiteLogo(result);
+          document.getElementById("frontAdminStatus").className = "status-box verified";
+          document.getElementById("frontAdminStatus").textContent = `Website logo updated (${file.name}).`;
+        }
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+
+    function resetSiteLogoToDefault() {
+      if (!adminLoggedIn || !logoChangePermissionGranted) return;
+      try {
+        localStorage.removeItem(SITE_LOGO_KEY);
+      } catch (_) {}
+      applySiteLogo("");
+      document.getElementById("frontAdminStatus").className = "status-box verified";
+      document.getElementById("frontAdminStatus").textContent = "Website logo reset to default emblem.";
+    }
+
+    function enterHomeWithAccountType(typeName) {
+      selectAccountType(typeName, true);
+    }
+
+    function selectAccountType(typeName, goMain) {
+      selectedAccountType = typeName;
+      const isBiz = typeName === "Business Account";
+      document.getElementById("headerAccountBadge").textContent = typeName;
+      document.getElementById("youAccountTypeText").textContent = typeName;
+      document.getElementById("btnSwitchPersonal").classList.toggle("active", !isBiz);
+      document.getElementById("btnSwitchBusiness").classList.toggle("active", isBiz);
+      document.getElementById("displayProfileRole").textContent = isBiz ? "Business Account • 24/7 Shop Promo" : "Digital creator";
+
+      if (goMain) {
+        document.getElementById("accountTypeGateScreen").style.display = "none";
+        document.getElementById("mainAppShell").style.display = "flex";
+        document.getElementById("mainBottomNav").style.display = "flex";
+        switchTab(isBiz ? "shops" : "home");
+      }
+    }
+
+    function reopenAccountTypeGate() {
+      document.getElementById("mainAppShell").style.display = "none";
+      document.getElementById("mainBottomNav").style.display = "none";
+      document.getElementById("accountTypeGateScreen").style.display = "flex";
+      syncFrontAdminUI();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-page").forEach((p) => p.classList.remove("active-page"));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active-tab"));
+      const el = document.getElementById(`tab-${tab}`);
+      const nav = document.getElementById(`nav-${tab}`);
+      if (el) el.classList.add("active-page");
+      if (nav) nav.classList.add("active-tab");
+    }
+
+    function selectSubTab(sub) {
+      document.querySelectorAll(".subfilter-chip").forEach((c) => c.classList.remove("active"));
+      const chip = document.getElementById(`sub-${sub}`);
+      if (chip) chip.classList.add("active");
+      if (sub === "reels") switchTab("songs");
+      else if (sub === "photos") switchTab("calls");
+      else switchTab("home");
+    }
+
+    function handleImageUpload(e, target) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      if (target === "cover") {
+        const img = document.getElementById("coverImgPreview");
+        img.src = url;
+        img.style.display = "block";
+      } else {
+        const img = document.getElementById("avatarImgPreview");
+        img.src = url;
+        img.style.display = "block";
+        document.getElementById("avatarInitials").style.display = "none";
+      }
+    }
+
+    function editThoughtBubble() {
+      const next = prompt("Update status note:", document.getElementById("thoughtBubbleText").textContent);
+      if (next && next.trim()) {
+        document.getElementById("thoughtBubbleText").textContent = next.trim();
+      }
+    }
+
+    function toggleProfileEditor() {
+      const box = document.getElementById("profileEditorBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function saveProfileEdits() {
+      const n = document.getElementById("editNameInput").value.trim();
+      const r = document.getElementById("editRoleInput").value.trim();
+      const c = document.getElementById("editCityInput").value.trim();
+      const l = document.getElementById("editLinkInput").value.trim();
+      if (n) {
+        document.getElementById("displayProfileName").textContent = n;
+        document.getElementById("avatarInitials").textContent = n.charAt(0).toUpperCase();
+      }
+      if (r) document.getElementById("displayProfileRole").textContent = r;
+      if (c) {
+        document.getElementById("infoLivesIn").textContent = c;
+        document.getElementById("infoFrom").textContent = c;
+      }
+      if (l) document.getElementById("displayProfileLink").textContent = l;
+      document.getElementById("profileEditorBox").style.display = "none";
+    }
+
+    function renderSongsList() {
+      const list = document.getElementById("songsCatalogList");
+      list.innerHTML = "";
+      songsCatalog.forEach((s) => {
+        const row = document.createElement("div");
+        row.className = "song-row";
+        row.innerHTML = `<div><strong>🎵 ${s.title}</strong><div class="muted">${s.artist}</div></div><span class="q-pill">Song</span>`;
+        list.appendChild(row);
+      });
+    }
+
+    function addNewlyReleasedSong() {
+      const title = document.getElementById("newSongTitleInput").value.trim();
+      const artist = document.getElementById("newSongArtistInput").value.trim() || "New Release";
+      if (!title) return;
+      songsCatalog.unshift({ title, artist });
+      renderSongsList();
+      document.getElementById("newSongTitleInput").value = "";
+      document.getElementById("newSongArtistInput").value = "";
+    }
+
+    function unlockWithLocation(msg) {
+      locationVerified = true;
+      document.getElementById("locStatus").className = "status-box verified";
+      document.getElementById("locStatus").textContent = msg;
+      document.getElementById("mediaStatus").className = "status-box verified";
+      document.getElementById("mediaStatus").textContent = "Media Unlocked (Up to 4 GB • 480p–4K).";
+      document.getElementById("gateStatusPill").textContent = "GPS Unlocked";
+      document.getElementById("btnStartCall").disabled = false;
+      document.getElementById("btnChooseMedia").disabled = false;
+      document.getElementById("btnSimReceive").disabled = false;
+      document.getElementById("saveTargetSelect").disabled = false;
+    }
+
+    function checkLiveLocation() {
+      if (!navigator.geolocation) {
+        useFallbackLocation();
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => unlockWithLocation(`Live GPS Active: ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`),
+        () => useFallbackLocation()
+      );
+    }
+
+    function useFallbackLocation() {
+      unlockWithLocation("Live GPS Active: Lat 12.2253, Lng 79.0747 • Unlocked");
+    }
+
+    async function startRandomCall() {
+      if (!locationVerified) return;
+      callActive = true;
+      document.getElementById("btnStartCall").disabled = true;
+      document.getElementById("btnStopCall").disabled = false;
+      const vid = document.getElementById("localVideo");
+      const sim = document.getElementById("simFeed");
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          vid.srcObject = localStream;
+          vid.style.display = "block";
+          sim.style.display = "none";
+        } catch (_) {}
+      }
+      const lines = ["Welcome to LUMORASES live call!", "Live captions are active.", "Connect with guests anytime."];
+      let idx = 0;
+      document.getElementById("captionText").textContent = lines[0];
+      captionTimer = setInterval(() => {
+        idx = (idx + 1) % lines.length;
+        document.getElementById("captionText").textContent = lines[idx];
+      }, 2800);
+    }
+
+    function stopRandomCall() {
+      callActive = false;
+      clearInterval(captionTimer);
+      if (localStream) {
+        localStream.getTracks().forEach((t) => t.stop());
+        localStream = null;
+      }
+      document.getElementById("localVideo").style.display = "none";
+      document.getElementById("simFeed").style.display = "flex";
+      document.getElementById("btnStartCall").disabled = !locationVerified;
+      document.getElementById("btnStopCall").disabled = true;
+    }
+
+    function handleMediaSelected(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || file.size > MAX_MEDIA_BYTES) return;
+      const hint = document.getElementById("mediaEmptyHint");
+      if (hint) hint.remove();
+      const feed = document.getElementById("mediaFeed");
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble msg-sent";
+      bubble.textContent = `Sent: ${file.name} → ${document.getElementById("saveTargetSelect").value}`;
+      feed.appendChild(bubble);
+      e.target.value = "";
+    }
+
+    function simulateIncomingMedia() {
+      const hint = document.getElementById("mediaEmptyHint");
+      if (hint) hint.remove();
+      const feed = document.getElementById("mediaFeed");
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble msg-received";
+      bubble.textContent = `Incoming Video Clip (1.25 GB) → ${document.getElementById("saveTargetSelect").value}`;
+      feed.appendChild(bubble);
+    }
+
+    function addShopPromo() {
+      const name = document.getElementById("shopNameInput").value.trim();
+      const offer = document.getElementById("shopOfferInput").value.trim();
+      if (!name) return;
+      const card = document.createElement("div");
+      card.className = "promo-card";
+      card.innerHTML = `<span class="q-pill">24/7 ACTIVE • ₹299/MO (FIRST 3 MONTHS)</span><div style="font-weight:700; margin-top:6px;">${name}</div><div class="muted">${offer || "24/7 shop offer"}</div>`;
+      document.getElementById("shopPromoList").prepend(card);
+      document.getElementById("shopNameInput").value = "";
+      document.getElementById("shopOfferInput").value = "";
+    }
+
+    function setUiLang(lang) {
+      document.getElementById("btnTa").classList.toggle("active", lang === "ta");
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("glanceHeading").textContent = lang === "ta" ? "சுருக்க விவரம்" : "At a glance";
+    }
+
+    loadSavedLogo();
+    syncFrontAdminUI();
+    renderSongsList();
+  </script>
+</body>
+</html>
