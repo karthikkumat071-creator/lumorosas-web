@@ -32,7 +32,7 @@
 
     .account-gate-wrap {
       max-width: 440px;
-      margin: 24px auto;
+      margin: 22px auto;
       padding: 0 14px;
       display: flex;
       flex-direction: column;
@@ -43,7 +43,7 @@
       background: linear-gradient(180deg, rgba(26, 17, 48, 0.96), rgba(16, 11, 31, 0.99));
       border: 1px solid rgba(192, 132, 252, 0.28);
       border-radius: 22px;
-      padding: 22px 20px;
+      padding: 20px 18px;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
     }
 
@@ -76,14 +76,14 @@
 
     .login-heading {
       text-align: center;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .line-field-group {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .line-input {
@@ -121,7 +121,7 @@
 
     .login-submit-btn {
       width: 100%;
-      margin-top: 8px;
+      margin-top: 6px;
       padding: 12px 16px;
       border-radius: 999px;
       border: none;
@@ -132,11 +132,29 @@
       box-shadow: 0 8px 20px rgba(147, 51, 234, 0.35);
     }
 
+    /* Demo Video Call Box on Login Page */
+    .demo-call-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(9, 6, 18, 0.85);
+      border: 1px solid rgba(192, 132, 252, 0.34);
+    }
+
+    .demo-video-frame {
+      margin-top: 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.55), rgba(18, 12, 34, 0.96));
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      padding: 14px 12px;
+      text-align: center;
+    }
+
     .or-divider {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 18px 0 12px;
+      margin: 16px 0 11px;
       color: var(--text-muted);
       font-size: 0.8rem;
     }
@@ -153,7 +171,7 @@
       display: flex;
       justify-content: center;
       gap: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .social-sq-btn {
@@ -183,6 +201,165 @@
       font-weight: 700;
       text-decoration: underline;
       font-size: 0.84rem;
+    }
+
+    /* Post-Login Messenger + Call Screen (Screenshot Style) */
+    .messenger-phone-shell {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      background: #efeae2;
+      color: #111b21;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .messenger-top-bar {
+      background: linear-gradient(135deg, #6b21a8, #4c1d95);
+      color: #ffffff;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .messenger-peer-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .messenger-back-btn {
+      background: transparent !important;
+      border: none !important;
+      color: #ffffff !important;
+      padding: 4px 6px !important;
+      font-size: 1rem;
+    }
+
+    .messenger-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .messenger-peer-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .messenger-peer-sub {
+      font-size: 0.7rem;
+      opacity: 0.88;
+    }
+
+    .messenger-call-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .messenger-call-btn {
+      background: rgba(255, 255, 255, 0.16) !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      color: #ffffff !important;
+      border-radius: 10px !important;
+      padding: 6px 9px !important;
+      font-size: 0.88rem;
+    }
+
+    .messenger-live-call-banner {
+      display: none;
+      background: #140c29;
+      color: #ffffff;
+      padding: 12px;
+      border-bottom: 1px solid rgba(192, 132, 252, 0.35);
+      text-align: center;
+    }
+
+    .messenger-chat-area {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      background: #efeae2;
+    }
+
+    .chat-bubble-in {
+      align-self: flex-start;
+      background: #ffffff;
+      color: #111b21;
+      padding: 8px 11px;
+      border-radius: 10px 10px 10px 2px;
+      max-width: 82%;
+      font-size: 0.82rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .chat-bubble-out {
+      align-self: flex-end;
+      background: #dcf8c6;
+      color: #111b21;
+      padding: 8px 11px;
+      border-radius: 10px 10px 2px 10px;
+      max-width: 82%;
+      font-size: 0.82rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .voice-note-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .messenger-compose-bar {
+      background: #f0f2f5;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-top: 1px solid #d1d7db;
+    }
+
+    .messenger-msg-input {
+      flex: 1;
+      background: #ffffff !important;
+      color: #111b21 !important;
+      border: none !important;
+      border-radius: 999px !important;
+      padding: 8px 12px !important;
+      font-size: 0.84rem;
+      min-width: 0;
+    }
+
+    .messenger-send-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50% !important;
+      padding: 0 !important;
+      background: #7e22ce !important;
+      color: #ffffff !important;
+      border: none !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .app {
@@ -658,87 +835,6 @@
       border: 1px solid rgba(192, 132, 252, 0.22);
     }
 
-    .video-stage {
-      position: relative;
-      margin-top: 12px;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #06040c;
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      min-height: 200px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    video.remote-preview {
-      width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-      display: none;
-    }
-
-    .sim-feed {
-      width: 100%;
-      min-height: 200px;
-      padding: 18px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: radial-gradient(circle at center, rgba(147, 51, 234, 0.26), rgba(9, 6, 18, 0.96));
-    }
-
-    .caption-bar {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(9, 6, 18, 0.9);
-      border: 1px solid rgba(192, 132, 252, 0.45);
-      border-radius: 12px;
-      padding: 8px 12px;
-      text-align: center;
-      font-size: 0.9rem;
-      color: #ffffff;
-    }
-
-    .media-feed {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 320px;
-      overflow-y: auto;
-      padding: 10px;
-      border-radius: 14px;
-      background: rgba(6, 4, 12, 0.78);
-      border: 1px solid rgba(192, 132, 252, 0.22);
-    }
-
-    .msg-bubble {
-      max-width: 88%;
-      padding: 10px 12px;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .msg-sent {
-      align-self: flex-end;
-      background: linear-gradient(135deg, rgba(147, 51, 234, 0.42), rgba(107, 33, 168, 0.55));
-      border: 1px solid rgba(192, 132, 252, 0.45);
-    }
-
-    .msg-received {
-      align-self: flex-start;
-      background: rgba(26, 17, 48, 0.92);
-      border: 1px solid rgba(192, 132, 252, 0.25);
-    }
-
     .promo-card {
       padding: 12px;
       border-radius: 12px;
@@ -794,7 +890,7 @@
 <body>
   <input type="file" id="logoUploadInput" accept="image/*" style="display:none;" onchange="handleLogoFileUpload(event)" />
 
-  <!-- FRONT SCREEN: Personal / Business Account + Clean Log In Card -->
+  <!-- FRONT SCREEN: Personal / Business Account + Clean Log In Card + Demo Video Call -->
   <section class="account-gate-wrap" id="accountTypeGateScreen">
     <div class="login-card-box">
       <div class="brand-row" style="justify-content:center; margin-bottom:12px;">
@@ -825,6 +921,19 @@
       </div>
 
       <button type="button" class="login-submit-btn" id="btnMainLoginSubmit" onclick="handleMainLoginSubmit()">Log In</button>
+
+      <!-- DEMO VIDEO CALL ON LOGIN PAGE ONLY -->
+      <div class="demo-call-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="q-pill">DEMO VIDEO CALL</span>
+          <button type="button" style="padding:5px 10px; font-size:0.76rem;" onclick="toggleDemoCallPreview()">Demo Video Call</button>
+        </div>
+        <div class="demo-video-frame" id="loginDemoVideoFrame">
+          <div style="font-weight:700; font-size:0.9rem;">Demo Video Call Preview</div>
+          <div class="muted" style="font-size:0.78rem; margin-top:4px;" id="demoCallStatusText">Tap "Demo Video Call" to test live camera preview before login.</div>
+          <video id="demoCallVideo" autoplay muted playsinline style="display:none; width:100%; max-height:150px; border-radius:10px; margin-top:8px; object-fit:cover;"></video>
+        </div>
+      </div>
 
       <div class="or-divider">or Log In with</div>
 
@@ -862,7 +971,7 @@
     </div>
   </section>
 
-  <!-- MAIN APP -->
+  <!-- MAIN APP (AFTER LOGIN) -->
   <div class="app" id="mainAppShell">
     <div class="top-bar-overlay">
       <div class="brand-row">
@@ -953,16 +1062,16 @@
       <section class="card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <h2 style="margin:0;">Friends</h2>
-          <span class="q-pill" id="gateStatusPill">Location Locked</span>
+          <span class="q-pill" id="gateStatusPill">Call Ready</span>
         </div>
         <div class="friends-grid">
           <div class="friend-tile" onclick="switchTab('calls')">
-            <div class="friend-avatar">A1</div>
-            <div class="friend-name">Guest A104</div>
+            <div class="friend-avatar">LI</div>
+            <div class="friend-name">Lorem Ipsum</div>
           </div>
           <div class="friend-tile" onclick="switchTab('calls')">
-            <div class="friend-avatar">4G</div>
-            <div class="friend-name">4GB Media</div>
+            <div class="friend-avatar">📹</div>
+            <div class="friend-name">Video Call</div>
           </div>
           <div class="friend-tile" onclick="switchTab('songs')">
             <div class="friend-avatar">🎵</div>
@@ -987,45 +1096,55 @@
       </div>
     </section>
 
-    <!-- TAB 3: CALLS & 4GB MEDIA -->
+    <!-- TAB 3: POST-LOGIN CALL & CHAT SCREEN (MATCHING SCREENSHOT) -->
     <section class="tab-page" id="tab-calls">
-      <div class="card">
-        <span class="badge">LIVE LOCATION GATE + RANDOM CALL + CC</span>
-        <h2>Live Location & Instant Call</h2>
-        <p class="muted">Verify live location first to unlock calls and 4GB media sharing.</p>
-        <div class="row">
-          <button type="button" class="primary" onclick="checkLiveLocation()">Live Location Check</button>
-          <button type="button" onclick="useFallbackLocation()">Preview GPS</button>
-          <button type="button" class="primary" id="btnStartCall" onclick="startRandomCall()" disabled>Start Call</button>
-          <button type="button" id="btnStopCall" onclick="stopRandomCall()" disabled>Stop</button>
-        </div>
-        <div class="status-box locked" id="locStatus">Gate Locked: Verify live GPS first.</div>
-        <div class="video-stage">
-          <video id="localVideo" class="remote-preview" autoplay muted playsinline></video>
-          <div id="simFeed" class="sim-feed">
-            <strong id="peerLabel">Ready for Call</strong>
-            <span class="muted" id="peerSub">Live captions available in multiple languages</span>
+      <div class="messenger-phone-shell">
+        <div class="messenger-top-bar">
+          <div class="messenger-peer-info">
+            <button type="button" class="messenger-back-btn" onclick="switchTab('home')" title="Back">←</button>
+            <div class="messenger-avatar">LI</div>
+            <div style="min-width:0;">
+              <div class="messenger-peer-name" id="callContactName">Lorem Ipsum</div>
+              <div class="messenger-peer-sub" id="callContactSub">last seen today at 09:06</div>
+            </div>
           </div>
-          <div class="caption-bar" id="captionText">Live captions will appear here during call.</div>
+          <div class="messenger-call-actions">
+            <button type="button" class="messenger-call-btn" onclick="triggerPostLoginCall('Video')" title="Start Video Call">📹</button>
+            <button type="button" class="messenger-call-btn" onclick="triggerPostLoginCall('Voice')" title="Start Voice Call">📞</button>
+            <button type="button" class="messenger-call-btn" onclick="cycleCallContact()" title="Switch Contact">⋮</button>
+          </div>
         </div>
-      </div>
 
-      <div class="card">
-        <span class="badge">MEDIA • UP TO 4GB • 480P–4K</span>
-        <h2>Send & Receive Media</h2>
-        <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none;" onchange="handleMediaSelected(event)" />
-        <div class="row">
-          <select id="saveTargetSelect" disabled>
-            <option value="Mobile Storage">Save: Mobile Storage</option>
-            <option value="Memory Card">Save: Memory Card</option>
-            <option value="iCloud">Save: iCloud</option>
-          </select>
-          <button type="button" class="primary" id="btnChooseMedia" onclick="document.getElementById('mediaFileInput').click()" disabled>Send Photo / Video</button>
-          <button type="button" id="btnSimReceive" onclick="simulateIncomingMedia()" disabled>Receive Video</button>
+        <div class="messenger-live-call-banner" id="postLoginCallBanner">
+          <div style="font-weight:700; font-size:0.9rem;" id="postLoginCallTitle">Video Call Connected</div>
+          <div style="font-size:0.78rem; color:#d8b4fe; margin-top:2px;" id="postLoginCallTimer">00:08 • Captions ON</div>
+          <video id="postLoginLocalVideo" autoplay muted playsinline style="display:none; width:100%; max-height:150px; border-radius:10px; margin-top:8px; object-fit:cover;"></video>
+          <button type="button" style="margin-top:8px; padding:6px 14px; font-size:0.78rem; background:#dc2626; border:none; color:#fff;" onclick="endPostLoginCall()">End Call</button>
         </div>
-        <div class="status-box locked" id="mediaStatus">Media Locked: Verify live location first.</div>
-        <div class="media-feed" id="mediaFeed">
-          <p class="muted" id="mediaEmptyHint" style="text-align:center;">No media shared yet.</p>
+
+        <div class="messenger-chat-area" id="messengerChatFeed">
+          <div class="chat-bubble-in">Lorem ipsum dolor sit amet ✓✓</div>
+          <div class="chat-bubble-out">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ✓✓</div>
+          <div class="chat-bubble-out">adipiscing elit ✓✓</div>
+          <div class="chat-bubble-in">Lorem ipsum ✓✓</div>
+          <div class="chat-bubble-in">
+            <div class="voice-note-pill">▶ ● •••••••• 0:18 ✓✓</div>
+          </div>
+          <div class="chat-bubble-out">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do ✓✓</div>
+          <div class="chat-bubble-out">Ok ✓✓</div>
+          <div class="chat-bubble-out">ut labore et dolore ✓✓</div>
+          <div class="chat-bubble-in">Yes ✓✓</div>
+          <div class="chat-bubble-in">Lorem ipsum dolor sit amet, consectetur ✓✓</div>
+        </div>
+
+        <input type="file" id="chatAttachFileInput" accept="image/*,video/*" style="display:none;" onchange="handleChatFileAttached(event)" />
+
+        <div class="messenger-compose-bar">
+          <button type="button" style="background:transparent; border:none; color:#54656f; padding:4px;" onclick="insertSampleEmoji()" title="Emoji">☺</button>
+          <input type="text" class="messenger-msg-input" id="messengerInput" placeholder="Message" onkeydown="if(event.key==='Enter') sendMessengerText()" />
+          <button type="button" style="background:transparent; border:none; color:#54656f; padding:4px;" onclick="document.getElementById('chatAttachFileInput').click()" title="Attach Photo/Video">📎</button>
+          <button type="button" style="background:transparent; border:none; color:#54656f; padding:4px;" onclick="triggerPostLoginCall('Video')" title="Camera Call">📷</button>
+          <button type="button" class="messenger-send-circle" onclick="sendMessengerText()" title="Send / Voice">🎤</button>
         </div>
       </div>
     </section>
@@ -1075,7 +1194,7 @@
     </button>
     <button type="button" class="nav-btn" id="nav-calls" onclick="switchTab('calls')">
       <span>📹</span>
-      <span>Calls & 4GB</span>
+      <span>Chat & Call</span>
     </button>
     <button type="button" class="nav-btn" id="nav-shops" onclick="switchTab('shops')">
       <span>🏪</span>
@@ -1084,19 +1203,25 @@
   </nav>
 
   <script>
-    const MAX_MEDIA_BYTES = 4 * 1024 * 1024 * 1024;
     const ADMIN_ACCOUNT_KEY = "lumorases_admin_only_account_v1";
     const SITE_LOGO_KEY = "lumorases_site_custom_logo_v1";
     const DEFAULT_LOGO_SVG = `<svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="5" width="14" height="14" rx="4" fill="#c084fc" fill-opacity="0.9"/><rect x="18" y="9" width="14" height="14" rx="5" fill="#9333ea" fill-opacity="0.95"/><rect x="10" y="18" width="14" height="14" rx="4" fill="#7e22ce"/><polygon points="15,22 20,25 15,28" fill="#ffffff"/></svg>`;
 
     let selectedAccountType = "Personal Account";
     let signupMode = false;
-    let locationVerified = false;
-    let callActive = false;
-    let localStream = null;
-    let captionTimer = null;
     let adminLoggedIn = false;
     let logoChangePermissionGranted = false;
+    let demoStream = null;
+    let callStream = null;
+    let callSecondsTimer = null;
+    let callSeconds = 0;
+
+    const callContacts = [
+      { name: "Lorem Ipsum", sub: "last seen today at 09:06" },
+      { name: "Karthik Studio", sub: "online" },
+      { name: "Lumoroses Support", sub: "last seen today at 08:45" }
+    ];
+    let contactIdx = 0;
 
     let songsCatalog = [
       { title: "Radhimaa", artist: "Sai Abhyankkar • New Release" },
@@ -1120,6 +1245,36 @@
       } catch (_) {
         applySiteLogo("");
       }
+    }
+
+    async function toggleDemoCallPreview() {
+      const vid = document.getElementById("demoCallVideo");
+      const txt = document.getElementById("demoCallStatusText");
+      if (demoStream) {
+        demoStream.getTracks().forEach((t) => t.stop());
+        demoStream = null;
+        vid.style.display = "none";
+        txt.textContent = "Demo video call preview stopped.";
+        return;
+      }
+      txt.textContent = "Demo video call active • Ready for calls after login.";
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          demoStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          vid.srcObject = demoStream;
+          vid.style.display = "block";
+        } catch (_) {
+          txt.textContent = "Demo video call simulation active (camera optional).";
+        }
+      }
+    }
+
+    function stopDemoStreamIfAny() {
+      if (demoStream) {
+        demoStream.getTracks().forEach((t) => t.stop());
+        demoStream = null;
+      }
+      document.getElementById("demoCallVideo").style.display = "none";
     }
 
     function toggleLoginPasswordVisibility() {
@@ -1204,6 +1359,7 @@
         }
       }
 
+      stopDemoStreamIfAny();
       const cleanDisplay = userVal.split("@")[0];
       document.getElementById("displayProfileName").textContent = cleanDisplay;
       document.getElementById("avatarInitials").textContent = cleanDisplay.charAt(0).toUpperCase();
@@ -1212,9 +1368,7 @@
     }
 
     function quickSocialEnter(provider) {
-      const statusEl = document.getElementById("loginCardStatus");
-      statusEl.className = "status-box verified";
-      statusEl.textContent = `Continuing with ${provider} (${selectedAccountType})...`;
+      stopDemoStreamIfAny();
       selectAccountType(selectedAccountType, true);
     }
 
@@ -1290,11 +1444,12 @@
         document.getElementById("accountTypeGateScreen").style.display = "none";
         document.getElementById("mainAppShell").style.display = "flex";
         document.getElementById("mainBottomNav").style.display = "flex";
-        switchTab(isBiz ? "shops" : "home");
+        switchTab(isBiz ? "shops" : "calls");
       }
     }
 
     function reopenAccountTypeGate() {
+      endPostLoginCall();
       document.getElementById("mainAppShell").style.display = "none";
       document.getElementById("mainBottomNav").style.display = "none";
       document.getElementById("accountTypeGateScreen").style.display = "flex";
@@ -1386,92 +1541,78 @@
       document.getElementById("newSongArtistInput").value = "";
     }
 
-    function unlockWithLocation(msg) {
-      locationVerified = true;
-      document.getElementById("locStatus").className = "status-box verified";
-      document.getElementById("locStatus").textContent = msg;
-      document.getElementById("mediaStatus").className = "status-box verified";
-      document.getElementById("mediaStatus").textContent = "Media Unlocked (Up to 4 GB • 480p–4K).";
-      document.getElementById("gateStatusPill").textContent = "GPS Unlocked";
-      document.getElementById("btnStartCall").disabled = false;
-      document.getElementById("btnChooseMedia").disabled = false;
-      document.getElementById("btnSimReceive").disabled = false;
-      document.getElementById("saveTargetSelect").disabled = false;
+    function cycleCallContact() {
+      contactIdx = (contactIdx + 1) % callContacts.length;
+      document.getElementById("callContactName").textContent = callContacts[contactIdx].name;
+      document.getElementById("callContactSub").textContent = callContacts[contactIdx].sub;
     }
 
-    function checkLiveLocation() {
-      if (!navigator.geolocation) {
-        useFallbackLocation();
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => unlockWithLocation(`Live GPS Active: ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`),
-        () => useFallbackLocation()
-      );
-    }
+    async function triggerPostLoginCall(kind) {
+      endPostLoginCall();
+      const peerName = document.getElementById("callContactName").textContent;
+      document.getElementById("postLoginCallBanner").style.display = "block";
+      document.getElementById("postLoginCallTitle").textContent = `${kind} Call with ${peerName}`;
+      callSeconds = 0;
+      document.getElementById("postLoginCallTimer").textContent = "00:00 • Calling...";
 
-    function useFallbackLocation() {
-      unlockWithLocation("Live GPS Active: Lat 12.2253, Lng 79.0747 • Unlocked");
-    }
-
-    async function startRandomCall() {
-      if (!locationVerified) return;
-      callActive = true;
-      document.getElementById("btnStartCall").disabled = true;
-      document.getElementById("btnStopCall").disabled = false;
-      const vid = document.getElementById("localVideo");
-      const sim = document.getElementById("simFeed");
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      if (kind === "Video" && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
         try {
-          localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-          vid.srcObject = localStream;
+          callStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          const vid = document.getElementById("postLoginLocalVideo");
+          vid.srcObject = callStream;
           vid.style.display = "block";
-          sim.style.display = "none";
         } catch (_) {}
       }
-      const lines = ["Welcome to LUMORASES live call!", "Live captions are active.", "Connect with guests anytime."];
-      let idx = 0;
-      document.getElementById("captionText").textContent = lines[0];
-      captionTimer = setInterval(() => {
-        idx = (idx + 1) % lines.length;
-        document.getElementById("captionText").textContent = lines[idx];
-      }, 2800);
+
+      clearInterval(callSecondsTimer);
+      callSecondsTimer = setInterval(() => {
+        callSeconds += 1;
+        const mm = String(Math.floor(callSeconds / 60)).padStart(2, "0");
+        const ss = String(callSeconds % 60).padStart(2, "0");
+        document.getElementById("postLoginCallTimer").textContent = `${mm}:${ss} • Connected`;
+      }, 1000);
     }
 
-    function stopRandomCall() {
-      callActive = false;
-      clearInterval(captionTimer);
-      if (localStream) {
-        localStream.getTracks().forEach((t) => t.stop());
-        localStream = null;
+    function endPostLoginCall() {
+      clearInterval(callSecondsTimer);
+      callSecondsTimer = null;
+      if (callStream) {
+        callStream.getTracks().forEach((t) => t.stop());
+        callStream = null;
       }
-      document.getElementById("localVideo").style.display = "none";
-      document.getElementById("simFeed").style.display = "flex";
-      document.getElementById("btnStartCall").disabled = !locationVerified;
-      document.getElementById("btnStopCall").disabled = true;
+      document.getElementById("postLoginLocalVideo").style.display = "none";
+      document.getElementById("postLoginCallBanner").style.display = "none";
     }
 
-    function handleMediaSelected(e) {
+    function sendMessengerText() {
+      const inp = document.getElementById("messengerInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const feed = document.getElementById("messengerChatFeed");
+      const b = document.createElement("div");
+      b.className = "chat-bubble-out";
+      b.textContent = `${txt} ✓✓`;
+      feed.appendChild(b);
+      feed.scrollTop = feed.scrollHeight;
+      inp.value = "";
+    }
+
+    function insertSampleEmoji() {
+      const inp = document.getElementById("messengerInput");
+      inp.value += " 😊";
+      inp.focus();
+    }
+
+    function handleChatFileAttached(e) {
       const file = e.target.files && e.target.files[0];
-      if (!file || file.size > MAX_MEDIA_BYTES) return;
-      const hint = document.getElementById("mediaEmptyHint");
-      if (hint) hint.remove();
-      const feed = document.getElementById("mediaFeed");
-      const bubble = document.createElement("div");
-      bubble.className = "msg-bubble msg-sent";
-      bubble.textContent = `Sent: ${file.name} → ${document.getElementById("saveTargetSelect").value}`;
-      feed.appendChild(bubble);
+      if (!file) return;
+      const feed = document.getElementById("messengerChatFeed");
+      const b = document.createElement("div");
+      b.className = "chat-bubble-out";
+      b.textContent = `📎 ${file.name} ✓✓`;
+      feed.appendChild(b);
+      feed.scrollTop = feed.scrollHeight;
       e.target.value = "";
-    }
-
-    function simulateIncomingMedia() {
-      const hint = document.getElementById("mediaEmptyHint");
-      if (hint) hint.remove();
-      const feed = document.getElementById("mediaFeed");
-      const bubble = document.createElement("div");
-      bubble.className = "msg-bubble msg-received";
-      bubble.textContent = `Incoming Video Clip (1.25 GB) → ${document.getElementById("saveTargetSelect").value}`;
-      feed.appendChild(bubble);
     }
 
     function addShopPromo() {
